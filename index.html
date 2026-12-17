@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lady Bucks Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Mali:wght@500;600&display=swap">
+<style>
+/* VOICE everyday team tool with film-room energy, same voice as our practice decks
+   IDEA our own gym floor at Buchanan: maple, stained arc, maroon lane strips, BUCHANAN on the baseline
+   PICTURE the live half court running each play, players as maroon numbered chips
+   COLOUR paper #FBFAF8 ground, maroon #630D0D bands, rose #F2CFCF, maple and stain, ball orange
+   TYPE Lilita One display + Mali text (clearer f's than Patrick Hand SC)
+   LAYOUT laptop: court 3fr beside step panel 2fr; phone: title, court, controls, cues */
+:root{color-scheme:light dark;--bg:light-dark(#FBFAF8,#150f0e);--ink:light-dark(#161413,#FBFAF8);--body:light-dark(#3B3533,#E8DDD7);--muted:light-dark(#6F6560,#B7A8A1);--card:light-dark(#F3EEE8,#231918);--line:light-dark(#E3DAD1,#3D2D2B);--acc:light-dark(#630D0D,#F2B8B8);--maroon:#630D0D;--rose:#F2CFCF;--paper:#FBFAF8}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 'Mali','Trebuchet MS',sans-serif;font-variant-ligatures:none;display:flex;flex-direction:column;height:100vh;height:100dvh}
+h1,h2,h3{font-family:'Lilita One','Trebuchet MS',sans-serif;font-weight:400;margin:0;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid #E8731A;outline-offset:3px}
+.top{flex:none;background:var(--maroon);color:var(--paper);display:flex;align-items:center;gap:18px;padding:10px max(2.4vw,12px);white-space:nowrap;overflow:hidden}
+.brand{font-family:'Lilita One',sans-serif;font-size:21px;text-decoration:none;color:var(--paper);flex:none}
+.crumbs{display:flex;gap:8px;font-size:18px;color:var(--rose);margin:0;padding:0;list-style:none;overflow:hidden}
+.crumbs li{flex:none}
+.crumbs li:last-child{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.crumbs li+li::before{content:"›";margin-right:8px;opacity:.7}
+.crumbs a{color:var(--rose);text-underline-offset:3px}
+#view{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;border-radius:999px;font-family:'Lilita One',sans-serif;font-size:18px;border:3px solid var(--maroon);background:var(--maroon);color:var(--paper);cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+/* list pages: header band, then a grid that fills what is left of the screen */
+.hd{flex:none;background:var(--maroon);color:var(--paper);padding:clamp(10px,2.6vh,40px) max(2.4vw,12px) clamp(12px,3vh,42px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hd h1{font-size:clamp(28px,min(6vw,7.6vh),76px);line-height:.98}
+.hd p{color:var(--rose);font-size:clamp(14px,min(2vw,2.6vh),21px);margin:6px 0 0;max-width:52ch;line-height:1.3}
+.fill{flex:1;min-height:0;width:100%;max-width:1240px;margin:0 auto;padding:clamp(10px,2.2vh,28px) max(2.4vw,12px);display:grid;gap:clamp(8px,1.6vh,18px)}
+.fill.one{display:flex;align-items:flex-start}
+.ft{display:flex;min-height:0;min-width:0;background:var(--card);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;border:3px solid transparent;transition:border-color .15s}
+a.ft:hover{border-color:var(--acc)}
+.ft.v{flex-direction:column}
+.ft .th{flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;align-self:center}
+.ft .th svg{display:block;width:100%;height:auto}
+.ft.empty .th{opacity:.55}
+.ft .tx{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.2em;padding:.35em .8em;overflow:hidden}
+.ft h2{font-size:1.55em}
+.ft p{margin:0;color:var(--body);font-size:.82em;line-height:1.25}
+.count{font-family:'Lilita One',sans-serif;color:var(--acc);font-size:.8em}
+.facts{display:flex;flex-wrap:wrap;gap:.3em;overflow:hidden;max-height:2.9em}
+.chip{font-family:'Lilita One',sans-serif;font-size:.72em;padding:.2em .75em;border-radius:999px;background:var(--rose);color:var(--maroon);white-space:nowrap}
+.emptybox{background:var(--card);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.emptybox p{margin:0;color:var(--body);font-size:18px;max-width:48ch}
+/* play view: court column + step panel, sized by script to the window */
+.pv{flex:1;min-height:0;display:grid;width:100%;max-width:1560px;margin:0 auto}
+.pv.wide{grid-template-columns:var(--colw,var(--cw)) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(16px,2.4vw,36px);padding:14px max(2.4vw,12px)}
+.pv.tall{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px;padding:6px 10px 8px}
+.pv.tight .cb{height:38px;min-width:38px;padding:0 10px;font-size:15px}.pv.tight .cb.main{min-width:64px}.pv.tight .cb.arrow{font-size:21px;padding:0 8px}.pv.tight .ctrl{gap:6px}
+.pv.short .phd h2{font-size:19px!important}.pv.short .steps button{height:30px;font-size:14px}.pv.short .tabs button{height:30px;font-size:14px}.pv.short .pr{gap:6px}.pv.short .dnote{display:none}
+.pv.tall .cl{align-items:stretch}.pv.tall .courtbox{align-self:center}.pv.tall .ctrl{width:100%}
+.cl{display:flex;flex-direction:column;align-items:center;min-height:0}
+.courtbox{width:var(--cw)}
+.cw{position:relative}
+.courtbox svg{display:block;width:100%;height:auto;border-radius:14px 14px 0 0;background:#E9D6B4}
+.flip{position:absolute;right:8px;top:6px;display:flex;align-items:center;gap:6px;min-height:32px;padding:2px 12px;border-radius:999px;border:2px solid #FBFAF8;background:#FBFAF8;color:#630D0D;font-family:'Lilita One',sans-serif;font-size:16px;cursor:pointer}
+.courtbox .flip svg{width:17px;height:17px;border-radius:0;background:none;fill:currentColor;stroke:currentColor;stroke-width:1.6}
+.flip[aria-pressed=true]{background:#161413;border-color:#FBFAF8;color:#FBFAF8}
+.cap{height:calc(var(--capf) * 2.4 + 12px);display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--maroon);color:var(--paper);font-size:var(--capf);line-height:1.18;border-radius:0 0 14px 14px;overflow:hidden}
+.cap .rl{font-family:'Lilita One',sans-serif;color:var(--rose);font-size:.78em;white-space:nowrap;flex-shrink:0}
+.ctrl{width:var(--colw,var(--cw));display:flex;gap:8px;align-items:center;margin-top:8px;flex:none}
+.cb{height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:'Lilita One',sans-serif;font-size:18px;cursor:pointer;flex:none}
+.cb.main{background:var(--maroon);border-color:var(--maroon);color:var(--paper);min-width:96px}
+.cb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cb.arrow{font-size:24px;padding:0 12px;line-height:1}
+.cb:disabled{opacity:.35;cursor:default}
+input[type=range]{flex:1 1 40px;min-width:0;height:44px;accent-color:var(--maroon);margin:0;cursor:pointer}
+.pr{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
+.phd{flex:none;display:flex;flex-direction:column;gap:4px}
+.k{font-family:'Lilita One',sans-serif;color:var(--acc);font-size:17px;margin:0}
+.phd h2{font-size:clamp(24px,min(2.8vw,5vh),44px)}
+.steps{flex:none;display:flex;gap:5px}
+.steps button{flex:1 1 0;max-width:52px;height:38px;padding:0;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-family:'Lilita One',sans-serif;font-size:17px;cursor:pointer}
+.steps button.seen{border-color:var(--acc)}
+.steps button[aria-current=step]{background:var(--maroon);border-color:var(--maroon);color:var(--paper)}
+.tabs{flex:none;display:flex;gap:6px}
+.tabs button{flex:1 1 0;max-width:150px;height:36px;padding:0 8px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:'Lilita One',sans-serif;font-size:16px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tb{flex:1;min-height:0;overflow:hidden;font-size:17px;position:relative}
+.tb b{color:var(--acc);font-family:'Lilita One',sans-serif;font-weight:400}
+.cues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55em}
+.cues li{padding-left:.7em;border-left:5px solid var(--line);line-height:1.28;color:var(--body)}
+.cues li.key{border-left-color:var(--maroon)}
+.lk{margin:0;display:flex;flex-direction:column;gap:.55em}
+.lk dt{font-family:'Lilita One',sans-serif;color:var(--ink)}
+.lk dd{margin:.05em 0 0;color:var(--body);line-height:1.26}
+.ru{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:.35em;line-height:1.26;color:var(--body)}
+.rd{display:flex;flex-direction:column;gap:.6em}
+.rd p{margin:0;color:var(--body);line-height:1.26}
+.rbtns{display:flex;flex-wrap:wrap;gap:6px}
+.rbtns .cb{font-size:.9em;height:auto;min-height:40px;padding:4px 14px}
+.dnote{margin:0 0 .5em;color:var(--body)}
+.jobl{display:flex;flex-direction:column;gap:.3em}
+.job{border-bottom:2px solid var(--line);padding-bottom:.3em}
+.jr{all:unset;cursor:pointer;display:flex;align-items:center;gap:.4em;font-family:'Lilita One',sans-serif;color:var(--ink);width:100%}
+.jr::before{content:"+";color:var(--acc);width:.8em}
+.job.open .jr::before,.allopen .jr::before{content:"–"}
+.jt{margin:.15em 0 0 1.2em;color:var(--body);line-height:1.26;display:none}
+.job.open .jt,.allopen .jt{display:block}
+.keyl{display:flex;flex-direction:column;gap:.45em;color:var(--body)}
+.keyl span{display:flex;align-items:center;gap:.7em}
+.keyl svg{width:3.2em;height:1.1em;flex:none;color:var(--ink)}
+.pg-hide{display:none!important}
+.pager{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:flex-end;gap:8px;background:var(--bg);padding-top:4px;font-family:'Lilita One',sans-serif;font-size:15px;color:var(--muted)}
+.pager button{height:32px;padding:0 14px;border-radius:999px;border:2px solid var(--maroon);background:var(--maroon);color:var(--paper);font-family:'Lilita One',sans-serif;font-size:15px;cursor:pointer}
+.pager button:disabled{opacity:.3;cursor:default}
+@media(max-width:700px){.top{padding:8px 12px;gap:12px}.brand{font-size:18px}.top.deep .brand{display:none}.crumbs{font-size:14px;gap:6px}.crumbs li+li::before{margin-right:6px}
+ .ft{border-radius:12px}.emptybox{padding:16px}.emptybox p{font-size:16px}
+ .pv.tall .phd .k{display:none}.pv.tall .phd h2{font-size:21px}.pr{gap:7px}
+ .steps button{height:34px;font-size:15px;border-radius:8px}.tabs button{height:32px;font-size:14px}
+ .cb{height:40px;min-width:40px;padding:0 11px;font-size:15px}.cb.main{min-width:70px}.cb.arrow{font-size:22px;padding:0 9px}.ctrl{gap:6px;margin-top:6px}
+ .flip{top:4px;right:5px;min-height:26px;padding:1px 9px;font-size:13px;gap:4px}.courtbox .flip svg{width:13px;height:13px}
+ .courtbox svg{border-radius:10px 10px 0 0}.cap{padding:0 10px;gap:8px;border-radius:0 0 10px 10px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home">Lady Bucks Playbook</a>
+  <ol class="crumbs" id="crumbs"></ol>
+</header>
+<main id="view"><div class="band wrap"><h1>Lady Bucks Interactive Playbook</h1><p>Loading the court…</p></div></main>
+<script>
+{
+const W=1050,H=724;
+const MAROON='#630D0D',PAPER='#FBFAF8',INK='#161413';
+const clamp=u=>u<0?0:u>1?1:u;
+const ease=u=>u<.5?2*u*u:1-((-2*u+2)**2)/2;
+const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+const f1=n=>Math.round(n*10)/10;
+const dstr=p=>'M'+p.map(q=>f1(q[0])+','+f1(q[1])).join('L');
+
+/* ---------- path math ---------- */
+function sample(p){
+  const out=[p[0]];
+  if(p.length===2){const n=Math.max(8,Math.round(dist(p[0],p[1])/5));for(let i=1;i<=n;i++){const u=i/n;out.push([p[0][0]+(p[1][0]-p[0][0])*u,p[0][1]+(p[1][1]-p[0][1])*u])}return out}
+  let a=p[0];
+  for(let i=1;i<p.length-1;i++){
+    const c=p[i],b=i===p.length-2?p[i+1]:mid(p[i],p[i+1]);
+    const n=Math.max(10,Math.round((dist(a,c)+dist(c,b))/5));
+    for(let j=1;j<=n;j++){const u=j/n,v=1-u;out.push([v*v*a[0]+2*v*u*c[0]+u*u*b[0],v*v*a[1]+2*v*u*c[1]+u*u*b[1]])}
+    a=b}
+  return out}
+function lens(p){const L=[0];for(let i=1;i<p.length;i++)L.push(L[i-1]+dist(p[i-1],p[i]));return L}
+function cut(p,L,s){ // points from start up to arc length s
+  let i=1;while(i<L.length-1&&L[i]<s)i++;
+  const f=clamp((s-L[i-1])/((L[i]-L[i-1])||1));
+  const pt=[p[i-1][0]+(p[i][0]-p[i-1][0])*f,p[i-1][1]+(p[i][1]-p[i-1][1])*f];
+  return {pts:p.slice(0,i).concat([pt]),pt}}
+const pointAt=(a,u)=>cut(a.poly,a.L,a.L[a.L.length-1]*u).pt;
+function trim(p,d){const L=lens(p),t=L[L.length-1]-d;return t<=4?[p[0],p[0]]:cut(p,L,t).pts}
+function zig(p){
+  const L=lens(p),tot=L[L.length-1],out=[];
+  for(let i=0;i<p.length;i++){
+    const a=p[Math.max(0,i-1)],b=p[Math.min(p.length-1,i+1)];
+    let dx=b[0]-a[0],dy=b[1]-a[1];const m=Math.hypot(dx,dy)||1;dx/=m;dy/=m;
+    const amp=8*Math.min(1,(tot-L[i])/26,L[i]/12),o=Math.sin(L[i]/6)*amp;
+    out.push([p[i][0]-dy*o,p[i][1]+dx*o])}
+  return out}
+
+/* ---------- our court (Buchanan floor) ---------- */
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const MAPLE=['#EEDDBE','#ECD9B8','#F0E1C5','#E9D5B2','#F2E4CA'];
+let planks='',seams='';
+for(let x=0;x<W;x+=21){let y=60;while(y<H){const h=50+rnd()*170;planks+=`<rect x="${x}" y="${f1(y)}" width="21.4" height="${f1(Math.min(h,H-y))}" fill="${MAPLE[Math.floor(rnd()*5)]}"/>`;seams+=`M${x},${f1(y)}h21`;y+=h}}
+let vlines='';for(let x=21;x<W;x+=21)vlines+=`M${x},60V${H}`;
+const ARC='M110.2,60V183.8A414.8 414.8 0 0 0 939.8,183.8V60Z';
+const courtBody=(h,pl,ln)=>`<defs><clipPath id="arcclip"><path d="${ARC}"/></clipPath></defs>
+<rect width="${W}" height="${h}" fill="#EEDDBE"/>${pl}
+<g clip-path="url(#arcclip)" opacity=".62"><rect width="${W}" height="${h}" fill="#C79A5C"/></g>
+<rect x="399" y="60" width="252" height="412.5" fill="#EEDDBE"/>
+<path d="${ln}" stroke="#B8945F" stroke-opacity=".28" stroke-width="1.1" fill="none"/>
+<rect x="364" y="60" width="35" height="320" fill="${MAROON}"/><rect x="651" y="60" width="35" height="320" fill="${MAROON}"/>
+<path d="M364,215h35M651,215h35M364,240h35M651,240h35M364,300h35M651,300h35M364,360h35M651,360h35" stroke="#FBFAF8" stroke-width="5"/>
+<path d="M110.2,60V183.8A414.8 414.8 0 0 0 939.8,183.8V60" stroke="#221a18" stroke-width="4.5" fill="none"/>
+<path d="M399,472.5A126 126 0 0 1 651,472.5" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-dasharray="14 12"/>
+<path d="M399,472.5A126 126 0 0 0 651,472.5" stroke="#221a18" stroke-width="4" fill="none"/>
+<path d="M399,60V472.5H651V60" stroke="#FFFFFF" stroke-width="5" fill="none"/>
+<path d="M399,60V472.5H651V60" stroke="#8a6a3e" stroke-opacity=".35" stroke-width="1" fill="none" transform="translate(0,2.5)"/>
+
+<rect width="${W}" height="60" fill="${MAROON}"/>
+<text x="525" y="44" text-anchor="middle" font-family="'Lilita One',sans-serif" font-size="36" letter-spacing="14" fill="#FBFAF8">BUCHANAN</text>
+<path d="M462,150H588" stroke="#2A221D" stroke-width="6"/><path d="M525,150V166" stroke="#2A221D" stroke-width="3"/>
+<circle cx="525" cy="183.8" r="15.8" fill="none" stroke="#E2571E" stroke-width="4"/>`;
+const COURT=courtBody(H,planks,vlines+seams);
+/* sideline out of bounds: the floor runs to half court, with out of bounds on both sidelines */
+const HS=1090;
+const COURT_SL=(()=>{seed=29;let pl='',se='',vl='';
+  for(let x=0;x<W;x+=21){let y=60;while(y<HS){const h=50+rnd()*170;pl+=`<rect x="${x}" y="${f1(y)}" width="21.4" height="${f1(Math.min(h,HS-y))}" fill="${MAPLE[Math.floor(rnd()*5)]}"/>`;se+=`M${x},${f1(y)}h21`;y+=h}}
+  for(let x=21;x<W;x+=21)vl+=`M${x},60V${HS}`;
+  return courtBody(HS,pl,vl+se)+`<path d="M0,1047H${W}M0,648h42M${W},648h-42" stroke="#221a18" stroke-width="4.5"/><circle cx="525" cy="1047" r="126" fill="none" stroke="#221a18" stroke-width="4"/>
+<rect x="-80" width="80" height="${HS}" fill="${MAROON}"/><rect x="${W}" width="80" height="${HS}" fill="${MAROON}"/>
+<path d="M0,0V${HS}M${W},0V${HS}" stroke="#FBFAF8" stroke-opacity=".55" stroke-width="3"/>`})();
+const defs=id=>`<defs><marker id="${id}a" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${INK}"/></marker></defs>`;
+
+/* ---------- drawing a scene ---------- */
+function paint(id,sc){
+  let s='';
+  for(const q of sc.prims){
+    const op=f1(q.op*100)/100;
+    if(q.k==='look'){s+=`<path d="${dstr(q.pts)}" stroke="${MAROON}" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 13" fill="none"/>`;continue}
+    if(q.k==='pass'){s+=`<path d="${dstr(q.pts)}" stroke="${INK}" stroke-width="5" stroke-dasharray="15 11" fill="none" opacity="${op}"${q.arrow?` marker-end="url(#${id}a)"`:''}/>`;continue}
+    const pts=q.k==='drib'?zig(q.pts):q.pts;
+    s+=`<path d="${dstr(pts)}" stroke="${q.def?'#7d6f68':INK}" stroke-width="${q.def?4:5.5}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"${q.arrow?` marker-end="url(#${id}a)"`:''}/>`;
+    if(q.bar){const [c,n]=q.bar;s+=`<path d="M${f1(c[0]-n[0]*27)},${f1(c[1]-n[1]*27)}L${f1(c[0]+n[0]*27)},${f1(c[1]+n[1]*27)}" stroke="${INK}" stroke-width="8" stroke-linecap="round" opacity="${op}"/>`}
+  }
+  for(const c of sc.cones||[])s+=`<path d="M${c[0]-14},${c[1]+12}L${c[0]},${c[1]-18}L${c[0]+14},${c[1]+12}Z" fill="#E8731A" stroke="#7a3a0a" stroke-width="2"/>`;
+  for(const t of sc.tags)s+=`<text x="${f1(t.x)}" y="${f1(t.y)}" text-anchor="middle" font-family="'Lilita One',sans-serif" font-size="27" fill="${MAROON}" stroke="#FBF3E6" stroke-width="7" paint-order="stroke" opacity="${f1(t.op*100)/100}">${t.t}</text>`;
+  for(const k of sc.tokens){
+    const them=k.kind==='them';
+    if(k.ring)s+=`<circle cx="${f1(k.x)}" cy="${f1(k.y)}" r="44" fill="none" stroke="${MAROON}" stroke-opacity=".45" stroke-width="5"/>`;
+    s+=`<circle cx="${f1(k.x)}" cy="${f1(k.y)}" r="33" fill="${them?PAPER:MAROON}" stroke="${them?INK:PAPER}" stroke-width="4.5"/><text x="${f1(k.x)}" y="${f1(k.y+12)}" text-anchor="middle" font-family="'Lilita One',sans-serif" font-size="${k.label.length>1?28:36}" fill="${them?INK:PAPER}">${k.label}</text>`}
+  if(sc.ball){const [x,y,z=1]=sc.ball;s+=`<g transform="translate(${f1(x)},${f1(y)}) scale(${f1(z*100)/100})"><circle r="16" fill="#FBFAF8"/><circle r="13.5" fill="#E8731A"/><path d="M-13.5,0H13.5M0,-13.5V13.5M-9,-10Q-2,0 -9,10M9,-10Q2,0 9,10" stroke="#3A1A0A" stroke-width="1.8" fill="none"/></g>`}
+  return s}
+const VB={slob:`-80 0 ${W+160} ${HS}`,slobT:`-80 150 ${W+160} 834`,boxT:`-80 0 ${W+160} 834`};
+const svgFull=(id,label,inner,kind)=>`<svg viewBox="${VB[kind]||`0 0 ${W} ${H}`}" role="img" aria-label="${label}">${defs(id)}${kind?COURT_SL:COURT}<g id="${id}g">${inner}</g></svg>`;
+
+/* ---------- play engine ---------- */
+const M=(m,p)=>m?[W-p[0],p[1]]:p;
+const mv=(k,p,pts,t,d,say,x={})=>({k,p,pts,t,d,say,...x});
+const pass=(p,to,t,d,say)=>({k:'pass',p,to,t,d,say});
+/* a scripted read for the dummy defense: from time t, a defender follows a player or goes to a spot */
+const dfx=(t,m)=>({k:'note',t,d:0,tag:[[0,-99],''],say:'',dfx:m});
+const shift=(acts,o)=>acts.map(a=>({...a,t:a.t+o}));
+function entry(m,pg,fl){const P=q=>M(m,q);return [
+  mv('drib',pg,[P([640,600]),P([730,505])],0,1.6,`<b>${pg}</b> dribbles to the ${m?'left':'right'}`),
+  mv('cut',fl,[P([382,360]),P([368,478])],.8,1.2,`<b>${fl}</b>, the opposite block, flashes up the lane line`),
+  pass(pg,fl,2.1,.6,`<b>${pg}</b> hits <b>${fl}</b>. The flex is on`)]}
+function flexParts(m,{p,s,c}){const P=q=>M(m,q);return {
+  screen:[mv('scr',s,[P([712,205])],0,.7,`<b>${s}</b> sets the flex screen`,{face:[m?-1:1,-.25],tag:[P([840,150]),'FLEX SCREEN']}),
+          mv('cut',c,[P([930,200]),P([800,300]),P([640,300]),P([480,270]),P([372,236])],.5,1.9,`<b>${c}</b> cuts over the top of the screen to the ball-side block`)],
+  down:[mv('scr',p,[P([724,390]),P([712,292])],0,1.3,`<b>${p}</b> screens down for <b>${s}</b>`,{tag:[P([575,350]),'DOWN SCREEN']}),
+        mv('cut',s,[P([805,292]),P([685,490])],1.2,1.4,`<b>${s}</b> comes off the down screen to the top`)],
+  fill:[mv('cut',p,[P([860,176]),P([990,118])],0,1.2,`<b>${p}</b> fills the corner`)]}}
+function flexAll(m,r){const f=flexParts(m,r);return [...f.screen,...shift(f.down,1.4),...shift(f.fill,3.5)]}
+/* corner option: happens off the flex action. The ball goes to the corner while the flex cut is on,
+   and the down screen becomes a double: the down screener first, the passer second. */
+function flexCorner(m,{h,cc,k,p,s:sc},shot=true){const P=q=>M(m,q);return [
+  mv('scr',sc,[P([712,205])],0,.7,`<b>${sc}</b> sets the flex screen`,{face:[m?-1:1,-.25]}),
+  mv('cut',k,[P([930,200]),P([800,300]),P([640,300]),P([480,270]),P([372,236])],.5,1.8,`<b>${k}</b> flex cuts to the ball-side block`),
+  pass(h,cc,1.1,.6,`As the cut goes through, <b>${h}</b> hits the corner`),
+  mv('scr',p,[P([722,400]),P([712,318])],1.6,1,`<b>${p}</b> screens down for <b>${sc}</b>: first screen`),
+  mv('scr',h,[P([495,515])],1.9,.8,`<b>${h}</b> steps in at the free throw line: second screen`,{face:[m?-1:1,.2],tag:[P([560,415]),'DOUBLE SCREEN']}),
+  mv('cut',sc,[P([798,238]),P([812,345]),P([720,450]),P([600,575]),P([460,600]),P([350,580]),P([282,556])],2.6,2.2,`<b>${sc}</b> comes off <b>${p}</b> on the outside, then over the top of <b>${h}</b>`),
+  mv('cut',p,[P([860,176]),P([990,118])],3.9,1.2,`<b>${p}</b> fills the corner`),
+  mv('cut',h,[P([685,490])],4.4,1.3,`<b>${h}</b> pops out to the top spot <b>${p}</b> left`),
+  dfx(4,{['X'+sc]:{spot:P([548,562])}}),dfx(4.85,{['X'+sc]:null}),
+  pass(cc,sc,4.85,.5,`<b>${cc}</b> hits <b>${sc}</b> behind the arc`),
+  shot?{k:'shot',p:sc,t:5.45,d:.9,label:'3!',say:`<b>${sc}</b>: catch and shoot the 3`}:{k:'note',t:5.4,d:1.3,tag:[P([282,632]),'NO SHOT YET'],say:`<b>${sc}</b> catches. No 3 yet: swing it and go again`}]}
+
+/* the other team: X = their defense (in our offense), O = their offense (in our defense) */
+const THEM=k=>k[0]==='X'||k[0]==='O';
+function resolve(run){
+  const pos={};for(const k in run.start)pos[k]=run.start[k].slice();
+  run.acts.sort((a,b)=>a.t-b.t);
+  let h=run.holder;
+  for(const a of run.acts){
+    if(a.k==='pass'){h=a.to;continue}
+    if(a.k==='shot'){h='RIM';continue}
+    if(a.k==='note')continue;
+    a.poly=sample([pos[a.p],...a.pts]);a.L=lens(a.poly);pos[a.p]=a.poly[a.poly.length-1];
+    if(a.k==='scr'){const n=a.poly.length,e=a.poly[n-1];let d=a.face||[e[0]-a.poly[Math.max(0,n-5)][0],e[1]-a.poly[Math.max(0,n-5)][1]];const m=Math.hypot(d[0],d[1])||1;d=[d[0]/m,d[1]/m];a.bar=[[e[0]+d[0]*44,e[1]+d[1]*44],[-d[1],d[0]]]}}
+  run.endPos=pos;run.endHolder=h;run.end=Math.max(0,...run.acts.map(a=>a.t+a.d));
+  return run}
+function posAt(run,T){
+  const pos={};for(const k in run.start)pos[k]=run.start[k];
+  for(const a of run.acts){if(!a.poly||T<a.t)continue;pos[a.p]=pointAt(a,ease(clamp((T-a.t)/a.d)))}
+  return pos}
+function scene(run,T,mode,labels){
+  const pos=posAt(run,T),prims=[],tags=[],movers=new Set();
+  let say='',holder=run.holder,ball=null;
+  for(const a of run.acts){
+    const started=T>=a.t,done=T>=a.t+a.d-1e-6,u=clamp((T-a.t)/a.d);
+    if(a.k==='note'){if(started){if(a.say)say=a.say;if(T<=a.t+a.d+1e-6){tags.push({x:a.tag[0][0],y:a.tag[0][1],t:a.tag[1],op:1});if(a.line)prims.push({k:'look',pts:a.line,op:1})}}continue}
+    let op=1;
+    if(!started){if(mode!=='step')continue;op=.26}
+    else{if(a.say)say=a.say;if(mode==='full'){op=1-clamp((T-a.t-a.d)/2.6);if(op<=0){if(a.k==='pass')holder=a.to;if(a.k==='shot')holder='RIM';continue}}}
+    if(a.k==='shot'){
+      const A=posAt(run,a.t)[a.p],Rm=[525,184];
+      if(started&&!done&&u>0)ball=[A[0]+(Rm[0]-A[0])*u,A[1]+(Rm[1]-A[1])*u,1+.45*Math.sin(Math.PI*u)];
+      if(done){holder='RIM';tags.push({x:Rm[0]+90,y:Rm[1]+14,t:a.label||'3!',op})}continue}
+    if(a.k==='pass'){
+      const A=posAt(run,a.t)[a.p],B=posAt(run,a.t+a.d)[a.to];
+      if(started&&!done){const bp=[A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u];if(u>0)ball=bp;prims.push({k:'pass',pts:[A,bp],op})}
+      else prims.push({k:'pass',pts:trim([A,B],42),op,arrow:true});
+      if(done)holder=a.to;continue}
+    const def=THEM(a.p);
+    if(started&&!done){movers.add(a.p);prims.push({k:a.k,def,pts:cut(a.poly,a.L,a.L[a.L.length-1]*ease(u)).pts,op})}
+    else prims.push({k:a.k,def,pts:a.k==='scr'?a.poly:trim(a.poly,42),op,arrow:a.k!=='scr',bar:a.k==='scr'?a.bar:null});
+    if(done&&a.tag)tags.push({x:a.tag[0][0],y:a.tag[0][1],t:a.tag[1],op});
+  }
+  for(const l of labels||[])tags.push({x:l[0],y:l[1],t:l[2],op:1});
+  if(!ball&&holder==='RIM')ball=[525,202];
+  if(!ball&&holder&&pos[holder])ball=[pos[holder][0]+27,pos[holder][1]-25];
+  const tokens=Object.keys(pos).sort((a,b)=>(THEM(b)-THEM(a))||(a<b?-1:1)).map(k=>({label:k,kind:THEM(k)?'them':'us',x:pos[k][0],y:pos[k][1],ring:movers.has(k)}));
+  return {prims,tags,tokens,ball,say}}
+
+/* ---------- Flex: tutorial steps ---------- */
+const SET={1:[525,640],2:[990,118],3:[60,118],4:[690,240],5:[360,240]};
+const F1=flexParts(false,{p:'1',s:'4',c:'2'});
+F1.screen.push({k:'note',t:1.3,d:1.1,line:[[368,478],[480,240]],tag:[[530,398],'LEAD PASS'],say:'<b>5</b> looks to lead <b>2</b> to the basket'});
+const E1=entry(false,'1','5');
+const STEPS=[
+ {id:'set',title:'The set',acts:[],labels:[[525,708,'POINT'],[70,196,'CORNER'],[980,196,'CORNER'],[300,316,'BLOCK'],[750,316,'BLOCK']],cap:'1 up top, four across low',
+  cues:['<b>1</b> brings it up top.','Four across low: corner, block, block, corner. <b>3</b> left corner, <b>5</b> left block, <b>4</b> right block, <b>2</b> right corner.','Corners stay deep. Blocks stay wide of the lane so the middle is open.'],key:1},
+ {id:'go',title:'Pick a side, flash the big',acts:E1.slice(0,2),
+  cues:['<b>1</b> dribbles to either side. Here she goes right.','The block <i>opposite</i> the dribble, <b>5</b>, flashes straight up the lane line to the elbow.','Flash hard and show a target hand.'],key:1},
+ {id:'entry',title:'This pass starts the flex',acts:shift(E1.slice(2),-2.1),
+  cues:['<b>1</b> passes to <b>5</b>. That pass is the signal: we are in flex.','The ball is now on the left. The right side, <b>4</b> and <b>2</b>, runs the first flex cut.','Dribble left instead? Mirror it: <b>4</b> flashes and the left side runs the cut.'],key:0},
+ {id:'flex',title:'The flex cut',acts:F1.screen,
+  cues:['<b>4</b>, the weak-side block, sets the flex screen for <b>2</b>.','<b>2</b> cuts over the top of the screen, not behind it, all the way to the ball-side block.','<b>5</b>: throw it as soon as <b>2</b> comes off the screen. Lead her to the basket for the layup.'],key:2},
+ {id:'down',title:'Screen the screener',acts:F1.down,
+  cues:['<b>1</b>, who made the entry pass, screens down for <b>4</b>.','<b>4</b> comes off the down screen to the top, ready to catch.','Sell the screen: <b>1</b> gets her feet set and holds it.'],key:0},
+ {id:'fill',title:'Fill the corner',acts:F1.fill,
+  cues:['<b>1</b> fills the empty corner.','Check the floor: two up top, both corners full, one on the block. Same set as the entry, just flipped.','That is the whole pattern. From here we keep running it.'],key:1},
+ {id:'again',title:'Reverse it, run it again',acts:[pass('5','4',0,.6,'Reverse it: <b>5</b> to <b>4</b>'),...shift(flexAll(true,{p:'5',s:'2',c:'3'}),.6)],
+  cues:['<b>5</b> reverses the ball to <b>4</b>.','Now the left side runs it: <b>2</b> sets the flex screen and <b>3</b> cuts to the right block.','<b>5</b> screens down for <b>2</b>, then fills the left corner.','Every reversal is another flex cut. Keep it going until we get a layup or an open shot.'],key:3},
+ {id:'corner',title:'Ball to the corner: double screen',from:'fill',branch:true,acts:[pass('5','4',0,.6,'Reverse it: <b>5</b> to <b>4</b>'),...shift(flexCorner(true,{h:'4',cc:'1',k:'3',p:'5',s:'2'}),.6)],
+  cues:['<b>5</b> reverses it to <b>4</b> and the flex cut starts. As <b>3</b> comes through, <b>4</b> passes to the corner, <b>1</b>.','A pass to the corner turns the down screen into a double. <b>5</b> screens down for <b>2</b> like always, and <b>4</b>, the passer, steps in as the second screener, just outside the paint near the middle of the free throw line.','<b>2</b> comes off <b>5</b>\'s down screen on the outside, then curls over the top of <b>4</b>\'s screen, on the halfcourt side, to the spot <b>4</b> just left. We want the 3.','<b>4</b> pops out to the top spot <b>5</b> left. <b>5</b> fills the corner and <b>3</b> posts up on the block.'],key:2},
+ {id:'full',title:'The full play, run twice',full:true,
+  cues:['<b>Run 1:</b> dribble right and run it back and forth four times. On the next flex cut, lead pass for the layup.','<b>Run 2:</b> dribble left. Two normal flex cuts, then two times the ball goes to the corner off the flex cut and the down screen becomes a double. The 3 comes off the second one.','Same five jobs every time: pass, flex screen, flex cut, screen the screener, fill.'],key:2},
+ {id:'jobs',title:'Defense On',full:true,jobs:true}];
+
+function flexLayup(m,{h,s,c}){const P=q=>M(m,q);return [
+  mv('scr',s,[P([712,205])],0,.7,`<b>${s}</b> sets the flex screen`,{face:[m?-1:1,-.25]}),
+  mv('cut',c,[P([930,200]),P([800,305]),P([690,300]),P([580,232])],.5,1.6,`<b>${c}</b> comes off the screen`),
+  {k:'note',t:1.15,d:1.4,tag:[P([470,398]),'LEAD PASS'],say:`<b>${h}</b> throws it as soon as <b>${c}</b> comes off the screen`},
+  dfx(.75,{['X'+c]:{spot:P([792,186])}}),dfx(1.75,{['X'+c]:null}),
+  pass(h,c,1.35,.55,`<b>${h}</b> leads <b>${c}</b> to the basket`),
+  mv('cut',c,[P([535,205])],2.15,.4,`<b>${c}</b> finishes the layup`),
+  {k:'shot',p:c,t:2.55,d:.35,label:'LAYUP',say:`<b>${c}</b> finishes the layup`}]}
+/* full play: track who is in each spot so every pass, screen and cut goes to the right player */
+function compose(left,plan){
+  const sl={LC:'3',RC:'2',LB:'5',RB:'4'},fl=left?'4':'5';let X=left?'R':'L',t=2.8;
+  const acts=[...entry(left,'1',fl)];sl[X+'T']=fl;sl[(X==='L'?'R':'L')+'T']='1';sl[X+'B']=null;
+  for(const k of plan){
+    const Y=X==='L'?'R':'L',m=X==='R';
+    if(k==='rev'){acts.push(pass(sl[X+'T'],sl[Y+'T'],t,.6,`Reverse it: <b>${sl[X+'T']}</b> to <b>${sl[Y+'T']}</b>`));X=Y;t+=.6}
+    else if(k==='flex'){const p=sl[Y+'T'],sc=sl[Y+'B'],c=sl[Y+'C'];acts.push(...shift(flexAll(m,{p,s:sc,c}),t));sl[X+'B']=c;sl[Y+'T']=sc;sl[Y+'C']=p;sl[Y+'B']=null;t+=4.1}
+    else if(k==='layup'){acts.push(...shift(flexLayup(m,{h:sl[X+'T'],s:sl[Y+'B'],c:sl[Y+'C']}),t));t+=3}
+    else{const h=sl[X+'T'],cc=sl[X+'C'],kc=sl[Y+'C'],sc=sl[Y+'B'],p=sl[Y+'T'];acts.push(...shift(flexCorner(m,{h,cc,k:kc,p,s:sc},k==='corner3'),t));sl[X+'T']=sc;sl[Y+'T']=h;sl[X+'B']=kc;sl[Y+'C']=p;sl[Y+'B']=null;t+=5.8}}
+  return acts}
+const RUN1=()=>compose(false,['flex','rev','flex','rev','flex','rev','flex','rev','layup']);
+const RUN2=()=>compose(true,['flex','rev','flex','rev','corner','rev','corner3']);
+const GAP=1.6;
+function build(steps,start,holder,fullRuns){let cur={pos:start,holder};const byId={};
+ for(const s of steps){
+   if(s.full){s.runs=fullRuns().map(r=>resolve({start:{...start,...(r[2]||{})},holder,acts:r[0],label:r[1]}))}
+   else{const st=s.from?byId[s.from]:cur;s.runs=[resolve({start:{...st.pos,...(s.add||{})},holder:st.holder,acts:s.acts})];
+     const r=s.runs[0];byId[s.id]={pos:r.endPos,holder:r.endHolder};if(!s.branch)cur=byId[s.id]}
+   s.offs=[];let o=0;for(const r of s.runs){s.offs.push(o);o+=r.end+GAP}s.total=s.full?o-GAP:s.runs[0].end}}
+build(STEPS,SET,'1',()=>[[RUN1(),'Run 1 · layup'],[RUN2(),'Run 2 · corner']]);
+const LOOKS={
+ set:[['Spread the floor','Corners deep, feet behind the line. If one defender can guard two of us, we are too close.'],['Eyes up','<b>1</b> reads the floor before she picks a side.']],
+ go:[['Flash hard, flash big','Sprint to the elbow with two hands up as a target. A slow flash gets denied.'],['Sell the dribble','<b>1</b> dribbles with purpose, eyes on the flasher, not the floor.'],['Entry denied?','Don\'t force it. Keep the dribble alive, reset, and flash again.']],
+ entry:[['Pass on time','Hit the flasher as she arrives and turns, chest high, to her target hand.'],['Catch and face','<b>5</b> lands on two feet, pivots to face the rim and sees the whole floor. Triple threat first.'],['Fake a pass to make a pass','Defender in the lane? Show it high, throw it low.']],
+ flex:[['When to pass it','As soon as <b>2</b> comes off the screen. Lead her to the basket: throw it where she is going, not where she is. A late pass gets deflected.'],['How to tell if it\'s open','Watch the screener\'s defender, X4. She stays home on <b>4</b>: the cutter is open. She steps out to help: the cutter is covered and <b>4</b> is the open one.'],['Be active with the ball','Pass fakes and ball fakes move the defense. Make X4 and X5 show their hand before you throw it.'],['Don\'t force it','Cutter covered? Fake it and keep it moving. The down screen is coming next.'],['Cutter: set it up','Walk your defender toward the baseline, then cut hard over the top, shoulder to shoulder with the screener, hand up.'],['Screener: be a wall','Wide base, hold it, no moving screen. Let the cutter come to you.']],
+ down:[['Screen the defender, not the air','<b>1</b> finds X4 and hits her. Feet set, hold it.'],['Come off tight','<b>4</b> waits for the screen, comes off shoulder to shoulder, hands ready, square to the rim.'],['Read it','If X4 helped on the flex cut, <b>4</b> is wide open up top. Catch and shoot or catch and attack.'],['Ball handler stays alive','<b>5</b> holds the ball the whole time. Ball fakes keep the defense honest while the screens happen.']],
+ fill:[['Fill, don\'t drift','Sprint to the corner, feet behind the line. That spacing opens the next flex cut.'],['Corners are shooters','Be ready to catch and shoot when the ball swings.']],
+ again:[['Reverse with purpose','Every reversal moves the defense. Catch, look at the cutter, then the screener.'],['Patience','Run it as many times as it takes. We want a layup or an open shot, not the first shot.'],['Don\'t force it','A covered cut is not a reason to throw it. Fake, reverse, run it again.']],
+ corner:[['When to hit the corner','While the flex cut is going through. The ball goes to the corner, the down screen becomes a double.'],['What we want','A 3. The shooter comes off both screens behind the arc, feet set, and lets it go.'],['Shooter: stay high','Come off the first screen on the outside, tight to the screener, then over the top of the second screen on the halfcourt side. Square up before the catch.'],['Screeners: hold it','Feet set, still, wide. The passer gets there fast after the throw and screens the shooter\'s defender.'],['Corner: hit her on time','Throw it as she clears the second screen, right to her shooting pocket. Don\'t make her reach.'],['Look inside','The flex cutter is on the ball-side block with the ball in the corner. If she has her defender sealed, feed the post.']],
+
+ full:[['Be active','Pass fakes, ball fakes, V-cuts. A still offense is easy to guard.'],['Don\'t force it','Good shot or keep running it. Every reversal is another chance.'],['Talk','Screeners call the name of the player they are screening for.']]};
+const FX=STEPS.find(s=>s.id==='flex').runs[0];
+const DEF={X1:[680,462],X2:[930,180],X3:[112,150],X4:[635,252],X5:[412,440]};
+const scr4=()=>mv('scr','4',[[712,205]],0,.7,'<b>4</b> sets the flex screen',{face:[1,-.25]});
+const cut2=()=>mv('cut','2',[[930,200],[800,300],[640,300],[480,270],[372,236]],.5,1.9,'<b>2</b> cuts over the top of the screen');
+const x2t=()=>mv('cut','X2',[[880,232],[795,207]],.6,1.1,'X2 trails and runs into the screen');
+function mkRead(label,blurb,acts){const r=resolve({start:{...FX.start,...DEF},holder:'5',acts,label});return {read:true,label,blurb,runs:[r],total:r.end,offs:[0]}}
+const READS={flex:[
+ mkRead('X4 stays home','The screener\'s defender stays with <b>4</b>. Throw it as soon as <b>2</b> comes off the screen and lead her to the basket.',[scr4(),mv('cut','2',[[930,200],[800,305],[690,300],[580,232]],.5,1.6,'<b>2</b> cuts over the top of the screen'),x2t(),mv('cut','X4',[[664,222]],.2,.6,''),
+  {k:'note',t:1.15,d:1.3,tag:[[470,398],'PASS IT NOW'],say:'X4 stays home. <b>2</b> is open the moment she comes off the screen'},
+  pass('5','2',1.35,.55,'Lead pass to the basket'),
+  mv('cut','2',[[535,200]],2.15,.4,'<b>2</b> finishes the layup')]),
+ mkRead('X4 helps','The screener\'s defender jumps the cutter. Don\'t force it: fake, then find the screener.',[scr4(),cut2(),x2t(),mv('cut','X4',[[700,302]],.6,.6,'X4 steps out to help on the cutter'),mv('cut','X4',[[560,295],[440,282]],1.3,1.2,''),
+  {k:'note',t:1.4,d:1.6,tag:[[600,394],"DON'T FORCE IT"],say:'<b>2</b> is covered. Don\'t force it'},
+  {k:'note',t:1.9,d:1.3,tag:[[368,566],'PASS FAKE'],say:'<b>5</b> pass fakes to move the defense'},
+  mv('scr','1',[[724,390],[712,292]],1.6,1.2,'<b>1</b> screens down for <b>4</b>'),
+  mv('cut','X1',[[665,338]],1.7,1.1,''),
+  mv('cut','4',[[805,292],[685,490]],2.7,1.3,'X4 left her. The screener is the open one'),
+  pass('5','4',3.6,.6,'Hit <b>4</b> at the top'),
+  {k:'note',t:4.2,d:2.4,tag:[[685,578],'OPEN'],say:'<b>4</b>: catch and shoot or attack the gap'}])]};
+
+/* ---------- Cycle ---------- */
+/* Rules: bigs return to the elbow after the roll or pop; the wing always cuts when the big catches.
+   One unit, ball screen on side A (left unless mirrored): h = handler on the A wing, ba = A-side big,
+   bb = other big, hi = high player on the far side (cuts), lo = low player in the far corner (lifts). */
+const CSET={1:[525,640],2:[90,465],3:[960,465],4:[390,485],5:[660,485]};
+const CW=[90,465];/* wing spot: wide, foul line extended */
+function cyParts(m,{h,ba,bb,hi,lo},layup=false,alt=null){const P=q=>M(m,q),A=alt||CY_WING;return {
+  screen:[mv('scr',ba,[P(A.sp)],0,.9,`<b>${ba}</b> comes out and sets the ball screen for <b>${h}</b>`,{face:[m?-A.face[0]:A.face[0],A.face[1]],tag:[P(A.tag),'BALL SCREEN']}),
+          mv('drib',h,A.drive.map(P),.8,1.6,`<b>${h}</b> comes off the screen and drives until she touches the paint`),
+          layup?mv('cut',ba,[P([300,380]),P([440,262])],1.1,1.2,`<b>${ba}</b> rolls hard to the rim`):mv('cut',ba,A.roll.map(P),1.1,1.1,`<b>${ba}</b> rolls to the rim`)],
+  pop:[mv('cut',bb,[P([600,640])],0,1,`<b>${bb}</b> pops out to the top`),
+       pass(h,bb,1,.5,`<b>${h}</b> kicks it back out to <b>${bb}</b>: the reset pass`)],
+  /* the catch is the signal: wing cut, roller back to the elbow, driver back out wide, corner lifts. All at once. */
+  cut:[mv('cut',h,[P(CW)],0,1.1,''),
+       mv('cut',ba,[P([390,485])],0,1.1,'',{tag:[P([390,560]),'BACK TO THE ELBOW']}),
+       {k:'note',t:0,d:1.6,tag:[P([525,420]),'WING CUTS']},
+       mv('cut',hi,wingCut([960,465]).map(P),0,2.3,`<b>${bb}</b> catches: <b>${hi}</b> cuts, <b>${ba}</b> back to the elbow, <b>${h}</b> back out wide. All at once`),
+       mv('cut',lo,[P([960,465])],.1,1.1,''),
+       {k:'note',t:1.1,d:.01,say:`<b>${lo}</b> lifts out of the corner to the wing`,tag:[[0,-99],'']}],
+  swing:[pass(bb,lo,0,.6,`<b>${bb}</b> swings it to <b>${lo}</b> on the wing`)]}}
+/* wing cut: a straight line at the basket, then one smooth banana curl out to the far corner (drawn from the right side) */
+function wingCut(S){const T=[565,232],E=[62,130],P2=[207,145],dx=T[0]-S[0],dy=T[1]-S[1],n=Math.hypot(dx,dy),P1=[T[0]+dx/n*150,T[1]+dy/n*150];
+  const pts=[[(S[0]+T[0])/2,(S[1]+T[1])/2],T];
+  for(const t of [.2,.4,.6,.8,1]){const a=(1-t)**3,b=3*(1-t)**2*t,c=3*(1-t)*t*t,e=t**3;pts.push([a*T[0]+b*P1[0]+c*P2[0]+e*E[0],a*T[1]+b*P1[1]+c*P2[1]+e*E[1]])}
+  return pts}
+/* where the ball screen is set: on the wing (pass entry, dribble push, every swing) or right at the catch after a handoff */
+const CY_WING={sp:[170,510],face:[-1,-.35],tag:[175,410],drive:[[110,555],[215,595],[330,560],[425,455]],roll:[[265,400],[350,290]]};
+const CY_DHO={sp:[295,570],face:[-1,.12],tag:[120,668],drive:[[245,640],[340,640],[405,545],[428,455]],roll:[[330,440],[355,300]]};
+function cyUnit(m,r,alt){const u=cyParts(m,r,false,alt);return [...u.screen,...shift(u.pop,1.4),...shift(u.cut,2.9),...shift(u.swing,4.2)]}
+function cyFinal(m,r){const u=cyParts(m,r,true),P=q=>M(m,q);return [...u.screen,mv('cut',r.bb,[P([600,640])],1.4,1,`<b>${r.bb}</b> pops out to the top`),
+  dfx(.95,{['X'+r.ba]:{spot:P([238,628])}}),dfx(1.55,{['X'+r.ba]:{spot:P([352,548])}}),dfx(2.35,{['X'+r.ba]:null}),
+  pass(r.h,r.ba,2.4,.45,`<b>${r.h}</b> touches the paint and hits <b>${r.ba}</b> on the roll`),{k:'shot',p:r.ba,t:2.9,d:.45,label:'LAYUP',say:`<b>${r.ba}</b> finishes the layup`}]}
+const CUT1=[[430,560],[318,462],[330,350],[400,250],[525,226],[690,192],[870,150],[988,130]];
+const CY_ENTRY={
+  pass:{t:2,first:{h:'2',lo:'1'},acts:()=>[pass('1','2',0,.6,'<b>1</b> passes to <b>2</b> on the wing'),
+    mv('cut','1',CUT1,.5,2.6,'<b>1</b> cuts hard to the rim'),dfx(.4,{X1:{follow:'1',side:'front'}}),dfx(2.1,{X1:null}),dfx(1.3,{X3:{spot:[548,272]}}),dfx(2.05,{X3:null}),
+    {k:'note',t:1.35,d:1.75,line:[[128,440],[470,238]],tag:[[255,292],'OPEN? LAYUP!'],say:'<b>1</b> is cutting to the rim. If she is open, <b>2</b> hits her for the layup!'}]},
+  push:{t:1.8,first:{h:'1',lo:'2'},acts:()=>[mv('drib','1',[[400,615],[240,565],CW],0,1.7,'<b>1</b> dribbles right at <b>2</b>: the dribble push'),
+    mv('cut','2',wingCut([960,465]).map(q=>M(true,q)),.3,2.5,'<b>2</b> cuts straight to the basket, then curls out to the opposite corner'),dfx(.2,{X2:{follow:'2',side:'front'}}),dfx(1.9,{X2:null}),dfx(.85,{X3:{spot:[505,292]}}),dfx(1.75,{X3:null})]},
+  dho:{t:2.3,alt:CY_DHO,first:{h:'2',lo:'1'},acts:()=>[mv('drib','1',[[420,600],[275,520],[170,478]],0,1.4,'<b>1</b> dribbles at <b>2</b>, staying between her and the basket'),
+    mv('cut','2',[[80,530],[125,572],[175,560]],.5,1,'<b>2</b> comes around the outside of <b>1</b>'),
+    pass('1','2',1.5,.25,'Handoff: <b>1</b> hands it to <b>2</b>'),
+    {k:'note',t:1.5,d:1.2,tag:[[105,648],'HANDOFF']},
+    mv('drib','2',[[215,580]],1.75,.45,''),
+    mv('cut','1',[[138,420],[150,330],[210,262],[305,222],[415,210],[525,214],[640,206],[770,186],[885,158],[988,130]],1.75,2.6,'<b>1</b> keeps her momentum: a full banana cut to the opposite corner'),dfx(1.6,{X1:{follow:'1',side:'front'}}),dfx(3.2,{X1:null}),dfx(2.4,{X3:{spot:[470,268]}}),dfx(3.3,{X3:null})]}};
+function cyRun(kind,n){const E=CY_ENTRY[kind];const acts=[...E.acts()];let t=E.t,m=false;
+  let r={h:E.first.h,ba:'4',bb:'5',hi:'3',lo:E.first.lo};
+  for(let i=0;i<n;i++){acts.push(...shift(cyUnit(m,r,i===0?E.alt:null),t));t+=4.8;r={h:r.lo,ba:r.bb,bb:r.ba,hi:r.h,lo:r.hi};m=!m}
+  acts.push(...shift(cyFinal(m,r),t));return acts}
+const CU=cyParts(false,{h:'2',ba:'4',bb:'5',hi:'3',lo:'1'}),CU2=cyParts(true,{h:'1',ba:'5',bb:'4',hi:'2',lo:'3'});
+const CSTEPS=[
+ {id:'set',title:'The set',acts:[],labels:[[525,708,'POINT'],[90,535,'WING'],[960,535,'WING'],[390,552,'ELBOW'],[660,552,'ELBOW']],cap:'1 up top, two wings, two bigs at the elbows',
+  cues:['<b>1</b> up top with the ball.','<b>2</b> and <b>3</b> on the wings, wide, foul line extended.','<b>4</b> and <b>5</b>, our bigs, at the elbows. Those two rules run the whole play.'],key:1},
+ {id:'e-pass',title:'Entry 1: pass to the wing',acts:CY_ENTRY.pass.acts(),
+  cues:['<b>1</b> passes to <b>2</b> on the wing.','<b>1</b> cuts hard to the rim. If she is open, <b>2</b> hits her for the layup!','No layup: <b>1</b> keeps going all the way to the opposite corner and <b>4</b> comes to screen for <b>2</b>. That is where every entry ends up.'],key:1},
+ {id:'e-push',title:'Entry 2: dribble push',from:'set',branch:true,acts:[...CY_ENTRY.push.acts(),...shift(cyParts(false,{h:'1',ba:'4',bb:'5',hi:'3',lo:'2'}).screen,1.8)],
+  cues:['<b>1</b> dribbles right at <b>2</b>.','<b>2</b> sees the push and cuts straight to the basket, then curls out to the opposite corner.','<b>1</b> ends up on the wing with the ball, and she is the one who gets the ball screen from <b>4</b>.'],key:1},
+ {id:'e-dho',title:'Entry 3: dribble handoff',from:'set',branch:true,acts:[...CY_ENTRY.dho.acts(),...shift(cyParts(false,{h:'2',ba:'4',bb:'5',hi:'3',lo:'1'},false,CY_DHO).screen,2.3)],
+  cues:['<b>1</b> dribbles at <b>2</b>. The dribbler is always the one closer to the basket.','<b>2</b> comes around the outside of <b>1</b> and takes the handoff.','<b>1</b> keeps her momentum and runs a full banana cut to the opposite corner, just like she passed it.','<b>4</b> sets the ball screen for <b>2</b> right where she caught it. From here the motion is the same.'],key:1},
+ {id:'screen',title:'Ball screen, drive, roll',from:'e-pass',acts:[...CU.screen,{k:'note',t:2.2,d:.8,tag:[[525,395],'TOUCH THE PAINT'],say:'<b>2</b> touches the paint. Now it is the roll or the reset'}],
+  cues:['<b>4</b>, the big on the ball side, comes out and sets a ball screen for <b>2</b>.','<b>2</b> comes off it and drives until she touches the paint.','<b>4</b> rolls to the rim. Open? Hit her.','Shown from entry 1. After a dribble push it is <b>1</b> using this screen and <b>2</b> in the corner.'],key:1},
+ {id:'pop',title:'Pop to the top: the reset pass',acts:[...CU.pop,{k:'note',t:1.5,d:1,tag:[[790,662],'OPEN 3? SHOOT IT'],say:'<b>5</b> catches. If the 3 is open, shoot it!'}],
+  cues:['<b>5</b>, the other big, pops out to the top.','<b>2</b> kicks it out to <b>5</b>: the reset pass.','<b>5</b>: if the 3 is open, shoot it.'],key:2},
+ {id:'cut',title:'Big catches: everyone moves at once',acts:[...CU.cut,{k:'note',t:0,d:2.3,tag:[[330,700],'ALL AT ONCE']}],
+  cues:['The moment <b>5</b> catches, it all happens at the same time:','<b>3</b> cuts: straight line at the basket, then a banana curl out to the far corner. Rule 2: the wing always cuts when a big catches.','<b>4</b> goes back to the elbow. Rule 1.','<b>2</b> floats back out wide to the wing, foul line extended.','<b>1</b> lifts out of the corner to the wing, ready for the swing.'],key:0},
+ {id:'again',title:'Swing it, run it again',acts:[...CU.swing,...shift(CU2.screen,.6),...shift(CU2.pop,2),...shift(CU2.cut,3.5)],
+  cues:['<b>5</b> swings it to <b>1</b> on the wing and goes straight to set her ball screen.','Same thing on this side: <b>1</b> drives to the paint, <b>5</b> rolls, <b>4</b> pops to the top for the reset.','<b>4</b> catches, and it all happens at once: <b>2</b> cuts, <b>5</b> back to the elbow, <b>1</b> back out wide, <b>3</b> lifts. It keeps cycling until we get a layup or an open shot.'],key:2},
+ {id:'full',title:'The full play, all three entries',full:true,
+  cues:['<b>Pass entry:</b> around three times, then <b>2</b> hits <b>5</b> on the roll for the layup.','<b>Dribble push</b> and <b>handoff:</b> different start, same motion.','Every time: ball screen, drive to the paint, roll, reset to the big. Then all at once: wing cuts, big back to the elbow, driver back out wide, corner lifts. Swing it.'],key:2},
+ {id:'jobs',title:'Defense On',full:true,jobs:true}];
+build(CSTEPS,CSET,'1',()=>[[cyRun('pass',3),'Pass entry'],[cyRun('push',2),'Dribble push'],[cyRun('dho',2),'Handoff']]);
+const CLOOKS={
+ set:[['Spread it out','Wings wide at the free throw line extended. Bigs on the elbows, not inside them.'],['Know the two rules','Bigs back to the elbow after the roll or pop. The wing always cuts when a big catches.']],
+ 'e-pass':[['Look for the layup','<b>1</b> cuts hard to the rim right after the pass. If she beats her defender, <b>2</b> hits her right away. That is a layup.'],['Pass and cut hard','Don\'t jog through. No pass? Sprint all the way to the far corner.']],
+ 'e-push':[['Wing: read the dribble','When <b>1</b> dribbles at you, go. Cut hard to the rim, then through to the far corner.'],['Point: keep coming','Dribble right into the spot she left. You are the wing now.']],
+ 'e-dho':[['Dribbler stays inside','<b>1</b> is always the one closer to the basket. <b>2</b> comes around the outside of her.'],['Tight handoff','Shoulder to shoulder. Hand it, don\'t toss it.'],['Sell it','<b>1</b> cuts like she passed it, all the way to the corner.'],['Wing: take it with a purpose','Grab it, keep the dribble, and get ready for the screen.']],
+ screen:[['Handler: wait for it','Let the screen get there. Come off it shoulder to shoulder so your defender can\'t slip through.'],['Touch the paint','Drive until you touch the paint. That pulls the defense in and opens up the roll and the reset.'],['Screener: roll hard','Feet set for the screen, then roll to the rim with a target hand up. Open? Layup.'],['Don\'t force it','Roll is covered? The big at the top is the next pass.']],
+ pop:[['Pop on time','<b>5</b> pops to the top as the ball comes middle. Get there with hands ready.'],['Open 3? Shoot it','Big catching the reset pass: if your defender sagged into the paint on the drive, catch and shoot the 3.'],['Catch and face','<b>5</b> catches, pivots, and sees the whole floor before she swings it.']],
+ cut:[['All at once','The catch is the signal. The wing cuts, the roller goes back to the elbow and the driver floats back out wide, all at the same time.'],['Cut to score','Straight line at the basket, hard, looking for the ball. If she is open, the big hits her for the layup. No ball: banana curl out to the far corner.'],['Back to the elbow','The roller doesn\'t camp in the paint. Big catches up top, back to the elbow. Every time.'],['Float out wide','The driver gets back out to the wing, foul line extended. Wide spacing keeps the lane open for the next cut.'],['Lift on time','The corner lifts to the wing as the big catches, so the swing pass is there.']],
+ again:[['Be patient','It keeps cycling. We want a layup or an open shot, not the first shot.'],['Same rules every time','Bigs back to the elbow. Wing cuts when the big catches.']],
+ full:[['Be active','Pass fakes, ball fakes, hard cuts. A still offense is easy to guard.'],['Don\'t force it','Good shot or keep cycling.'],['Talk','Bigs call the screen. Cutters call for the ball.']]};
+const CJOBS=[['Point guard on the pass entry','Pass to the wing and cut hard to the rim. Open? Be ready for the ball and the layup. If not, go all the way through to the far corner.'],['Ball on the wing','Use the ball screen and drive until you touch the paint. Hit the roller if she is open, otherwise reset it to the big at the top. Then float back out wide to the wing, foul line extended.'],['Big on the ball side','Set the ball screen and roll hard to the rim. When the big up top catches, back to the elbow.'],['Big on the other side','Pop out to the top for the reset pass. Open 3? Shoot it. If not, swing it to the wing, then go set her ball screen.'],['Wing or slot on the other side','The big catches, you cut. To the rim and all the way to the far corner.'],['Corner on the other side','Lift to the wing when the big catches. Catch the swing and use the ball screen.']];
+/* ---------- Otis, Slice, Ram, Up, Down (man) and High-Low, Slide (zone) ---------- */
+/* ======== shared helpers for the set plays and zone plays ======== */
+const SET5={1:[525,640],2:[90,465],3:[960,465],4:[390,485],5:[660,485]};
+const LBL5=[[525,708,'POINT'],[90,535,'WING'],[960,535,'WING'],[390,552,'ELBOW'],[660,552,'ELBOW']];
+const shoot=(p,t,d,label,say)=>({k:'shot',p,t,d,label,say});
+const note=(t,d,tag,say,line)=>({k:'note',t,d,tag:tag||[[0,-99],''],say,line});
+const actsEnd=a=>Math.max(0,...a.map(x=>x.t+x.d));
+function seq(...parts){let t=0;const out=[];for(const a of parts){out.push(...shift(a,t));t+=actsEnd(a)+.3}return out}
+/* full play at game speed: each part starts as soon as the players in it are free (and the ball is where it needs to be),
+   not when everyone on the floor has stopped. parts: [acts, notBefore (seconds after the previous part started)] */
+function flow(parts,holder='1'){const busy={},drib={},ball={[holder]:0},out=[];let prev=0;
+  for(const [acts,nb=0] of parts){let o=prev+nb;const seen=new Set(),got=new Set();
+    for(const a of [...acts].sort((x,y)=>x.t-y.t)){
+      if(a.k==='note')continue;
+      if(a.k==='pass'||a.k==='shot'){
+        if(!got.has(a.p)){if(ball[a.p]!=null)o=Math.max(o,ball[a.p]-a.t);o=Math.max(o,(drib[a.p]||0)-a.t)}
+        if(!seen.has(a.p)){seen.add(a.p);o=Math.max(o,(busy[a.p]||0)-a.t)}
+        if(a.k==='pass'){if(!seen.has(a.to))o=Math.max(o,(busy[a.to]||0)-a.t-a.d-.05);got.add(a.to)}
+        continue}
+      if(a.k==='drib'&&!got.has(a.p)&&ball[a.p]!=null)o=Math.max(o,ball[a.p]-a.t);
+      if(!seen.has(a.p)){seen.add(a.p);o=Math.max(o,(busy[a.p]||0)-a.t+.05)}}
+    for(const a of acts){const t=a.t+o;out.push({...a,t});
+      if(a.k==='pass'){busy[a.p]=Math.max(busy[a.p]||0,t);ball[a.to]=t+a.d}
+      else if(a.k==='shot')busy[a.p]=Math.max(busy[a.p]||0,t);
+      else if(a.k!=='note'){busy[a.p]=Math.max(busy[a.p]||0,t+a.d);if(a.k==='drib')drib[a.p]=t+a.d}}
+    prev=o}
+  return out}
+const mkThumb=(steps,i,label,kind)=>id=>{const s=steps[i];return svgFull(id,label,paint(id,scene(s.runs[0],s.total,'thumb')),kind)};
+const PUSH=()=>[mv('drib','1',[[400,615],[240,560],[120,505]],0,1.6,'<b>1</b> dribbles at <b>2</b>: the dribble push'),
+  mv('cut','2',[[150,335],[245,250],[358,238]],.45,1.2,'<b>2</b> curls down to the block')];
+
+/* ---------- Otis ---------- */
+const OT={
+ dho:()=>[mv('drib','1',[[420,600],[275,520],[170,478]],0,1.4,'<b>1</b> dribbles at <b>2</b>. <b>2</b> waits for her'),
+   mv('cut','2',[[80,530],[125,572],[175,560]],.6,.9,'<b>2</b> comes around the outside to take it'),
+   pass('1','2',1.5,.25,'Handoff: <b>1</b> to <b>2</b>'),note(1.5,1.2,[[105,648],'HANDOFF']),
+   mv('cut','3',[[905,385],[850,300]],1.6,.8,'<b>3</b>, the opposite wing, starts her cut toward the basket')],
+ elev:()=>[mv('cut','4',[[348,455]],0,.6,''),
+   mv('cut','1',[[255,400],[340,320]],0,.9,'<b>1</b> joins <b>4</b> on the lane line: the elevator doors',{tag:[[215,300],'ELEVATOR']}),
+   mv('drib','2',[[290,615],[400,625],[480,600]],.6,1.6,''),
+   mv('cut','3',[[700,335],[530,375],[345,388],[210,420],[95,445]],.6,2,'<b>3</b> cuts across the lane and through the doors. <b>2</b> dribbles at <b>5</b>'),
+   mv('cut','4',[[346,421]],1.9,.3,''),mv('cut','1',[[343,355]],1.9,.3,'The doors close behind her')],
+ back:()=>[note(0,1.7,[[125,540],'LOUD!'],'<b>3</b> comes out of the doors calling for it. LOUD!'),
+   mv('cut','5',[[690,545]],.1,.45,''),
+   mv('cut','5',[[680,420],[625,300],[570,235]],.55,.9,'<b>2</b> dribbled at her, so <b>5</b> cuts backdoor',{tag:[[790,330],'BACKDOOR!']}),
+   pass('2','5',1.15,.4,'<b>2</b> hits <b>5</b> going to the rim'),shoot('5',1.6,.4,'LAYUP','<b>5</b> finishes the layup')],
+ shot:()=>[pass('2','3',0,.6,'Backdoor covered: <b>2</b> hits <b>3</b> out of the doors'),shoot('3',.65,.7,'3!','<b>3</b> knocks down the 3')],
+ /* read: X3 jumps over the top of the doors, so 4 does not close the door, she dives to the rim */
+ over:()=>[mv('cut','4',[[348,455]],0,.6,''),
+   mv('cut','1',[[255,400],[340,320]],0,.9,'<b>1</b> joins <b>4</b> on the lane line: the elevator doors',{tag:[[215,300],'ELEVATOR']}),
+   mv('drib','2',[[290,615],[400,625],[480,600]],.6,1.6,''),
+   mv('cut','3',[[700,335],[530,375],[345,388],[210,420],[95,445]],.6,2,'<b>3</b> cuts for the doors'),
+   mv('cut','X3',[[760,385],[640,412],[520,480],[400,540],[280,530],[175,485]],.7,2,''),
+   note(1.3,1.5,[[655,612],'OVER THE TOP'],'X3 trails, then jumps over the top of the doors'),
+   mv('cut','1',[[343,355]],1.9,.3,''),
+   mv('cut','4',[[420,385],[480,280],[510,215]],1.85,.75,'<b>4</b> does not close the door. She dives to the rim right now',{tag:[[640,300],'DIVE!']}),
+   pass('2','4',2.3,.4,'<b>2</b> hits <b>4</b> on the dive'),shoot('4',2.75,.4,'LAYUP','<b>4</b> finishes the layup')],
+ /* full play at game speed: 3 leaves on the handoff and it is one cut, wing to wing, no stop */
+ full:end=>[mv('drib','1',[[420,600],[275,520],[170,478]],0,1.4,'<b>1</b> dribbles at <b>2</b>. <b>2</b> waits for her'),
+   mv('cut','2',[[80,530],[125,572],[175,560]],.6,.9,'<b>2</b> comes around the outside to take it'),
+   pass('1','2',1.5,.25,'Handoff: <b>1</b> to <b>2</b>. <b>3</b> goes on the handoff: one cut'),note(1.5,1.2,[[105,648],'HANDOFF']),
+   mv('cut','3',[[905,385],[850,300],[700,335],[530,375],[345,388],[210,420],[95,445]],1.4,2.6,''),
+   mv('cut','4',[[348,455]],1.5,.6,''),
+   mv('cut','1',[[255,400],[340,320]],1.8,.85,'<b>1</b> joins <b>4</b>: the elevator doors',{tag:[[215,300],'ELEVATOR']}),
+   mv('drib','2',[[290,615],[400,625],[480,600]],1.9,1.5,'<b>3</b> cuts through the doors. <b>2</b> dribbles at <b>5</b>'),
+   ...(end==='over'?[mv('cut','X3',[[875,440],[790,395],[655,402],[520,472],[400,540],[280,530],[170,485]],1.6,2.4,''),note(2.6,1.4,[[655,612],'OVER THE TOP'],'X3 trails, then jumps over the top of the doors'),mv('cut','1',[[343,355]],3.25,.3,'')]
+     :[mv('cut','4',[[346,421]],3.25,.3,''),mv('cut','1',[[343,355]],3.25,.3,'The doors close behind her')]),
+   mv('cut','5',[[690,545]],3.1,.45,''),
+   ...(end==='back'?[note(3.7,1.5,[[125,540],'LOUD!'],'<b>3</b> comes out of the doors calling for it. LOUD!'),
+     dfx(3.2,{X5:{spot:[568,560]}}),dfx(3.75,{X5:null}),
+     mv('cut','5',[[680,420],[625,300],[570,235]],3.6,.9,'<b>2</b> dribbled at her, so <b>5</b> cuts backdoor',{tag:[[790,330],'BACKDOOR!']}),
+     pass('2','5',4.1,.4,'<b>2</b> hits <b>5</b> going to the rim'),shoot('5',4.55,.4,'LAYUP','<b>5</b> finishes the layup')]
+    :end==='over'?[dfx(3,{X4:{spot:[288,480]}}),dfx(3.6,{X4:null}),mv('cut','4',[[420,385],[480,280],[510,215]],3.3,.75,'<b>4</b> does not close the door. She dives to the rim right now',{tag:[[640,300],'DIVE!']}),
+     pass('2','4',3.75,.4,'<b>2</b> hits <b>4</b> on the dive'),shoot('4',4.2,.4,'LAYUP','<b>4</b> finishes the layup')]
+    :[mv('cut','5',[[680,420],[625,300],[570,235]],3.6,.9,'<b>5</b> cuts backdoor. Covered'),
+     pass('2','3',4.2,.55,'Backdoor covered: <b>2</b> hits <b>3</b> out of the doors'),shoot('3',4.8,.7,'3!','<b>3</b> knocks down the 3')])]};
+const OSTEPS=[
+ {id:'set',title:'The set',acts:[],labels:LBL5,cap:'1 up top, two wings, two bigs at the elbows',
+  cues:['<b>1</b> up top with the ball.','<b>2</b> and <b>3</b> on the wings, wide, foul line extended.','<b>4</b> and <b>5</b>, our bigs, at the elbows.'],key:0},
+ {id:'dho',title:'Dribble handoff',acts:OT.dho(),
+  cues:['<b>1</b> dribbles at <b>2</b>. <b>2</b> waits for her: don\'t come early.','<b>2</b> comes around the outside and takes the handoff. <b>1</b> stays closer to the basket.','<b>3</b>, the opposite wing, starts her cut on the handoff.','Note: in the full play this is one cut. <b>3</b> doesn\'t stop until she is through the doors.'],key:0},
+ {id:'elev',title:'Elevator screen',acts:OT.elev(),
+  cues:['<b>1</b> joins <b>4</b> on the lane line: the elevator doors, with a gap for the cutter.','<b>3</b> cuts across the lane and through the doors to the wing. They slam shut behind her.','At the same time <b>2</b> dribbles right at <b>5</b>.'],key:1},
+ {id:'back',title:'BACKDOOR!',acts:OT.back(),
+  cues:['<b>3</b> comes out of the doors calling for the ball. She needs to be LOUD!','<b>2</b> dribbled at <b>5</b>, so <b>5</b> steps up and cuts backdoor.','<b>2</b> hits <b>5</b> at the rim for the layup.'],key:1},
+ {id:'shot',title:'Option: the elevator shot',from:'elev',branch:true,acts:OT.shot(),
+  cues:['Defense takes away the backdoor?','<b>2</b> hits <b>3</b> coming out of the doors for the shot.'],key:1},
+ {id:'over',title:'Read: X3 jumps over the screen',from:'dho',branch:true,add:{X3:[895,378]},acts:OT.over(),
+  cues:['X3 sees the doors coming and jumps over the top of the screen to beat <b>3</b> to the wing.','That leaves the rim open. <b>4</b> does not close the door: she dives to the basket right now.','<b>2</b> hits <b>4</b> on the dive for the layup.'],key:1},
+ {id:'full',title:'The full play',full:true,
+  cues:['<b>Run 1:</b> handoff, elevator, backdoor layup.','<b>Run 2:</b> same action, backdoor is covered, so <b>3</b> gets the shot out of the doors.','<b>Run 3:</b> X3 jumps over the top of the doors, so <b>4</b> dives to the rim for the layup.'],key:0},
+ {id:'jobs',title:'Defense On',full:true,jobs:true}];
+build(OSTEPS,SET5,'1',()=>[[OT.full('back'),'Backdoor'],[OT.full('shot'),'Elevator shot'],[OT.full('over'),'Over the top',{X3:[905,500]}]]);
+const OLOOKS={
+ set:[['Spacing','Wings wide at the foul line extended, bigs at the elbows.']],
+ dho:[['Wing waits for the PG','Don\'t come early. Let <b>1</b> get to you, then come around the outside for the handoff.'],['Dribbler stays inside','<b>1</b> is closer to the basket. <b>2</b> goes around the outside of her.'],['Opposite wing starts her cut','<b>3</b> starts moving on the handoff so she hits the doors on time.']],
+ elev:[['Doors open, doors shut','<b>1</b> and <b>4</b> leave a gap just wide enough for the cutter, then slam it shut behind her.'],['Cutter: hard and tight','Sprint through the gap and square up for the shot.'],['Dribble at the big','<b>2</b> dribbles right at <b>5</b>. That is the backdoor signal.']],
+ back:[['Be LOUD','<b>3</b> calls for the ball coming out of the doors. Every eye goes to her.'],['Dribble at = backdoor','<b>5</b>\'s defender is watching the elevator. Step up, then cut hard behind her to the rim.'],['Lead the cutter','Bounce pass out in front of her, to the rim.']],
+ shot:[['Read it','Backdoor covered? The shooter coming out of the doors is the next look.']],
+ over:[['4: read X3','Watch X3 as <b>3</b> comes at the doors. She goes over the top? Don\'t close the door: dive to the rim right now.'],['Dive hard','The rim is open for a second. Sprint to it, hands up, show a target.'],['2: find the diver','Eyes up off the dribble. Hit <b>4</b> in front of her, on the way to the rim.'],['Don\'t force it','Diver covered? <b>3</b> is still coming out of the doors and <b>5</b> can still go backdoor.']],
+ full:[['One cut','<b>3</b> leaves on the handoff and doesn\'t stop until she is through the doors.'],['One continuous action','Handoff, cut, doors, backdoor. Nobody stands.']]};
+const OJOBS=[['1, point guard','Dribble at <b>2</b> and hand it off. Then join <b>4</b> as the second elevator door.'],['2, ball-side wing','Wait for <b>1</b>, take the handoff around the outside, dribble at <b>5</b>. Hit the backdoor, the diver or the shooter.'],['3, opposite wing','Go on the handoff. One cut, no stopping: across, through the doors and out, calling for it LOUD.'],['4, ball-side big','Elevator door with <b>1</b>. Close it behind the cutter. X3 jumps over the top? Don\'t close it: dive to the rim right now.'],['5, opposite big','When <b>2</b> dribbles at you, step up and cut backdoor.']];
+
+/* ---------- Slice ---------- */
+const SC={
+ pass:()=>[pass('1','4',0,.6,'<b>1</b> passes into <b>4</b> at the elbow'),
+   mv('cut','1',[[600,610],[715,560],[738,450],[690,350],[560,262],[372,262]],.5,2.2,'<b>1</b> cuts off <b>5</b>, the opposite big, to the basket'),
+   dfx(1.15,{X5:{follow:'1'}}),dfx(2.05,{X5:null}),note(1.3,1.4,[[560,415],'LOOK AT THE CUT!'],'<b>4</b>: look at the cut! Open? Hit her for the layup',[[420,465],[600,320]])],
+ corner:(d=2.4,t2=.2)=>[mv('scr','1',[[368,268]],0,.4,t2<0?'':'<b>1</b> stops on the block: she is the screen',{face:[-1,.25]}),
+   mv('cut','2',[[170,330],[265,232],[380,198],[525,198],[700,188],[880,160],[985,140]],t2,d,'<b>2</b> runs off <b>1</b> along the baseline, all the way to the opposite corner'),
+   mv('cut','5',[[615,625]],.6,.7,''),pass('4','5',1.4,.55,'<b>5</b> pops out to the top. <b>4</b> passes to her: big to big')],
+ down:()=>[mv('scr','4',[[300,375]],0,.8,'<b>4</b> sets a down screen for <b>1</b>',{face:[.4,-1]}),
+   mv('cut','1',[[285,285],[228,362],[212,462],[222,555]],.75,1.3,'<b>1</b> comes off it on the outside and curls up to the wing'),dfx(.95,{X1:{spot:[340,316]}}),dfx(2.3,{X1:null}),
+   pass('5','1',2.05,.55,'<b>5</b> hits <b>1</b>'),
+   mv('cut','4',[[420,310],[505,250]],2.05,.9,'<b>4</b> rolls to the rim'),
+   note(2.6,1.2,[[300,650],'SHOT OR ROLLER'],'<b>1</b>: shoot it, or hit the roller')],
+ roll:()=>[dfx(-.65,{X4:{follow:'1'}}),dfx(.15,{X4:null}),pass('1','4',0,.5,'X4 jumps out on <b>1</b>: she hits <b>4</b> on the roll'),shoot('4',.55,.4,'LAYUP','<b>4</b> finishes')],
+ shot:()=>[shoot('1',.25,.7,'3!','<b>1</b> catches and shoots')]};
+const SCSTEPS=[
+ {id:'set',title:'The set',acts:[],labels:LBL5,cap:'1 up top, two wings, two bigs at the elbows',
+  cues:['<b>1</b> up top with the ball.','<b>2</b> and <b>3</b> on the wings, wide.','<b>4</b> and <b>5</b> at the elbows.'],key:0},
+ {id:'pass',title:'Pass in, slice cut',acts:SC.pass(),
+  cues:['<b>1</b> passes into <b>4</b> at the elbow.','<b>1</b> cuts off <b>5</b>, the opposite big, to the basket and ends on the block.','<b>4</b>: look at the cut! Open? Layup.'],key:2},
+ {id:'corner',title:'Wing runs off the PG',acts:SC.corner(),
+  cues:['<b>2</b> uses <b>1</b> as a screen and runs the baseline, all the way to the opposite corner.','<b>5</b> pops out to the top and <b>4</b> passes to her: big to big.'],key:0},
+ {id:'down',title:'Down screen for the PG',acts:SC.down(),
+  cues:['<b>4</b> sets a down screen for <b>1</b>.','<b>1</b> comes off it on the outside, curls up to the wing, and <b>5</b> hits her.','<b>4</b> rolls to the rim. Shot or hit the roller.'],key:2},
+ {id:'roll',title:'Shot or hit the roller',acts:SC.roll(),
+  cues:['Open? <b>1</b> shoots it.','Her defender jumps out? <b>4</b> is rolling. Hit her for the layup.'],key:1},
+ {id:'full',title:'The full play',full:true,
+  cues:['<b>Run 1:</b> <b>1</b> is open off the down screen. Shoot it.','<b>Run 2:</b> they jump out on <b>1</b>, so she hits <b>4</b> on the roll.'],key:0},
+ {id:'jobs',title:'Defense On',full:true,jobs:true}];
+build(SCSTEPS,SET5,'1',()=>[[flow([[SC.pass()],[SC.corner(1.8,-.45)],[SC.down()],[SC.shot()]]),'Shot'],[flow([[SC.pass()],[SC.corner(1.8,-.45)],[SC.down()],[SC.roll()]]),'Hit the roller']]);
+const SCLOOKS={
+ set:[['Spacing','Wings wide, bigs at the elbows.']],
+ pass:[['Look at the cut!','<b>4</b> catches, faces, and looks for <b>1</b> on the slice cut first. Open? Layup.'],['Cut off the big','<b>1</b> runs her defender into <b>5</b>, shoulder to shoulder.']],
+ corner:[['Use the screen','<b>2</b> sets up her defender, then runs tight off <b>1</b> along the baseline.'],['Sprint','Full speed, all the way to the opposite corner. Don\'t stop short.'],['Big to big','<b>4</b> swings it to <b>5</b>.']],
+ down:[['Screen the defender','<b>4</b> finds <b>1</b>\'s defender and holds it.'],['Come off ready','<b>1</b> curls out to the wing, hands ready, feet set to shoot.']],
+ roll:[['Shot or roller','Open: shoot it. Defense jumps out: <b>4</b> is rolling to the rim.']],
+ full:[['Be patient','Every pass and cut has a look. Take what they give you.']]};
+const SCJOBS=[['1, point guard','Pass into <b>4</b>, slice cut off <b>5</b> to the block, screen for <b>2</b>, then come off <b>4</b>\'s down screen. Shoot it or hit the roller.'],['4, ball-side big','Catch at the elbow and look at the cut. Swing it to <b>5</b>, down screen for <b>1</b>, roll.'],['5, opposite big','Be the wall for the slice cut. Catch from <b>4</b> and hit <b>1</b>.'],['2, ball-side wing','Run off <b>1</b>\'s screen along the baseline, all the way to the opposite corner.'],['3, opposite wing','Stay wide, ready to shoot.']];
+
+/* ---------- Ram ---------- */
+const RM={
+ pass:()=>[pass('1','2',0,.6,'<b>1</b> passes to <b>2</b> on the wing'),
+   mv('cut','1',[[420,595],[298,525],[272,420],[298,330],[345,280]],.5,1.8,'<b>1</b> cuts off <b>4</b>, the ball-side big, to the block')],
+ screen:()=>[mv('scr','4',[[170,510]],0,.7,'<b>4</b> comes out and sets a ball screen for <b>2</b>',{face:[-1,-.35],tag:[[150,640],'BALL SCREEN']}),
+   mv('cut','3',[[735,380]],.1,.9,'',{tag:[[860,320],'ELEVATOR']}),mv('cut','5',[[605,420]],.3,.6,''),
+   mv('drib','2',[[110,555],[215,595],[330,582],[390,545]],.6,1.6,'<b>2</b> attacks the middle off the screen'),
+   mv('cut','1',[[450,255],[570,300],[670,400],[740,520],[760,570]],.6,2,'As <b>2</b> attacks, <b>1</b> cuts across the lane and up through the doors'),
+   mv('cut','4',[[220,430],[265,335]],1.4,.8,''),
+   mv('cut','3',[[703,390]],2.05,.3,''),mv('cut','5',[[637,410]],2.05,.3,'The doors close behind her')],
+ shot:()=>[pass('2','1',0,.6,'<b>2</b> hits <b>1</b> coming out of the doors'),shoot('1',.65,.7,'3!','<b>1</b>: shot')],
+ /* full play: one cut by 1, pass to shot. She hits the doors while 2 is attacking off the ball screen */
+ full:()=>[pass('1','2',0,.6,'<b>1</b> passes to <b>2</b> and cuts off <b>4</b>'),
+   mv('cut','1',[[420,595],[298,525],[272,420],[298,330],[345,280],[450,255],[570,300],[670,400],[740,520],[760,570]],.35,3.6,''),
+   mv('cut','3',[[735,380]],1.3,.9,'',{tag:[[860,320],'ELEVATOR']}),mv('cut','5',[[605,420]],1.6,.6,''),
+   mv('scr','4',[[170,510]],1.7,.6,'<b>4</b> steps out and sets the ball screen. <b>1</b> keeps going: one cut',{face:[-1,-.35],tag:[[150,640],'BALL SCREEN']}),
+   mv('drib','2',[[110,555],[215,595],[330,582],[390,545]],2.15,1.45,'<b>2</b> attacks the middle. <b>1</b> goes through the doors at the same time'),
+   mv('cut','4',[[220,430],[265,335]],2.9,.8,''),
+   mv('cut','3',[[703,390]],3.2,.3,''),mv('cut','5',[[637,410]],3.2,.3,'The doors close behind her'),
+   pass('2','1',3.75,.5,'<b>2</b> hits <b>1</b> coming out of the doors'),shoot('1',4.3,.7,'3!','<b>1</b>: shot')]};
+const RMSTEPS=[
+ {id:'set',title:'The set',acts:[],labels:LBL5,cap:'1 up top, two wings, two bigs at the elbows',
+  cues:['<b>1</b> up top with the ball.','<b>2</b> and <b>3</b> on the wings, wide.','<b>4</b> and <b>5</b> at the elbows.','One continuous action, start to shot.'],key:3},
+ {id:'pass',title:'Pass and cut off the big',acts:RM.pass(),
+  cues:['<b>1</b> passes to <b>2</b> on the wing.','<b>1</b> cuts off <b>4</b>, the ball-side big, to the block.','Note: in the full play <b>1</b> never stops. One cut, block straight to the doors.'],key:1},
+ {id:'screen',title:'Ball screen and elevator',acts:RM.screen(),
+  cues:['<b>4</b>, the big <b>1</b> cut off, sets a ball screen for <b>2</b>. <b>2</b> attacks the middle.','<b>3</b>, the opposite wing, creeps in and sets an elevator screen with <b>5</b>.','<b>1</b> cuts from the block across the lane and up through the doors while <b>2</b> attacks. They close behind her.','Don\'t wait for the ball screen to finish. That clogs it. Timing!'],key:2},
+ {id:'shot',title:'Shot',acts:RM.shot(),
+  cues:['<b>2</b> hits <b>1</b> coming out of the doors.','<b>1</b>: catch and shoot.'],key:1},
+ {id:'full',title:'The full play',full:true,
+  cues:['Pass and cut, ball screen, elevator, shot. One continuous action.'],key:0},
+ {id:'jobs',title:'Defense On',full:true,jobs:true}];
+build(RMSTEPS,SET5,'1',()=>[[RM.full(),'Ram']]);
+const RMLOOKS={
+ set:[['Spacing','Wings wide, bigs at the elbows.']],
+ pass:[['Pass and cut','Cut hard off <b>4</b>, the ball-side big, to the block.']],
+ screen:[['Attack the middle','<b>2</b> uses the ball screen and attacks the middle. Draw eyes.'],['Creep in','<b>3</b> sneaks in to set the elevator with <b>5</b>. Don\'t tip it off early.'],['Sprint through','<b>1</b> sprints from the block across the lane and up through the doors.'],['Doors shut','Close the gap right behind <b>1</b>.']],
+ shot:[['Catch and shoot','<b>1</b> comes out square, hands ready.']],
+ full:[['One cut','<b>1</b> never stops: off <b>4</b>, past the block, across the lane, through the doors.'],['Timing','<b>1</b> goes through the doors while <b>2</b> attacks the paint off the screen. Waiting clogs it.']]};
+const RMJOBS=[['1, point guard','Pass to <b>2</b>, cut off <b>4</b>, and keep going: past the block, across the lane, up through the elevator while <b>2</b> attacks. One cut. Shoot.'],['2, ball-side wing','Use <b>4</b>\'s ball screen, attack the middle, hit <b>1</b> out of the doors.'],['4, ball-side big','Ball screen for <b>2</b>, then roll.'],['3, opposite wing','Creep in and set the elevator with <b>5</b>. Close the doors.'],['5, opposite big','Elevator door with <b>3</b>. Close the doors.']];
+
+/* ---------- Up ---------- */
+const UPA={
+ doors:()=>[mv('cut','4',[[432,490]],0,.7,''),mv('cut','5',[[568,490]],0,.7,'<b>5</b> slides over to <b>4</b> at the free throw line: the elevator',{tag:[[700,580],'ELEVATOR']}),
+   mv('cut','2',[[445,320],[495,420],[500,520],[500,640]],.7,1.6,'<b>2</b> comes straight up through the doors'),
+   mv('cut','4',[[467,490]],1.75,.25,''),mv('cut','5',[[533,490]],1.75,.25,'The doors close behind her')],
+ shot:()=>[pass('1','2',0,.6,'<b>1</b> hits <b>2</b> at the top'),shoot('2',.65,.7,'3!','<b>2</b>: shot')],
+ /* full play: 2 goes to the block and straight up through the doors, one cut */
+ full:()=>[mv('drib','1',[[400,615],[240,560],[120,505]],0,1.6,'<b>1</b> dribbles at <b>2</b>: the dribble push'),
+   mv('cut','2',[[150,335],[245,250],[358,238],[445,320],[495,420],[500,520],[500,640]],.45,2.9,'<b>2</b> goes to the block and comes straight up: one cut'),
+   mv('cut','4',[[432,490]],1.2,.7,''),mv('cut','5',[[568,490]],1.2,.7,'<b>5</b> slides over to <b>4</b> at the free throw line: the elevator',{tag:[[700,580],'ELEVATOR']}),
+   mv('cut','4',[[467,490]],2.75,.25,''),mv('cut','5',[[533,490]],2.75,.25,'<b>2</b> comes through. The doors close behind her'),
+   pass('1','2',3.0,.5,'<b>1</b> hits <b>2</b> at the top'),shoot('2',3.55,.7,'3!','<b>2</b>: shot')]};
+const UPSTEPS=[
+ {id:'set',title:'The set',acts:[],labels:LBL5,cap:'1 up top, two wings, two bigs at the elbows',
+  cues:['<b>1</b> up top with the ball.','<b>2</b> and <b>3</b> on the wings, wide.','<b>4</b> and <b>5</b> at the elbows.'],key:0},
+ {id:'push',title:'Dribble push, wing to the block',acts:PUSH(),
+  cues:['<b>1</b> dribbles at <b>2</b>: the dribble push.','<b>2</b> goes to the block.','Note: in the full play <b>2</b> doesn\'t stop on the block. One cut, block straight up through the doors.'],key:1},
+ {id:'doors',title:'Elevator screen',acts:UPA.doors(),
+  cues:['<b>5</b> slides over to <b>4</b> at the free throw line: the elevator doors.','<b>2</b> comes straight up the lane and through the doors to the top.','The doors close behind her.'],key:1},
+ {id:'shot',title:'Shot',acts:UPA.shot(),
+  cues:['<b>1</b> hits <b>2</b> at the top.','<b>2</b>: catch and shoot.'],key:1},
+ {id:'full',title:'The full play',full:true,cues:['Dribble push, wing to the block, up through the elevator, shot.'],key:0},
+ {id:'jobs',title:'Defense On',full:true,jobs:true}];
+build(UPSTEPS,SET5,'1',()=>[[UPA.full(),'Up']]);
+const UPLOOKS={
+ set:[['Spacing','Wings wide, bigs at the elbows.']],
+ push:[['Dribble push','<b>1</b> dribbles right at <b>2</b>. That is the signal.'],['Wing to the block','<b>2</b> goes straight to the block, not through.']],
+ doors:[['Doors at the free throw line','<b>5</b> slides over to <b>4</b> at the free throw line, leaving a gap just wide enough for <b>2</b>.'],['Up through the middle','<b>2</b> comes straight up the lane, through the doors, to the top.'],['Doors shut','Close them right behind her.']],
+ shot:[['Catch and shoot','Square up before the catch.']],
+ full:[['One cut','<b>2</b> gets all the way to the block, then straight up without stopping.']]};
+const UPJOBS=[['1, point guard','Dribble push at <b>2</b>, then hit her at the top.'],['2, ball-side wing','Go to the block, then up through the doors to the top for the shot.'],['4 and 5, bigs','<b>5</b> slides over to <b>4</b> at the free throw line. Shut the doors behind <b>2</b>.'],['3, opposite wing','Stay wide, ready to shoot.']];
+
+/* ---------- Down ---------- */
+const DNA={
+ down:()=>[mv('scr','4',[[365,330]],0,.8,'<b>4</b>, the ball-side elbow, screens down for <b>2</b>',{face:[0,-1]}),
+   mv('cut','2',[[440,290],[455,400],[465,520],[480,630]],.7,1.4,'<b>2</b> comes off it up through the paint'),
+   mv('cut','4',[[350,245]],1.4,.7,''),
+   pass('1','2',2.15,.55,'<b>1</b> hits <b>2</b> at the top')],
+ attack:()=>[mv('scr','5',[[552,578]],0,.7,'<b>5</b>, the other elbow, sets a low ball screen right on <b>2</b>\'s defender',{face:[-1,.45],tag:[[715,640],'BALL SCREEN']}),
+   mv('drib','2',[[542,652],[622,612],[634,510],[618,445]],.65,1.1,'<b>2</b> attacks straight off the screen into the paint'),
+   mv('cut','3',[[985,300],[988,130]],.8,1,''),
+   mv('cut','5',[[480,600],[410,622]],1.2,.7,'<b>5</b> pops. <b>3</b> fades to the corner')],
+ layup:()=>[mv('drib','2',[[592,330],[552,240]],0,.8,'Nobody helps: <b>2</b> goes all the way to the rim'),shoot('2',.85,.4,'LAYUP','<b>2</b>: layup')],
+ kick:()=>[mv('drib','2',[[598,372]],0,.55,'Help comes: <b>2</b> drives deeper into the paint'),note(.1,1.1,[[790,420],'DEEPER, THEN KICK']),
+   pass('2','3',.6,.6,'<b>2</b> kicks it to <b>3</b> in the corner'),shoot('3',1.25,.7,'3!','<b>3</b>: corner 3')],
+ pop:()=>[pass('2','5',0,.6,'<b>2</b> hits <b>5</b> on the pop'),shoot('5',.65,.7,'3!','<b>5</b>: shot')],
+ dump:()=>[mv('drib','2',[[598,372]],0,.55,'<b>2</b> keeps attacking. <b>4</b>\'s defender steps up to help'),mv('cut','4',[[425,222]],.25,.5,''),
+   pass('2','4',.6,.45,'<b>2</b> dumps it down to <b>4</b>'),shoot('4',1.1,.4,'LAYUP','<b>4</b>: layup')],
+ /* full play: one dribble off the ball screen, straight into the read */
+ attackFull:read=>{const ext={layup:[[592,330],[552,240]],kick:[[598,372]],dump:[[598,372]],pop:[]}[read],d={layup:1.75,kick:1.35,dump:1.35,pop:1.1}[read],e=.65+d;
+   const a=[mv('scr','5',[[552,578]],0,.7,'<b>5</b> sets a low ball screen right on <b>2</b>\'s defender',{face:[-1,.45],tag:[[715,640],'BALL SCREEN']}),
+     mv('drib','2',[[542,652],[622,612],[634,510],[618,445],...ext],.65,d,read==='layup'?'<b>2</b> attacks straight off the screen, right into the layup':'<b>2</b> attacks straight off the screen into the paint'),
+     mv('cut','3',[[985,300],[988,130]],.8,1,''),
+     mv('cut','5',[[480,600],[410,622]],1.2,.7,'')];
+   if(read==='layup')a.push(shoot('2',e+.05,.4,'LAYUP','<b>2</b>: layup'));
+   if(read==='kick')a.push(dfx(e-.8,{X3:{spot:[642,316]}}),dfx(e+.05,{X3:null}),note(e-.4,1.1,[[790,420],'DEEPER, THEN KICK'],'Help comes from the corner: <b>2</b> drives deeper'),pass('2','3',e+.05,.6,'<b>2</b> kicks it to <b>3</b> in the corner'),shoot('3',e+.7,.7,'3!','<b>3</b>: corner 3'));
+   if(read==='dump')a.push(dfx(e-.8,{X4:{spot:[515,350]}}),dfx(e+.3,{X4:null}),mv('cut','4',[[425,222]],e-.4,.5,''),pass('2','4',e+.05,.45,'<b>4</b>\'s defender helps: <b>2</b> dumps it down to <b>4</b>'),shoot('4',e+.55,.4,'LAYUP','<b>4</b>: layup'));
+   if(read==='pop')a.push(dfx(.95,{X5:{spot:[574,384]}}),dfx(e+.05,{X5:null}),pass('2','5',e+.05,.6,'Help comes off <b>5</b>: <b>2</b> hits her on the pop'),shoot('5',e+.7,.7,'3!','<b>5</b>: shot'));
+   return a}};
+const DNSTEPS=[
+ {id:'set',title:'The set',acts:[],labels:LBL5,cap:'1 up top, two wings, two bigs at the elbows',
+  cues:['<b>1</b> up top with the ball.','<b>2</b> and <b>3</b> on the wings, wide.','<b>4</b> and <b>5</b> at the elbows.'],key:0},
+ {id:'push',title:'Dribble push, wing to the block',acts:PUSH(),
+  cues:['<b>1</b> dribbles at <b>2</b>: the dribble push.','<b>2</b> goes to the block.'],key:1},
+ {id:'down',title:'Down screen, through the paint',acts:DNA.down(),
+  cues:['<b>4</b>, the ball-side elbow, screens down for <b>2</b>.','<b>2</b> comes off it up through the paint, not around the outside. <b>4</b> steps down to the block.','<b>1</b> hits <b>2</b> at the top.'],key:1},
+ {id:'attack',title:'Attack off the ball screen',acts:DNA.attack(),
+  cues:['<b>5</b>, the other elbow big, sets the ball screen low, right on <b>2</b>\'s defender.','<b>2</b> attacks straight off it into the paint. No wide turn.','<b>5</b> pops back out. <b>3</b> fades to the corner.'],key:1},
+ {id:'layup',title:'Right into the layup',from:'attack',branch:true,acts:DNA.layup(),
+  cues:['Layup first. Don\'t stop.','Nobody steps up? <b>2</b> goes right into the layup.'],key:0},
+ {id:'kick',title:'Deeper, then kick to the corner',from:'attack',branch:true,acts:DNA.kick(),
+  cues:['Help comes from the corner? <b>2</b> drives deeper into the paint so the help has to commit.','Then she kicks it to <b>3</b> for the corner 3.'],key:0},
+ {id:'dump',title:'Or dump it down to 4',from:'attack',branch:true,acts:DNA.dump(),
+  cues:['<b>4</b>\'s defender steps up to stop the drive?','<b>2</b> dumps it down to <b>4</b> on the block. Layup.'],key:1},
+ {id:'pop',title:'Or hit the popper',from:'attack',branch:true,acts:DNA.pop(),
+  cues:['Help comes off <b>5</b>? <b>2</b> hits her on the pop.'],key:0},
+ {id:'full',title:'The full play, four reads',full:true,
+  cues:['<b>Run 1:</b> right into the layup.','<b>Run 2:</b> help comes, drive deeper and kick to the corner.','<b>Run 3:</b> dump down to <b>4</b>.','<b>Run 4:</b> hit the popper.'],key:0},
+ {id:'jobs',title:'Defense On',full:true,jobs:true}];
+build(DNSTEPS,SET5,'1',()=>[[flow([[PUSH()],[DNA.down()],[DNA.attackFull('layup')]]),'Layup'],[flow([[PUSH()],[DNA.down()],[DNA.attackFull('kick')]]),'Kick to the corner'],[flow([[PUSH()],[DNA.down()],[DNA.attackFull('dump')]]),'Dump down to 4'],[flow([[PUSH()],[DNA.down()],[DNA.attackFull('pop')]]),'Hit the popper']]);
+const DNLOOKS={
+ set:[['Spacing','Wings wide, bigs at the elbows.']],
+ push:[['Dribble push','<b>1</b> dribbles right at <b>2</b>. That is the signal.'],['Wing to the block','<b>2</b> goes straight to the block, not through.']],
+ down:[['Screen the defender','<b>4</b> finds <b>2</b>\'s defender and holds it.'],['Through the paint','<b>2</b> comes up through the paint, tight off the screen, not around the outside.']],
+ attack:[['Low screen','<b>5</b> sets it low, right on the defender, so <b>2</b> can attack straight off it.'],['Attack','<b>2</b> comes off the ball screen hard, into the paint.'],['Screener pops','<b>5</b> pops back out, ready to shoot.'],['Make room','<b>3</b> fades to the corner.']],
+ layup:[['Right into the layup','Attack the rim, no stop. Nobody steps up? Finish.']],
+ dump:[['Dump down','<b>4</b>\'s defender helps on the drive: drop it to <b>4</b> on the block.']],
+ kick:[['Drive deeper, then kick','Get deeper into the paint so the corner help has to commit, then kick it. Don\'t force it.']],
+ pop:[['Read the help','Help off the popper: hit her.']],
+ full:[['Layup first','Right into the layup. Help comes? Deeper and kick to the corner, dump down to <b>4</b>, or hit the popper.']]};
+const DNJOBS=[['1, point guard','Dribble push at <b>2</b>, then hit her at the top.'],['2, ball-side wing','To the block, up through the paint off <b>4</b>\'s down screen, then attack off <b>5</b>\'s ball screen. Right into the layup. Help comes? Drive deeper and kick to the corner, dump down to <b>4</b>, or hit the popper.'],['4, ball-side big','Down screen for <b>2</b>, then step down to the block. Your defender helps? Step in for the dump down.'],['5, opposite big','Low ball screen right on <b>2</b>\'s defender, then pop.'],['3, opposite wing','Fade to the corner.']];
+
+/* ======== zone plays: High-Low and Slide ======== */
+/* base coordinates are drawn for the ball going to the right side; MS mirrors them for the left */
+const oth=s=>s==='L'?'R':'L';
+const MS=(s,p)=>s==='R'?p:[W-p[0],p[1]];
+function zExch(s,top,opp,t){const B=p=>MS(s,p);return [
+  mv('cut',top,[[430,575],[270,490],[90,465]].map(B),t,1.7,''),
+  mv('cut',opp,[[115,590],[280,675],[450,668],[525,640]].map(B),t,1.7,`Guard exchange: <b>${opp}</b> comes up top on the outside, <b>${top}</b> goes to the wing on the inside`)]}
+function hlRot(s,hi,lo,t){const B=p=>MS(s,p);return [
+  mv('cut',hi,[[610,420],[690,300]].map(B),t,1.1,''),
+  mv('cut',lo,[[430,390],[525,505]].map(B),t+.15,1.1,`Bigs rotate: <b>${hi}</b> dives to the ball-side block, <b>${lo}</b> flashes to the high post`)]}
+function slRot(s,hi,lo,t){const B=p=>MS(s,p);return [
+  mv('cut',hi,[[600,375],[820,232],[988,130]].map(B),t,1.3,''),
+  mv('cut',lo,[[300,250],[520,400],[660,485]].map(B),t,1.3,`Bigs slide with the ball: <b>${lo}</b> corner to the elbow, <b>${hi}</b> elbow to the corner`)]}
+const ZFIN={
+ middle(z){const B=p=>MS(z.side,p),w=z[z.side],v=z[oth(z.side)];return [
+   pass(w,z.hi,0,.6,`Ball to the middle: <b>${w}</b> hits <b>${z.hi}</b> at the high post`),
+   mv('cut',w,[[985,300],[988,130]].map(B),.5,1,''),mv('cut',v,[[65,300],[62,130]].map(B),.5,1,'The wings go to the corners'),
+   mv('cut',z.lo,[[600,255]].map(B),.7,.6,`<b>${z.lo}</b> seals and steps in`,{seal:true}),
+   pass(z.hi,z.lo,1.35,.45,`High-low: <b>${z.hi}</b> drops it in to <b>${z.lo}</b>`),shoot(z.lo,1.85,.4,'LAYUP',`<b>${z.lo}</b> finishes`)]},
+ short(z){const B=p=>MS(z.side,p),w=z[z.side],v=z[oth(z.side)];return [
+   mv('cut',z.lo,[[850,215]].map(B),0,.7,`<b>${z.lo}</b> steps out to the short corner`),
+   pass(w,z.lo,.65,.55,`Ball to the short corner: <b>${w}</b> hits <b>${z.lo}</b>`),
+   mv('cut',w,[[985,300],[988,130]].map(B),1,1,''),mv('cut',v,[[65,300],[62,130]].map(B),1,1,''),
+   mv('cut',z.hi,[[560,330],[560,250]].map(B),1.2,.8,`Wings to the corners. <b>${z.hi}</b>, the middle big, dives to the basket`),
+   pass(z.lo,z.hi,2,.45,`<b>${z.lo}</b> hits <b>${z.hi}</b> on the dive`),shoot(z.hi,2.5,.4,'LAYUP',`<b>${z.hi}</b> finishes`)]},
+ corner(z){const B=p=>MS(z.side,p),w=z[z.side];return [
+   pass(w,z.lo,0,.6,`Ball to the corner: <b>${w}</b> hits <b>${z.lo}</b>`),
+   mv('cut',z.hi,[[620,350],[600,250]].map(B),.4,.8,`<b>${z.hi}</b>, the elbow big, dives to the basket and seals`,{seal:true}),
+   pass(z.lo,z.hi,1.25,.5,`<b>${z.lo}</b> hits <b>${z.hi}</b> on the dive`),shoot(z.hi,1.8,.4,'LAYUP',`<b>${z.hi}</b> finishes`)]},
+ smiddle(z){const B=p=>MS(z.side,p),w=z[z.side],v=z[oth(z.side)];return [
+   pass(w,z.hi,0,.6,`Ball to the middle: <b>${w}</b> hits <b>${z.hi}</b> at the elbow`),
+   mv('cut',z.lo,[[850,150],[700,190],[610,215]].map(B),.4,1,`<b>${z.lo}</b> cuts from the corner along the baseline`),
+   mv('cut',w,[[985,300],[988,130]].map(B),.7,1,''),mv('cut',v,[[65,300],[62,130]].map(B),.7,1,''),
+   note(.9,.6,null,'The wings dive to the corners'),
+   pass(z.hi,z.lo,1.5,.45,`<b>${z.hi}</b> hits <b>${z.lo}</b> behind the zone`),shoot(z.lo,2,.4,'LAYUP',`<b>${z.lo}</b> finishes`)]}};
+function zOp(z,op){z={...z};let a=[];
+  if(op.k==='swing'){const S=op.s,top=z.T,w=z[S],opp=z[oth(S)];let x=.6;
+    a.push(pass(top,w,0,.6,`<b>${top}</b> passes to <b>${w}</b> on the wing`));
+    if(z.side!==S){a.push(...(z.kind==='hl'?hlRot:slRot)(S,z.hi,z.lo,.35));[z.hi,z.lo]=[z.lo,z.hi];z.side=S;x=1}
+    a.push(...zExch(S,top,opp,x));z.T=opp;z[oth(S)]=top;z.ball=w}
+  else if(op.k==='top'){a.push(pass(z.ball,z.T,0,.6,`<b>${z.ball}</b> swings it back up to <b>${z.T}</b>`));z.ball=z.T}
+  else a=ZFIN[op.k](z);
+  return {a,z}}
+function zRun(z,plan){const parts=[];for(const op of plan){const r=zOp(z,op);parts.push([r.a]);z=r.z}return flow(parts,z.T)}
+function zChain(z,plan){const out=[];let t=0;for(const op of plan){const r=zOp(z,op);out.push(...shift(r.a,t));t+=actsEnd(r.a)+.15;z=r.z}return {a:out,z}}
+const SW=s=>({k:'swing',s}),TOP={k:'top'};
+
+/* ---------- High-Low ---------- */
+const HL0={kind:'hl',T:'1',L:'2',R:'3',hi:'4',lo:'5',side:'L',ball:'1'};
+const HLSET={1:[525,640],2:[90,465],3:[960,465],4:[525,505],5:[360,300]};
+const hl1=zChain(HL0,[SW('R')]),hl2=zChain(hl1.z,[TOP]),hl3=zChain(hl2.z,[SW('L')]);
+const HLSTEPS=[
+ {id:'set',title:'The set',acts:[],labels:[[525,708,'POINT'],[90,535,'WING'],[960,535,'WING'],[525,572,'HIGH POST'],[300,372,'BLOCK']],cap:'1 up top, two wings, a big at the high post, a big on the block',
+  cues:['<b>1</b> up top with the ball.','<b>2</b> and <b>3</b> on the wings, wide, foul line extended.','<b>4</b> at the high post, <b>5</b> on the block.'],key:2},
+ {id:'wing',title:'Pass to the wing: bigs rotate, guards exchange',acts:hl1.a,
+  cues:['<b>1</b> passes to <b>3</b>.','The ball went away from <b>5</b>, so the bigs follow it: <b>4</b> dives from the high post to the ball-side block, <b>5</b> flashes from the block to the high post. Ball side has 2 bigs again.','Guard exchange: <b>1</b> goes to the far wing on the inside, <b>2</b> comes up top on the outside.'],key:1},
+ {id:'top',title:'Swing it back up',acts:hl2.a,
+  cues:['<b>3</b> swings it back up to <b>2</b>. Quick passes.','The bigs stay put: the ball is still in the middle.'],key:0},
+ {id:'swing',title:'Other side: rotate and exchange again',acts:hl3.a,
+  cues:['<b>2</b> passes to <b>1</b> on the other wing.','Bigs follow the ball again: <b>5</b> dives from the high post to the ball-side block, <b>4</b> flashes to the high post.','Guard exchange again: <b>2</b> goes to the far wing on the inside, <b>3</b> comes up top on the outside.'],key:1},
+ {id:'middle',title:'Ball to the middle: high-low',acts:ZFIN.middle(hl3.z),
+  cues:['Ball to the middle: <b>1</b> hits <b>4</b> at the high post.','The wings go to the corners.','<b>5</b> seals her defender and steps in. <b>4</b> drops it in: high-low layup.'],key:2},
+ {id:'short',title:'Ball to the short corner',from:'swing',branch:true,acts:ZFIN.short(hl3.z),
+  cues:['<b>5</b> steps out to the short corner and <b>1</b> hits her.','The wings go to the corners.','<b>4</b>, the middle big, dives to the basket. <b>5</b> hits her for the layup.'],key:2},
+ {id:'full',title:'The full play, both finishes',full:true,
+  cues:['<b>Run 1:</b> swing it side to side, bigs rotating and guards exchanging, then the ball gets to the middle for the high-low.','<b>Run 2:</b> same movement, then the ball goes to the short corner and the middle big dives.'],key:0},
+ {id:'jobs',title:'Defense On',full:true,jobs:true,zone:'23'}];
+build(HLSTEPS,HLSET,'1',()=>[[zRun(HL0,[SW('R'),TOP,SW('L'),TOP,SW('R'),{k:'middle'}]),'Ball to the middle'],[zRun(HL0,[SW('R'),TOP,SW('L'),{k:'short'}]),'Ball to the short corner']]);
+const HLLOOKS={
+ set:[['Spots','<b>1</b> up top, wings wide at the foul line extended, one big at the high post, one on the block.']],
+ wing:[['Bigs follow the ball','Ball goes to the side away from the block big: the high post dives to the ball-side block, the block flashes to the high post.'],['Quick passes','Catch and move it. The zone can\'t shift as fast as the ball.'],['Exchange the right way','The far wing comes up top on the outside, the guard goes to the wing on the inside. Nobody runs into each other.']],
+ top:[['Look inside first','Show the pass inside before you swing it.']],
+ swing:[['Bigs follow the ball','Ball goes to the other side: the high post dives to the ball-side block, the block flashes to the high post.'],['Flash hard','Show a target at the high post. That is the middle of the zone.'],['Seal on the dive','Get your body on a defender on the way down.']],
+ middle:[['Ball to the middle','When the high post catches, the wings go to the corners and the zone has to pick.'],['High-low','The low big seals and steps in. The high post drops it in for the layup.'],['Face up','High post: catch, turn, look low first.']],
+ short:[['Ball to the short corner','The low big steps out to the short corner. The wings go to the corners.'],['Middle big dives','The high post dives to the rim behind the zone. Short corner hits her.']],
+ full:[['Be patient','Swing it until the zone breaks. Quick passes, bigs rotating every time.']]};
+const HLJOBS=[['Top guard','Pass to a wing, then exchange with the far wing: you go inside.'],['Far wing','When the top guard passes away from you, come up top on the outside.'],['Wing with the ball','Look inside first: high post, short corner. Swing it quick. Ball to the middle or short corner: go to the corner.'],['High post big','Ball changes sides: dive to the ball-side block. Ball to the short corner: dive to the basket.'],['Block big','Ball changes sides: flash to the high post. Ball to the middle: seal and step in for the high-low, or step out to the short corner.']];
+
+/* ---------- Slide ---------- */
+const SL0={kind:'sl',T:'1',L:'2',R:'3',hi:'4',lo:'5',side:'L',ball:'1'};
+const SLSET={1:[525,640],2:[90,465],3:[960,465],4:[390,485],5:[62,130]};
+const sl1=zChain(SL0,[SW('R')]),sl2=zChain(sl1.z,[TOP,SW('L')]);
+const SLSTEPS=[
+ {id:'set',title:'The set',acts:[],labels:[[525,708,'POINT'],[90,535,'WING'],[960,535,'WING'],[390,552,'ELBOW'],[70,200,'CORNER']],cap:'1 up top, two wings, a big at the elbow and a big in the corner',
+  cues:['<b>1</b> up top with the ball.','<b>2</b> and <b>3</b> on the wings, wide, foul line extended.','<b>4</b> at the elbow, <b>5</b> in the corner, both on the same side.'],key:2},
+ {id:'slide',title:'Pass to the wing: bigs slide',acts:sl1.a,
+  cues:['<b>1</b> passes to <b>3</b>.','The bigs slide with the ball: <b>5</b> goes from the corner to the ball-side elbow, <b>4</b> from the elbow to the ball-side corner.','Guard exchange: <b>1</b> goes to the far wing on the inside, <b>2</b> comes up top on the outside.'],key:1},
+ {id:'back',title:'Swing it back: slide again',acts:sl2.a,
+  cues:['<b>3</b> swings it up to <b>2</b>, and <b>2</b> passes to <b>1</b> on the other wing.','The bigs slide again: <b>4</b> corner to the elbow, <b>5</b> elbow to the corner.','Guard exchange: <b>2</b> inside to the far wing, <b>3</b> up top on the outside.'],key:1},
+ {id:'corner',title:'Ball to the corner',acts:ZFIN.corner(sl2.z),
+  cues:['Ball to the corner: <b>1</b> hits <b>5</b>.','<b>4</b>, the elbow big, dives to the basket.','<b>5</b> hits her for the layup.'],key:1},
+ {id:'middle',title:'Ball to the middle',from:'back',branch:true,acts:ZFIN.smiddle(sl2.z),
+  cues:['Ball to the middle: <b>1</b> hits <b>4</b> at the elbow.','<b>5</b> cuts from the corner along the baseline to the basket.','The wings dive to the corners. <b>4</b> hits <b>5</b> for the layup.'],key:1},
+ {id:'full',title:'The full play, both finishes',full:true,
+  cues:['<b>Run 1:</b> swing it, bigs sliding and guards exchanging, then ball to the corner and the elbow big dives.','<b>Run 2:</b> ball to the middle, the corner big cuts the baseline and the wings dive to the corners.'],key:0},
+ {id:'jobs',title:'Defense On',full:true,jobs:true,zone:'23'}];
+build(SLSTEPS,SLSET,'1',()=>[[zRun(SL0,[SW('R'),TOP,SW('L'),{k:'corner'}]),'Ball to the corner'],[zRun(SL0,[SW('R'),TOP,SW('L'),TOP,SW('R'),{k:'smiddle'}]),'Ball to the middle']]);
+const SLLOOKS={
+ set:[['Spots','Wings wide. Both bigs start on one side: one at the elbow, one in the corner.']],
+ slide:[['Bigs follow the ball','Pass to a wing, both bigs go to that side. The corner big comes up to the elbow, the elbow big goes down to the corner.'],['Quick passes','Move it before the zone shifts.'],['Exchange the right way','The far wing comes up top on the outside, the guard goes to the wing on the inside.']],
+ back:[['Every pass to a wing','The bigs slide and the guards exchange. Every time.']],
+ corner:[['Ball to the corner','The elbow big dives to the basket as soon as the corner catches.'],['Hit the diver','Get it to her before the zone recovers.']],
+ middle:[['Ball to the middle','The elbow big catches and faces. The corner big cuts along the baseline behind the zone.'],['Wings dive to the corners','Spread the zone so the baseline cut is open.']],
+ full:[['Be patient','Swing it until the zone breaks.']]};
+const SLJOBS=[['Top guard','Pass to a wing, then exchange with the far wing: you go inside.'],['Far wing','When the top guard passes away from you, come up top on the outside.'],['Wing with the ball','Look inside: corner, elbow. Ball to the middle: dive to the corner.'],['Big at the elbow','Ball changes sides: slide down to the ball-side corner. Ball to the corner: dive to the basket.'],['Big in the corner','Ball changes sides: come up to the ball-side elbow. Ball to the middle: cut along the baseline to the basket.']];
+/* ======== zone sets: Utah (vs 3-2), Twin, Iowa and Laker (vs 2-3) ======== */
+const LBLZ=[[525,708,'POINT'],[90,535,'WING'],[960,535,'WING']];
+/* one smooth banana cut: a curve from a to b, bent toward c */
+const bz=(a,c,b,n=7)=>Array.from({length:n},(_,i)=>{const t=(i+1)/n,u=1-t;return [u*u*a[0]+2*t*u*c[0]+t*t*b[0],u*u*a[1]+2*t*u*c[1]+t*t*b[1]]});
+
+/* ---------- Utah (vs 3-2) ---------- */
+const UTSET={1:[525,640],2:[90,465],3:[960,465],4:[360,265],5:[690,265]};
+const UT={
+ go:()=>[pass('1','2',0,.6,'<b>1</b> passes to <b>2</b> on the wing'),
+   mv('cut','1',bz([525,640],[380,360],[62,135]),.45,1.9,'<b>1</b> cuts to the ball-side corner: one banana cut. The bottom of the zone pops out to her'),
+   mv('cut','3',[[890,590],[720,650],[525,640]],.9,1.4,'<b>3</b> rotates up to the top'),dfx(.6,{X5:{follow:'4',side:'back'}})],
+ under:t=>[note(t,.55,[[290,350],'READ X5'],'Read X5: is she fronting <b>4</b> or behind her?'),dfx(t,{X5:{follow:'4',side:[.1,1]},X3:{spot:[640,430]}}),
+   mv('cut','4',[[430,290],[500,300]],t+.3,.65,'X5 fronts: <b>4</b> seals her and walks her across the key',{seal:[.35,.94],tag:[[600,350],'SEAL']}),
+   mv('cut','5',[[645,215],[545,195],[455,200],[400,222]],t+.6,.9,'<b>5</b> cuts underneath the front to the ball-side block')],
+ wing:()=>[...UT.under(0),pass('2','5',1.35,.45,'<b>2</b> hits <b>5</b> behind the front'),shoot('5',1.9,.4,'LAYUP','<b>5</b> finishes the layup')],
+ flash:()=>[note(0,.55,[[560,330],'READ X5'],'Read X5: is she fronting <b>4</b> or behind her?'),
+   mv('cut','4',[[325,335]],.3,.5,'X5 plays behind: <b>4</b> front flashes toward the ball and seals her',{seal:true,tag:[[245,330],'SEAL']}),
+   pass('2','4',.85,.45,'<b>2</b> hits <b>4</b> on the front flash'),shoot('4',1.4,.45,'LAYUP','<b>4</b> turns and finishes')],
+ corner:()=>[pass('2','1',0,.55,'<b>2</b> swings it to <b>1</b> in the corner'),...UT.under(.4),
+   pass('1','5',1.75,.45,'<b>1</b> hits <b>5</b> behind the front'),shoot('5',2.3,.4,'LAYUP','<b>5</b> finishes the layup')]};
+const UTSTEPS=[
+ {id:'set',title:'The set',acts:[],labels:[...LBLZ,[360,337,'BLOCK'],[690,337,'BLOCK']],cap:'1 up top, two wings, a big on each block',
+  cues:['<b>1</b> up top with the ball.','<b>2</b> and <b>3</b> on the wings, wide, foul line extended.','<b>4</b> and <b>5</b> on the blocks.'],key:2},
+ {id:'go',title:'Pass and cut to the corner',acts:UT.go(),
+  cues:['<b>1</b> passes to <b>2</b> on the wing.','<b>1</b> cuts to the ball-side corner in one banana cut. That pops the bottom of the zone out to her.','<b>3</b> rotates up to the top: she is the safety, and the outlet if the top of the zone traps <b>2</b>.','Now there are three on the ball side: wing, corner and block.'],key:1},
+ {id:'wing',title:'Read X5: she fronts, 5 cuts under',acts:UT.wing(),
+  cues:['Ball on the wing: read X5. She slid behind <b>4</b> on the swing, now she tries to front her.','X5 fronts: <b>4</b> seals her and walks her across the key.','<b>5</b> cuts underneath the front to the ball-side block. <b>2</b> hits her for the layup.'],key:2},
+ {id:'flash',title:'Read X5: she plays behind, front flash',from:'go',branch:true,acts:UT.flash(),
+  cues:['Read X5: she stays behind <b>4</b>.','<b>4</b> front flashes: steps toward the ball and seals X5 on her back.','<b>2</b> hits <b>4</b>. Turn and finish.'],key:1},
+ {id:'corner',title:'Ball to the corner: 5 cuts under',from:'go',branch:true,acts:UT.corner(),
+  cues:['<b>2</b> swings it to <b>1</b> in the corner.','Same read: X5 fronts <b>4</b>, <b>4</b> seals her, <b>5</b> cuts underneath.','<b>1</b> hits <b>5</b> for the layup.'],key:2},
+ {id:'full',title:'The full play, every read',full:true,
+  cues:['Same action every time: pass and cut to the corner, rotate, read X5.','<b>Run 1:</b> X5 fronts: <b>5</b> cuts under. <b>Run 2:</b> X5 behind: <b>4</b> front flashes. <b>Run 3:</b> ball to the corner, <b>5</b> cuts under.'],key:1},
+ {id:'jobs',title:'Defense On',full:true,jobs:true,zone:'32'}];
+build(UTSTEPS,UTSET,'1',()=>[[flow([[UT.go()],[UT.wing(),1.7]]),'Fronted: 5 under'],[flow([[UT.go()],[UT.flash(),1.7]]),'Behind: front flash'],[flow([[UT.go()],[UT.corner()]]),'Corner: 5 under']]);
+const UTLOOKS={
+ set:[['Spots','<b>1</b> up top, wings wide at the foul line extended, a big on each block.'],['Why it works','A 3-2 zone has three up top and only two low. We put three on one side and make the two low defenders guard the corner, the block and a cutter.']],
+ go:[['Pop the bottom out','<b>1</b>\'s cut to the corner makes the bottom of the zone pop out to her. The other bottom defender, X5, slides over behind <b>4</b>.'],['One cut','One banana cut to the corner. No stopping, no wiggles.'],['Beat the trap','The top of the zone will come to trap <b>2</b> with the wing defender. <b>2</b>: pass out of it quick: corner, post or <b>3</b> at the top.'],['Fill the top','<b>3</b> rotates up so we always have a safety and an outlet.']],
+ wing:[['Read X5','She fronts <b>4</b>? Seal her and <b>5</b> cuts under. She plays behind? <b>4</b> front flashes.'],['Seal','<b>4</b> gets her body on X5 and walks her across the key. That clears the ball-side block for <b>5</b>.'],['Cut under','<b>5</b> cuts underneath the front, hands up. Ball over the top or around.'],['Don\'t force it','Covered? Swing it and run it again.']],
+ flash:[['Front flash','X5 is behind: <b>4</b> steps toward the ball and seals her on her back. Hand up.'],['Hit the open hand','Pass away from X5.']],
+ corner:[['Ball to the corner','Same read on X5. She fronts: seal her, <b>5</b> cuts under.'],['Corner: look inside','Shot fake, then hit <b>5</b> coming under.'],['Corner open?','Low defender doesn\'t come out? Shoot it.']],
+ full:[['Read the post','Every time the ball moves, read X5: in front or behind.'],['Patience','No look? Swing it and run it again.']]};
+const UTJOBS=[['1, point guard','Pass to <b>2</b>, then one banana cut to the ball-side corner. Pop the bottom of the zone out. Ball comes to you: look inside for <b>5</b>.'],['2, ball-side wing','Catch and read X5. The top of the zone will try to trap you: pass out of it quick. X5 fronts: hit <b>5</b> cutting under. X5 behind: hit <b>4</b> on the front flash.'],['3, opposite wing','When <b>1</b> cuts, rotate up to the top. You are the safety and the outlet if they trap <b>2</b>.'],['4, ball-side block','On the swing, X5 slides behind you. She fronts: seal her and walk her across the key. She stays behind: front flash toward the ball.'],['5, opposite block','When X5 fronts <b>4</b>, cut underneath to the ball-side block. Hands up, finish.']];
+
+/* ---------- Twin (vs 2-3) ---------- */
+const TWSET={1:[525,640],2:[90,465],3:[960,465],4:[690,325],5:[690,255]};
+const TW={
+ wing:()=>[pass('1','2',0,.6,'<b>1</b> passes to <b>2</b>, opposite the stack')],
+ cut:()=>[mv('cut','3',[[830,445],[650,420],[470,380],[300,295],[160,195],[62,135]],0,2,'<b>3</b> cuts through the zone to the ball-side corner')],
+ curl:()=>[pass('2','1',0,.6,'<b>2</b> swings it back up to <b>1</b>'),
+   mv('cut','2',[[230,428],[400,420],[560,425],[700,432],[830,402],[920,322],[972,222],[988,135]],.5,2,'<b>2</b> cuts across in front of the stack, where X4 can see her, to the far corner'),dfx(1.35,{X4:{spot:[880,240]}}),dfx(2.1,{X4:{follow:'2'}}),
+   mv('scr','4',[[690,327]],1.2,.25,'',{face:[1,-.7],seal:[0,-1]}),note(1.45,1.5,[[585,262],'SEAL']),
+   mv('cut','5',[[765,250],[785,335],[720,400],[600,385]],1.3,1.15,'<b>5</b>, the bottom of the stack, curls around <b>4</b> into the middle'),dfx(1.3,{X5:{follow:'4',side:[0,-1]}}),
+   pass('1','5',2.5,.45,'X4 went with <b>2</b> and <b>4</b> has X5 sealed: <b>1</b> hits <b>5</b> in the gap'),shoot('5',3.1,.6,'SHOT','<b>5</b> faces up and shoots')]};
+const TWSTEPS=[
+ {id:'set',title:'The set',acts:[],labels:[...LBLZ,[795,295,'STACK']],cap:'1 up top, two wings, 4 and 5 stacked on the lane line',
+  cues:['<b>1</b> up top with the ball.','<b>2</b> and <b>3</b> on the wings, wide, foul line extended.','<b>4</b> and <b>5</b> stacked on the lane line: <b>4</b> on top, <b>5</b> underneath.'],key:2},
+ {id:'wing',title:'Pass away from the stack',acts:TW.wing(),
+  cues:['<b>1</b> passes to <b>2</b>, the wing opposite the stack.','The zone shifts away from the stack.'],key:0},
+ {id:'cut',title:'Cut through to the corner',acts:TW.cut(),
+  cues:['<b>3</b>, the wing on the stack side, cuts right through the zone to the ball-side corner.','Now <b>2</b> has the wing and <b>3</b> the corner on the ball side.','Corner open? <b>2</b> hits her for the 3.'],key:0},
+ {id:'curl',title:'Swing it back: curl into the middle',acts:TW.curl(),
+  cues:['<b>2</b> swings it back up to <b>1</b>, then cuts across in front of the stack to the far corner. X4 sees her and has to go take away her shot.','<b>5</b>, the bottom of the stack, curls around <b>4</b> into the middle of the zone.','<b>4</b> turns and seals X5 on her back, low. X5 can\'t get to the curl.','<b>1</b> hits <b>5</b> in the middle. Face up: shoot it, or look low.'],key:1},
+ {id:'full',title:'The full play',full:true,
+  cues:['Pass away from the stack, <b>3</b> cuts through to the corner, swing it back, <b>2</b> cuts to the far corner, <b>5</b> curls into the middle for the shot.'],key:0},
+ {id:'jobs',title:'Defense On',full:true,jobs:true,zone:'23'}];
+build(TWSTEPS,TWSET,'1',()=>[[flow([[TW.wing()],[TW.cut(),.3],[TW.curl(),1.6]]),'Twin']]);
+const TWLOOKS={
+ set:[['Spots','<b>1</b> up top, wings wide, <b>4</b> and <b>5</b> stacked on the lane line.'],['Twins','The stack is a screen waiting to happen.']],
+ wing:[['Move the zone','Pass away from the stack first. The zone shifts away from it.']],
+ cut:[['Cut through the middle','<b>3</b> cuts right through the zone. Make it call you out.'],['Corner open?','Hit her. That is a 3.']],
+ curl:[['Swing it back','The zone shifted away from the stack. Get it back to <b>1</b> fast.'],['Pull X4 out','<b>2</b> cuts in front of the stack, right where X4 can see her, to the far corner. X4 goes with her, and that opens the curl.'],['Curl tight','<b>5</b> comes off <b>4</b> shoulder to shoulder, hands up, ready to shoot.'],['Seal X5','<b>4</b> pins X5 on her back, low. That keeps her off the curl.'],['In the middle','Catch, face up. Open? Shoot it. Help comes? Look low to <b>4</b> or kick to <b>2</b>. Don\'t force it.']],
+ full:[['One action','Pass, cut, swing, curl. Quick passes, nobody stands.']]};
+const TWJOBS=[['1, point guard','Pass to <b>2</b>, opposite the stack. When it comes back, hit <b>5</b> in the middle.'],['2, wing opposite the stack','Catch, look at <b>3</b> in the corner, swing it back up to <b>1</b> and cut across in front of the stack to the far corner. Let X4 see you and pull her out.'],['3, wing on the stack side','On the pass, cut through the zone to the ball-side corner.'],['4, top of the stack','Be the screen. As <b>5</b> curls around you, turn and seal X5 on your back so she can\'t get to the curl.'],['5, bottom of the stack','Curl around <b>4</b> into the middle of the zone. Catch, face up: shoot it, or look low.']];
+
+/* ---------- Iowa (vs 2-3) ---------- */
+const IASET={1:[525,640],2:[90,465],3:[960,465],4:[360,265],5:[690,265]};
+const IAFL=1.15; /* 5 flashes when 3 has cut behind her */
+const IA={
+ swing:()=>[pass('1','3',0,.6,'<b>1</b> passes to <b>3</b> on the wing'),pass('3','1',.9,.6,'<b>3</b> passes it right back to <b>1</b>: make the zone move')],
+ base:()=>[mv('cut','3',[[935,330],[860,215],[720,135],[525,115],[330,125],[180,130],[62,132]],0,2.6,'<b>3</b> cuts the moment she passes it: the baseline, behind <b>5</b>, under the basket, to the far corner'),
+   pass('1','2',.45,.6,'<b>1</b> swings it to <b>2</b>. Nobody is left on the wing to double her'),
+   mv('cut','5',[[650,350],[565,430],[470,472]],IAFL,.8,'<b>3</b> is behind her: <b>5</b> flashes to the high post, a step toward the ball'),
+   note(IAFL+.8,.5,[[770,300],'READ X4'],'Read X4: does she follow <b>5</b> up?')],
+ corner:()=>[pass('2','3',0,.55,'<b>2</b> gets it to <b>3</b> in the corner'),
+   mv('cut','4',[[395,240]],.35,.45,'X3 has to go out to <b>3</b>, so X5 slides over: <b>4</b> posts up with X5 on her back. Our post look',{seal:true,tag:[[290,330],'SEAL']}),
+   note(.55,.7,[[165,300],'READ X3'],'Read X3: is she out on <b>3</b> in time?')],
+ c3:()=>[dfx(-.5,{X3:null}),shoot('3',.05,.7,'3!','X3 is late getting out: <b>3</b> shoots the corner 3')],
+ seal:()=>[pass('3','4',0,.45,'X3 closed out and X4 went up with <b>5</b>: nobody can help. <b>3</b> hits <b>4</b> on the seal'),shoot('4',.55,.4,'LAYUP','<b>4</b> finishes the layup')],
+ high:()=>[pass('3','5',0,.5,'X4 stayed low to help on the seal: <b>3</b> hits <b>5</b> at the high post'),shoot('5',.65,.6,'SHOT','<b>5</b> catches and shoots')]};
+const IASTEPS=[
+ {id:'set',title:'The set',acts:[],labels:[...LBLZ,[360,337,'BLOCK'],[690,337,'BLOCK']],cap:'1 up top, two wings, a big on each block',
+  cues:['<b>1</b> up top with the ball.','<b>2</b> and <b>3</b> on the wings, wide, foul line extended.','<b>4</b> and <b>5</b> on the blocks.'],key:2},
+ {id:'swing',title:'Wing and back',acts:IA.swing(),
+  cues:['<b>1</b> passes to <b>3</b>.','<b>3</b> passes it right back. Quick: make the zone shift twice.'],key:1},
+ {id:'base',title:'Baseline cut, swing it, 5 flashes',acts:IA.base(),
+  cues:['<b>3</b> cuts the moment she passes it back: the baseline, behind <b>5</b>, under the basket, to the far corner.','<b>1</b> swings it to <b>2</b>. Nobody is left on that wing to double her.','The moment <b>3</b> is behind her, <b>5</b> flashes to the high post, a step toward the ball. Read X4: does she follow?'],key:2},
+ {id:'corner',title:'First look: the corner',acts:IA.corner(),
+  cues:['<b>2</b> gets it to <b>3</b> in the corner.','X3 has to get out and close out. That pulls X5 over to <b>4</b>.','<b>4</b> seals X5: our post look. Read X3, then X4.'],key:2},
+ {id:'c3',title:'Read: X3 is late, corner 3',from:'corner',branch:true,acts:IA.c3(),
+  cues:['X3 is slow getting out.','<b>3</b> catches and shoots the corner 3.'],key:1},
+ {id:'seal',title:'Read: X3 closes out, seal inside',from:'corner',branch:true,acts:IA.seal(),
+  cues:['X3 closes out. X5 has to slide over to <b>4</b>.','X4 went up with <b>5</b>: nobody is home to help.','<b>4</b> has X5 sealed on her back. <b>3</b> drops it in.'],key:2},
+ {id:'high',title:'Read: X4 stays low, high post',from:'corner',branch:true,acts:IA.high(),
+  cues:['X4 stays low to help on the seal.','<b>5</b> is open at the high post: <b>3</b> hits her, she shoots.'],key:1},
+ {id:'full',title:'The full play, every read',full:true,
+  cues:['Same action every time: wing and back, swing it, <b>3</b> runs the baseline, <b>5</b> flashes right behind her, ball to the corner.','<b>Run 1:</b> X3 late: corner 3. <b>Run 2:</b> X3 closes out: seal inside. <b>Run 3:</b> X4 stays low: high post.'],key:1},
+ {id:'jobs',title:'Defense On',full:true,jobs:true,zone:'23'}];
+/* rd: the defense's read for that run, scripted from the baseline cut */
+const IARUN=(rd,...end)=>flow([[IA.swing()],[[...IA.base(),...rd]],[IA.corner()],...end]);
+build(IASTEPS,IASET,'1',()=>[[IARUN([dfx(.3,{X3:{spot:[268,262]}})],[IA.c3()]),'Corner 3'],[IARUN([dfx(IAFL+.1,{X4:{follow:'5'}})],[IA.seal(),1.1]),'Seal inside'],
+  [IARUN([dfx(IAFL+.1,{X4:{spot:[545,245]},X2:{spot:[548,588]}})],[IA.high(),1.1]),'High post']]);
+const IALOOKS={
+ set:[['Spots','<b>1</b> up top, wings wide at the foul line extended, a big on each block.']],
+ swing:[['Make the zone move','Pass to the wing and right back. Quick.']],
+ base:[['Cut right away','<b>3</b> goes the moment the ball leaves her hands. Standing on the wing lets them double <b>2</b>.'],['Run it hard','<b>3</b> sprints behind <b>5</b>, under the basket, and gets to the corner with her feet set.'],['Flash on time','<b>5</b> goes the moment <b>3</b> clears behind her. Not before, not late.'],['Read X4','She follows <b>5</b> up: nobody helps low. She stays low: <b>5</b> is open at the high post.']],
+ corner:[['Corner first','The first look is the corner.'],['Make X3 close out','Her closeout pulls X5 over to <b>4</b>. That is our post look.'],['Seal','<b>4</b> gets her body on X5, keeps her on her back, hand up.']],
+ c3:[['Shoot it','Feet set before the catch. A late closeout is an open 3.']],
+ seal:[['1-on-1 inside','X5 is on <b>4</b>\'s back and X4 is up with <b>5</b>. Drop it to the open hand.'],['Don\'t force it','Covered? Look at <b>5</b> up top.']],
+ high:[['High post open','X4 stayed low to help. Hit <b>5</b>, square up, shoot it.']],
+ full:[['Read the zone','Same action every time. Corner first, then the seal, then <b>5</b> at the high post.']]};
+const IAJOBS=[['1, point guard','Pass to <b>3</b>, get it back, swing it to <b>2</b>.'],['2, left wing','Catch and get it to <b>3</b> in the corner. That is the first look.'],['3, right wing','Pass it back to <b>1</b> and cut right away: the baseline, under the basket, to the far corner. Read X3: late, shoot it. She closes out, hit <b>4</b> on the seal or <b>5</b> up top.'],['4, left block','When the ball goes to the corner, post up: get X5 on your back and hold her there. Hand up, ready for the drop pass.'],['5, right block','Flash to the high post, a step toward the ball, the moment <b>3</b> cuts behind you. X4 stays low? Catch and shoot.']];
+/* ---------- Laker (vs 2-3) ---------- */
+const LKSET={1:[525,640],2:[90,465],3:[960,465],4:[988,135],5:[360,265]};
+const LK={
+ rot:()=>[pass('1','2',0,.6,'<b>1</b> passes to <b>2</b> on the wing'),
+   mv('cut','1',bz([525,640],[545,215],[988,135],9),.45,1.9,'<b>1</b> cuts at the basket and bends out to the far corner: one banana cut'),
+   mv('cut','3',[[880,585],[720,645],[525,640]],.75,1.35,''),
+   mv('cut','4',[[1000,250],[985,370],[960,465]],.9,1.2,'Everyone rotates: <b>3</b> up to the top, <b>4</b> up to the wing')],
+ swing:()=>[pass('2','3',0,.6,'<b>2</b> passes up to <b>3</b> and cuts to the high post'),
+   mv('cut','2',[[210,440],[350,428],[460,448],[525,470]],.3,1.1,''),
+   pass('3','4',.7,.6,'<b>3</b> swings it to <b>4</b>. <b>2</b> settles at the high post')],
+ dd:()=>[note(0,.4,null,'<b>4</b> looks at the high post first'),
+   pass('4','1',.4,.5,'Not open: <b>4</b> swings it to <b>1</b> in the corner. That is when <b>2</b> dives'),
+   mv('cut','2',[[585,405],[645,325],[700,262]],.45,.75,'<b>2</b> dives to the ball-side block and seals',{seal:true,tag:[[795,330],'SEAL']}),
+   mv('cut','5',[[420,370],[515,448],[608,478]],.6,.9,'<b>5</b> flashes to the middle, toward the ball-side elbow'),
+   note(.9,.6,[[560,330],'READ X5'],'Ball in the corner: read X5, the middle of the zone')]};
+LK.dive=()=>[...LK.dd(),dfx(.4,{X5:{spot:[478,262]}}),dfx(.9,{X5:{spot:[540,300]}}),pass('1','2',1.3,.45,'X5 stays home: <b>1</b> hits <b>2</b> on the dive'),shoot('2',1.85,.45,'LAYUP','<b>2</b> finishes the layup')];
+LK.hedge=()=>[...LK.dd(),dfx(.9,{X5:{follow:'2'}}),pass('1','5',1.45,.5,'X5 hedges to take the dive: <b>1</b> hits <b>5</b> in the middle'),shoot('5',2.1,.6,'SHOT','<b>5</b> goes 1-on-1: face up, shoot it or drive it')];
+LK.kick=()=>[...LK.dd(),dfx(.3,{X4:{spot:[800,240]}}),dfx(.75,{X4:null}),note(1.0,.5,[[760,172],'LATE CLOSEOUT'],'The closeout is late'),shoot('1',1.1,.6,'3!','<b>1</b>: open, catch and shoot the 3')];
+LK.high=()=>[dfx(-.7,{X1:{spot:[560,588]},X5:{spot:[470,252]}}),pass('4','2',0,.5,'X1 stays up top with <b>3</b>, X5 stays low with <b>5</b>: <b>4</b> hits <b>2</b> in the gap at the high post'),shoot('2',.65,.6,'SHOT','<b>2</b> faces up and shoots')];
+const LKRUN=end=>[...LK.rot(),...shift(LK.swing(),1.55),...end];
+const LKSTEPS=[
+ {id:'set',title:'The set',acts:[],labels:[...LBLZ,[955,205,'CORNER'],[360,337,'BLOCK']],cap:'1 up top, two wings, 4 in the corner, 5 on the block',
+  cues:['<b>1</b> up top with the ball.','<b>2</b> and <b>3</b> on the wings, wide, foul line extended.','<b>4</b> in the right corner, <b>5</b> on the left block.'],key:2},
+ {id:'rot',title:'Pass, cut, everyone rotates',acts:LK.rot(),
+  cues:['<b>1</b> passes to <b>2</b>, cuts at the basket and bends out to the far corner. One banana cut.','The right side rotates up one spot: <b>3</b> to the top, <b>4</b> from the corner to the wing.'],key:1},
+ {id:'swing',title:'Swing it: cut to the high post',acts:LK.swing(),
+  cues:['<b>2</b> passes up to <b>3</b>, then cuts to the high post.','<b>3</b> swings it to <b>4</b> on the wing. Quick.'],key:0},
+ {id:'dive',title:'Swing to the corner: read X5',acts:LK.dive(),
+  cues:['<b>4</b> looks at the high post first. Not open? Swing it to <b>1</b> in the corner.','That pass is the trigger: <b>2</b> dives and seals, <b>5</b> flashes to the middle.','Ball in the corner: read X5, the middle of the zone. She stays home? Hit <b>2</b> on the dive.'],key:2},
+ {id:'hedge',title:'Read: X5 hedges, 5 in the middle',from:'swing',branch:true,acts:LK.hedge(),
+  cues:['Same action: swing to the corner, <b>2</b> dives, <b>5</b> flashes.','X5 hedges to take away the dive. The middle is empty.','<b>1</b> hits <b>5</b> in the middle: 1-on-1. Shoot it or drive it.'],key:2},
+ {id:'kick',title:'Read: late closeout, corner 3',from:'swing',branch:true,acts:LK.kick(),
+  cues:['Same action: swing to the corner, <b>2</b> dives and seals, <b>5</b> flashes.','The zone is late getting out to the corner? <b>1</b> shoots the 3.'],key:1},
+ {id:'high',title:'Option: high post shot',from:'swing',branch:true,acts:LK.high(),
+  cues:['X1 stays up top with <b>3</b> and X5 stays low with <b>5</b>. Nobody has the high post.','<b>4</b> hits <b>2</b> at the free throw line. <b>2</b> faces up and shoots.'],key:0},
+ {id:'full',title:'The full play, every read',full:true,
+  cues:['Same action every time: pass and cut, rotate, swing it, swing to the corner, <b>2</b> dives, <b>5</b> flashes.','<b>Run 1:</b> X5 stays home: dive. <b>Run 2:</b> X5 hedges: <b>5</b> in the middle. <b>Run 3:</b> late closeout: corner 3. <b>Run 4:</b> high post shot.'],key:1},
+ {id:'jobs',title:'Defense On',full:true,jobs:true,zone:'23'}];
+build(LKSTEPS,LKSET,'1',()=>[[LKRUN(shift(LK.dive(),2.9)),'X5 stays: dive'],[LKRUN(shift(LK.hedge(),2.9)),'X5 hedges: middle'],[LKRUN(shift(LK.kick(),2.9)),'Corner 3'],[LKRUN(shift(LK.high(),2.95)),'High post shot']]);
+const LKLOOKS={
+ set:[['Spots','<b>1</b> up top, wings wide, <b>4</b> in the right corner, <b>5</b> on the left block.']],
+ rot:[['One cut','<b>1</b> goes at the rim and bends out to the corner. No stopping, no zig-zag.'],['Everyone moves','The right side rotates up one spot: corner to the wing, wing to the top.']],
+ swing:[['Pass and cut','<b>2</b> passes up and cuts right to the high post, the middle of the zone.'],['Quick swing','Top to the wing, no holding it.']],
+ dive:[['The trigger','Ball goes to the corner, <b>2</b> dives right then. Not before.'],['Read X5','She is the middle of the zone. She stays home: the dive is open. She hedges to the dive: <b>5</b> is open in the middle.'],['Seal','<b>2</b> gets her body on whoever comes over, keeps her on her back, hand up.'],['Don\'t force it','Nothing there? Swing it back up.']],
+ hedge:[['X5 hedges','She steps over to take the dive. Now the middle is empty.'],['1-on-1','<b>5</b> catches in the middle and faces up: shoot it or drive it.'],['Seal','<b>2</b> keeps X5 on her back. That is a 1-on-1 inside too.']],
+ kick:[['Late closeout?','Shoot it. Feet set before the catch.'],['Closeout is there?','Look at <b>2</b> on the seal.']],
+ high:[['High post open?','Catch at the free throw line, square up, shoot it.']],
+ full:[['One action','Pass, cut, rotate, swing, swing to the corner, dive. Nobody stands.'],['Read the zone','High post, then the corner. Ball in the corner: read X5. Take what the zone gives you.']]};
+const LKJOBS=[['1, point guard','Pass to <b>2</b>, cut at the basket and bend out to the far corner. On the swing: open? Shoot it. Read X5: she stays home, hit <b>2</b> on the dive. She hedges, hit <b>5</b> in the middle.'],['2, left wing','Pass up to <b>3</b> and cut to the high post. Open? Catch and shoot. When the ball goes to the corner, dive to the ball-side block and seal.'],['3, right wing','Rotate up to the top. Swing it to <b>4</b>.'],['4, right corner','Rotate up to the wing. Look high post. Not open? Swing it to <b>1</b> in the corner.'],['5, left block','When <b>2</b> dives, flash to the middle. X5 hedges? You are open: go 1-on-1.']];
+/* ======== out of bounds: BLOB and SLOB ======== */
+/* baseline inbounder stands on the line just left of the lane, clear of the name */
+const LBLBOX=[[215,108,'INBOUNDER'],[362,318,'BLOCK'],[688,318,'BLOCK'],[390,538,'ELBOW'],[660,538,'ELBOW']];
+
+/* ---------- Otis BLOB ---------- */
+const OBSET={1:[322,40],2:[362,250],3:[688,250],4:[390,470],5:[660,470]};
+const OB={
+ pop:()=>[mv('cut','2',[[250,240],[80,215]],0,.9,'<b>2</b>, the ball-side block, pops to the corner. Nobody else moves'),
+   mv('cut','4',[[375,395]],.5,1,'<b>4</b>, the ball-side elbow, starts to creep down'),
+   pass('1','2',.95,.55,'<b>1</b> inbounds to <b>2</b> in the corner')],
+ dho:()=>[mv('cut','1',[[300,95],[160,100],[62,170],[52,260],[72,330]],0,1.5,'<b>1</b> steps in and comes around the outside of <b>2</b>'),
+   mv('drib','2',[[135,270]],.1,.6,''),
+   pass('2','1',1.45,.2,'Handoff: <b>2</b> to <b>1</b>. <b>2</b> stays closer to the basket'),note(1.45,1.1,[[225,350],'HANDOFF']),
+   mv('drib','1',[[110,410],[180,480]],1.7,.9,'<b>1</b> dribbles up to the wing'),
+   mv('cut','4',[[340,335]],1.7,.6,''),
+   mv('cut','2',[[250,230],[340,200]],1.75,.9,'<b>2</b> goes to the block and sets the elevator with <b>4</b>',{tag:[[215,175],'ELEVATOR']})],
+ elev:()=>[mv('drib','1',[[265,505],[345,522]],0,1.2,'<b>1</b> dribbles at the elbow'),
+   mv('cut','3',[[600,262],[450,267],[340,267],[200,278],[95,292]],.25,1.6,'<b>3</b>, the opposite block, sprints across the lane and through the doors. Timing!'),
+   mv('cut','2',[[340,233]],1.3,.25,''),mv('cut','4',[[340,302]],1.3,.25,'The doors close behind her')],
+ back:()=>[mv('cut','5',[[680,505]],0,.35,'<b>3</b> is clear. <b>5</b> steps up'),
+   mv('cut','5',[[640,400],[590,300],[555,235]],.4,.85,'<b>5</b>\'s defender helps on the dribble: <b>5</b> cuts backdoor',{tag:[[770,330],'BACKDOOR!']}),
+   pass('1','5',.9,.4,'<b>1</b> hits <b>5</b> going to the rim'),shoot('5',1.35,.4,'LAYUP','<b>5</b> finishes the layup')],
+ shot:()=>[pass('1','3',0,.6,'Backdoor covered: <b>1</b> hits <b>3</b> on the wing'),shoot('3',.65,.7,'3!','<b>3</b>: shot')],
+ /* full play at game speed: one dribble for 1 from the handoff to the elbow, one cut for 3 */
+ full:end=>[...OB.pop(),
+   mv('cut','1',[[300,95],[160,100],[62,170],[52,260],[72,330]],1.55,1.5,'<b>1</b> steps in and comes around the outside of <b>2</b>'),
+   mv('drib','2',[[135,270]],1.65,.6,''),
+   pass('2','1',3.0,.2,'Handoff: <b>2</b> to <b>1</b>'),note(3.0,1.1,[[225,350],'HANDOFF']),
+   mv('drib','1',[[110,410],[180,480],[265,505],[345,522]],3.25,1.9,'<b>1</b> dribbles up the wing and right at the elbow'),
+   mv('cut','4',[[340,335]],3.25,.6,''),
+   mv('cut','2',[[250,230],[340,200]],3.3,.85,'<b>2</b> goes to the block: the elevator with <b>4</b>',{tag:[[215,175],'ELEVATOR']}),
+   mv('cut','3',[[600,262],[450,267],[340,267],[200,278],[95,292]],3.95,1.6,'<b>3</b> sprints across and through the doors. Timing!'),
+   mv('cut','2',[[340,233]],5.0,.25,''),mv('cut','4',[[340,302]],5.0,.25,'The doors close behind her'),
+   mv('cut','5',[[680,505]],4.8,.35,''),
+   ...(end==='back'?[dfx(4.55,{X5:{spot:[462,468]}}),dfx(5.6,{X5:null}),mv('cut','5',[[640,400],[590,300],[555,235]],5.2,.85,'<b>5</b>\'s defender helps on the dribble: <b>5</b> cuts backdoor',{tag:[[770,330],'BACKDOOR!']}),
+      pass('1','5',5.7,.4,'<b>1</b> hits <b>5</b> going to the rim'),shoot('5',6.15,.4,'LAYUP','<b>5</b> finishes the layup')]
+    :[mv('cut','5',[[640,400],[590,300],[555,235]],5.2,.85,'<b>5</b> cuts backdoor. Covered'),
+      pass('1','3',5.85,.6,'Backdoor covered: <b>1</b> hits <b>3</b> on the wing'),shoot('3',6.5,.7,'3!','<b>3</b>: shot')])]};
+const OBSTEPS=[
+ {id:'set',title:'The set',acts:[],labels:LBLBOX,cap:'Box set: 1 inbounds, two blocks, two elbows',
+  cues:['Box set. <b>1</b> inbounds from the baseline.','<b>2</b> and <b>3</b> on the blocks. <b>2</b> is on the ball side.','<b>4</b> and <b>5</b> at the elbows.'],key:0},
+ {id:'pop',title:'Pop and inbound',acts:OB.pop(),
+  cues:['<b>2</b>, the ball-side block, pops to the corner. Nobody else moves.','<b>1</b> passes to <b>2</b> in the corner.','<b>4</b>, the ball-side elbow, starts to creep down.'],key:0},
+ {id:'dho',title:'Dribble handoff',acts:OB.dho(),
+  cues:['<b>1</b> steps in and comes around the outside of <b>2</b> for the handoff. <b>2</b> stays closer to the basket.','<b>1</b> dribbles up to the wing.','<b>2</b> goes to the block and sets the elevator with <b>4</b> on the lane line.'],key:0},
+ {id:'elev',title:'Elevator: timing',acts:OB.elev(),
+  cues:['<b>1</b> dribbles at the elbow.','<b>3</b>, the opposite block, sprints across the lane, through the doors and out to the wing.','Timing: <b>3</b> goes when <b>1</b> starts her dribble at the elbow. The doors close behind her.'],key:2},
+ {id:'back',title:'BACKDOOR!',acts:OB.back(),
+  cues:['Once <b>3</b> clears, <b>5</b> cuts backdoor from the elbow.','<b>1</b> hits her going to the rim. Layup.'],key:0},
+ {id:'shot',title:'Option: the shot',from:'elev',branch:true,acts:OB.shot(),
+  cues:['Backdoor covered?','<b>3</b> popped out to the wing. <b>1</b> hits her for the shot.'],key:1},
+ {id:'full',title:'The full play',full:true,
+  cues:['<b>Run 1:</b> pop, handoff, elevator, backdoor layup.','<b>Run 2:</b> backdoor covered, so <b>1</b> hits <b>3</b> on the wing.'],key:0},
+ {id:'jobs',title:'Defense On',full:true,jobs:true}];
+build(OBSTEPS,OBSET,'1',()=>[[OB.full('back'),'Backdoor'],[OB.full('shot'),'Wing shot']]);
+const OBLOOKS={
+ set:[['Spacing','Blocks just outside the lane, elbows at the free throw line.']],
+ pop:[['Nobody else moves','Only <b>2</b> goes. Everyone else stays put so the corner is open.'],['Creep','<b>4</b> creeps down slowly. Don\'t tip it off.']],
+ dho:[['Around the outside','<b>1</b> comes around the outside. <b>2</b> stays closer to the basket.'],['Set the doors','<b>2</b> and <b>4</b> line up on the lane line with a gap for the cutter.']],
+ elev:[['Timing','<b>3</b> goes when <b>1</b> starts her dribble at the elbow. Too early and she waits in the doors.'],['Sprint','Full speed across the lane.'],['Doors shut','Close the gap right behind her.']],
+ back:[['Dribble at = backdoor','<b>5</b>\'s defender helps on the dribble. Cut hard behind her.'],['Lead the cutter','Bounce pass in front of her, to the rim.']],
+ shot:[['Read it','Backdoor covered: the shooter on the wing is next. Don\'t force it.']],
+ full:[['One continuous action','Pop, handoff, doors, backdoor. Nobody stands.']]};
+const OBJOBS=[['1, inbounder','Inbound to <b>2</b> in the corner. Come around her outside for the handoff, dribble up the wing and at the elbow. Hit the backdoor or the shooter.'],
+ ['2, ball-side block','Pop to the corner and catch. One dribble in, hand off to <b>1</b>, then set the elevator with <b>4</b> on the lane line.'],
+ ['3, opposite block','When <b>1</b> dribbles at the elbow, sprint across the lane, through the doors and out to the wing. Ready to shoot.'],
+ ['4, ball-side elbow','Creep down. Elevator door with <b>2</b>. Close it behind <b>3</b>.'],
+ ['5, opposite elbow','Once <b>3</b> clears, step up and cut backdoor to the rim.']];
+
+/* ---------- Stack BLOB ---------- */
+const SKSET={3:[322,40],2:[366,300],4:[366,368],5:[366,436],1:[366,504]};
+const SK={
+ brk:()=>[mv('cut','2',[[250,235],[62,140]],0,1.1,'Break! 1st goes away, 2nd goes opposite, 3rd dives, 4th is the outlet'),
+   mv('cut','4',[[470,335],[700,315],[945,325]],.05,1.4,''),
+   mv('cut','1',[[372,610]],.1,.8,''),
+   mv('cut','5',[[392,330],[418,212]],.3,.8,'')],
+ dive:()=>[pass('3','5',0,.4,'<b>3</b> hits <b>5</b> on the dive'),shoot('5',.45,.4,'LAYUP','<b>5</b>: layup')],
+ corner:()=>[dfx(-.9,{X5:{follow:'5',side:'front'}}),pass('3','2',0,.6,'Dive covered: <b>3</b> hits <b>2</b> in the corner'),shoot('2',.65,.7,'3!','<b>2</b>: corner 3')],
+ out:()=>[pass('3','1',0,.65,'Nothing open: <b>3</b> hits <b>1</b>, the outlet'),
+   mv('cut','3',[[420,105],[700,110],[988,140]],.55,1.4,'<b>3</b> steps in and runs to the opposite corner'),
+   mv('drib','1',[[525,640]],.75,.7,''),
+   mv('cut','2',[[90,465]],.85,1,''),mv('cut','5',[[390,485]],.85,1,''),mv('cut','4',[[660,485]],.85,1,''),
+   note(1.1,1.4,[[525,560],'FILL'],'Everyone fills into our offense')]};
+const SKSTEPS=[
+ {id:'set',title:'The set',acts:[],labels:[[215,108,'INBOUNDER'],[262,308,'1ST'],[262,376,'2ND'],[262,444,'3RD'],[262,512,'4TH']],cap:'Stack on the lane line, 3 inbounds',
+  cues:['<b>3</b> inbounds from the baseline.','The stack starts on the hash above the block: <b>2</b>, <b>4</b>, <b>5</b>, then <b>1</b>.','Tight. Shoulder to back.'],key:1},
+ {id:'brk',title:'The break',acts:SK.brk(),
+  cues:['Everyone goes at once.','1st, <b>2</b>: goes away to the corner.','2nd, <b>4</b>: goes to the opposite side.','3rd, <b>5</b>: dives to the ball.','4th, <b>1</b>: steps back. She is the outlet.'],key:0},
+ {id:'dive',title:'Dive to the ball',from:'brk',branch:true,acts:SK.dive(),
+  cues:['First look: <b>5</b> diving to the ball.','Open? Layup.'],key:0},
+ {id:'corner',title:'Corner 3',from:'brk',branch:true,acts:SK.corner(),
+  cues:['Dive covered? <b>2</b> in the corner for the 3.'],key:0},
+ {id:'out',title:'Outlet',from:'brk',branch:true,acts:SK.out(),
+  cues:['Nothing open? Hit <b>1</b>, the outlet. Don\'t force it.','<b>3</b>, the inbounder, steps in and runs to the opposite corner.','Everyone fills into our offense: <b>2</b> to the wing, <b>4</b> and <b>5</b> to the elbows, <b>1</b> up top.'],key:1},
+ {id:'full',title:'The full play, three reads',full:true,
+  cues:['<b>Run 1:</b> dive layup.','<b>Run 2:</b> corner 3.','<b>Run 3:</b> outlet.'],key:0},
+ {id:'jobs',title:'Defense On',full:true,jobs:true}];
+build(SKSTEPS,SKSET,'3',()=>[[flow([[SK.brk()],[SK.dive()]],'3'),'Dive'],[flow([[SK.brk()],[SK.corner()]],'3'),'Corner 3'],[flow([[SK.brk()],[SK.out()]],'3'),'Outlet']]);
+const SKLOOKS={
+ set:[['Tight stack','Start on the hash above the block, lined up on the lane line.']],
+ brk:[['All at once','Everyone breaks together. The defense can\'t cover four cuts at once.'],['Sell it','Hard cuts. The dive comes right behind the first two.']],
+ dive:[['First look','<b>5</b> dives right at the ball. Hit her for the layup.']],
+ corner:[['Second look','Help comes on the dive? <b>2</b> in the corner.']],
+ out:[['Don\'t force it','Nothing open: hit the outlet. We keep the ball.'],['Fill','<b>3</b> runs to the opposite corner. Everyone fills into our offense.']],
+ full:[['Read it','Dive, corner, outlet. Take what they give you.']]};
+const SKJOBS=[['3, inbounder','Slap the ball to start it. Read: dive, corner, outlet. Hit the outlet? Run to the opposite corner.'],
+ ['2, 1st in the stack','Go away to the corner. Ready to shoot. Outlet? Lift to the wing.'],
+ ['4, 2nd in the stack','Go to the opposite side. Take your defender with you. Outlet? Fill the elbow.'],
+ ['5, 3rd in the stack','Dive to the ball, hands up. Catch and finish. Outlet? Fill the elbow.'],
+ ['1, 4th in the stack','Step back toward the top. You are the outlet. Bring it to the top.']];
+
+/* ---------- Stack SLOB (taller court: ball on the right sideline) ---------- */
+const SSSET={3:[1092,700],4:[619,700],5:[693,700],2:[767,700],1:[841,700]};
+const SS={
+ brk:()=>[mv('cut','4',[[520,702],[420,705]],0,1,'Break! 1st goes away, 2nd comes to the ball, 3rd cuts up, 4th goes deep'),
+   mv('cut','2',[[800,600],[880,440],[930,335]],0,1.3,''),
+   mv('cut','1',[[855,830],[870,980]],.1,1.1,''),
+   mv('cut','5',[[780,652],[900,648],[975,680]],.3,.9,'')],
+ up:()=>[pass('3','2',0,.65,'<b>3</b> hits <b>2</b> cutting up to the wing'),shoot('2',.7,.7,'3!','<b>2</b>: catch and shoot')],
+ ball:()=>[pass('3','5',0,.45,'<b>3</b> hits <b>5</b> coming to the ball. In safe'),mv('cut','3',[[1015,560]],.55,.6,'<b>3</b> steps in. Run our offense')],
+ deep:()=>[pass('3','1',0,.7,'Nothing else: <b>3</b> hits <b>1</b> deep'),mv('cut','3',[[990,770]],.6,.6,'<b>3</b> steps in. <b>1</b> brings it up')]};
+const SSSTEPS=[
+ {id:'set',title:'The set',acts:[],labels:[[619,772,'1ST'],[693,772,'2ND'],[767,772,'3RD'],[841,772,'4TH'],[985,632,'INBOUNDER']],cap:'Stack across the floor, 3 inbounds from the sideline',
+  cues:['<b>3</b> inbounds from the sideline.','Stack across the floor, about 30 feet from the baseline, just past the hash: <b>4</b>, <b>5</b>, <b>2</b>, then <b>1</b> closest to the ball.','Tight. Shoulder to shoulder.'],key:1},
+ {id:'brk',title:'The break',acts:SS.brk(),
+  cues:['Everyone goes at once.','1st, <b>4</b>: goes away.','2nd, <b>5</b>: goes the opposite way, hard to the ball.','3rd, <b>2</b>: cuts up toward the basket, to the wing.','4th, <b>1</b>: closest to the ball, goes deep. She is the outlet.'],key:0},
+ {id:'up',title:'Wing shot',from:'brk',branch:true,acts:SS.up(),
+  cues:['First look: <b>2</b> cutting up to the wing.','Open? Catch and shoot.'],key:0},
+ {id:'ball',title:'To the ball',from:'brk',branch:true,acts:SS.ball(),
+  cues:['<b>5</b> comes hard to the ball, right past the stack. Get it in safe.'],key:0},
+ {id:'deep',title:'Deep outlet',from:'brk',branch:true,acts:SS.deep(),
+  cues:['Nothing else open? Hit <b>1</b> deep. Don\'t force it.','She brings it up and we run our offense.'],key:0},
+ {id:'full',title:'The full play, three reads',full:true,
+  cues:['<b>Run 1:</b> wing shot.','<b>Run 2:</b> to the ball.','<b>Run 3:</b> deep outlet.'],key:0},
+ {id:'jobs',title:'Defense On',full:true,jobs:true}];
+build(SSSTEPS,SSSET,'3',()=>[[flow([[SS.brk()],[SS.up()]],'3'),'Wing shot'],[flow([[SS.brk()],[SS.ball()]],'3'),'To the ball'],[flow([[SS.brk()],[SS.deep()]],'3'),'Deep outlet']]);
+const SSLOOKS={
+ set:[['Tight stack','Across the floor, about 30 feet from the baseline. Closest to the ball is the outlet.']],
+ brk:[['All at once','Everyone breaks together. Four cuts in four directions.'],['Sell it','Hard cuts. Hands up, calling for it.']],
+ up:[['First look','<b>2</b> cutting up to the wing for the shot.']],
+ ball:[['Get it in','<b>5</b> comes hard to the ball, hands up. Safe pass.']],
+ deep:[['Don\'t force it','Nothing open: hit <b>1</b> deep. We keep the ball.']],
+ full:[['Read it','Wing, ball, deep. Take what they give you.']]};
+const SSJOBS=[['3, inbounder','Slap the ball to start it. Read: wing, ball, deep. Then step in.'],
+ ['4, 1st in the stack','Go away. Take your defender with you.'],
+ ['5, 2nd in the stack','Go the opposite way, hard to the ball. Hands up.'],
+ ['2, 3rd in the stack','Cut up toward the basket, to the wing. Ready to shoot.'],
+ ['1, 4th in the stack','Go deep. You are the outlet.']];
+
+/* ---------- Box SLOB (taller court: ball on the left sideline) ---------- */
+const BXSET={3:[-42,700],2:[360,265],1:[690,265],4:[390,485],5:[660,485]};
+const BX={
+ screen:()=>[mv('scr','2',[[495,268]],0,.6,'<b>2</b>, the ball-side block, screens across for <b>1</b>',{face:[1,0]}),
+   mv('cut','1',[[655,190],[580,122],[470,128],[320,145],[170,140],[62,132]],.4,1.8,'<b>1</b> cuts along the baseline, under the screen, to the ball-side corner')],
+ corner:()=>[pass('3','1',0,.75,'<b>3</b> hits <b>1</b> in the corner'),shoot('1',.85,.7,'3!','<b>1</b>: catch and shoot the corner 3')],
+ elev:()=>[mv('cut','4',[[455,482]],0,.5,''),mv('cut','5',[[595,482]],0,.5,'Corner covered. <b>4</b> and <b>5</b> step together: the elevator doors',{tag:[[770,560],'ELEVATOR']}),
+   mv('cut','2',[[515,370],[525,482],[500,590],[480,640]],.35,1.1,'<b>2</b> comes straight up through the doors to the top'),
+   mv('cut','4',[[490,482]],1,.25,''),mv('cut','5',[[560,482]],1,.25,'The doors close behind her'),
+   pass('3','2',1.3,.6,'<b>3</b> hits <b>2</b> at the top'),shoot('2',1.95,.7,'3!','<b>2</b>: catch and shoot the 3')]};
+const BXSTEPS=[
+ {id:'set',title:'The set',acts:[],labels:[[85,632,'INBOUNDER'],[360,337,'BLOCK'],[690,337,'BLOCK'],[390,552,'ELBOW'],[660,552,'ELBOW']],cap:'Box: two blocks, two elbows. 3 inbounds from the sideline',
+  cues:['<b>3</b> inbounds from the sideline.','Box: <b>2</b> and <b>1</b> on the blocks, <b>4</b> and <b>5</b> at the elbows.','<b>2</b> and <b>4</b> are on the ball side, the side of the inbounder.'],key:1},
+ {id:'screen',title:'Screen across: baseline cut to the corner',acts:BX.screen(),
+  cues:['<b>2</b>, the ball-side block, screens across for <b>1</b>.','<b>1</b> cuts along the baseline, under the screen, to the ball-side corner.','First look: <b>1</b> in the corner.'],key:1},
+ {id:'corner',title:'First look: corner 3',from:'screen',branch:true,acts:BX.corner(),
+  cues:['<b>1</b> is open in the corner: <b>3</b> hits her.','Catch and shoot the 3.'],key:0},
+ {id:'elev',title:'Second look: elevator for the screener',from:'screen',branch:true,acts:BX.elev(),
+  cues:['Corner covered? <b>4</b> and <b>5</b> step together at the free throw line: the elevator doors.','<b>2</b>, the screener, comes straight up through the doors to the top. The doors close behind her.','<b>3</b> hits <b>2</b> at the top for the 3.'],key:1},
+ {id:'full',title:'The full play, both looks',full:true,
+  cues:['<b>Run 1:</b> screen across, <b>1</b> is open in the corner for the 3.','<b>Run 2:</b> corner covered, <b>2</b> comes up through the elevator for the 3.'],key:0},
+ {id:'jobs',title:'Defense On',full:true,jobs:true}];
+build(BXSTEPS,BXSET,'3',()=>[[flow([[BX.screen()],[BX.corner()]],'3'),'Corner 3'],[flow([[BX.screen()],[BX.elev(),1.6]],'3'),'Elevator 3']]);
+const BXLOOKS={
+ set:[['Box','Blocks and elbows. The ball side is the side of the inbounder.']],
+ screen:[['Screen across','<b>2</b> gets her feet set and hits <b>1</b>\'s defender. Hold it.'],['Cut under it','<b>1</b> goes baseline, under the screen, hard to the corner. Feet set, ready to shoot.']],
+ corner:[['First look','Corner open? Get it to her, right to her shooting pocket.']],
+ elev:[['Screen the screener','Everyone watches the corner, and <b>2</b>\'s defender is helping on the cut. Now <b>2</b> comes up through the doors.'],['Doors open, doors shut','<b>4</b> and <b>5</b> leave a gap just wide enough for <b>2</b>, then slam it shut on her defender.'],['Don\'t force it','Nothing open? Get it in safe and run our offense.']],
+ full:[['Two looks','Corner first, then the elevator. Read it, don\'t force it.']]};
+const BXJOBS=[['3, inbounder','Slap the ball to start it. Look at the corner first, then <b>2</b> coming up through the doors.'],
+ ['2, ball-side block','Screen across for <b>1</b>. Then come straight up through the elevator doors to the top, ready to shoot.'],
+ ['1, opposite block','Cut along the baseline, under <b>2</b>\'s screen, to the ball-side corner. Feet set.'],
+ ['4, ball-side elbow','Elevator door with <b>5</b>. Leave a gap for <b>2</b>, then close it behind her.'],
+ ['5, opposite elbow','Elevator door with <b>4</b>. Close it behind <b>2</b>.']];
+
+/* ---------- Color BLOB (and Rainbow) ---------- */
+const COSET={2:[322,40],3:[362,250],1:[688,250],4:[390,470],5:[660,470]};
+const CO={
+ brk:(look=true)=>[mv('cut','3',[[220,220],[62,150]],0,.9,'Break! Both blocks pop to the corners'),
+   mv('cut','1',[[830,220],[988,150]],0,.9,''),
+   mv('scr','4',[[505,462]],.15,.55,'<b>4</b> sets a cross screen for <b>5</b>',{face:[1,0],tag:[[505,412],'CROSS SCREEN']}),
+   mv('cut','5',[[590,528],[470,545],[330,535],[225,500]],.65,1.1,'<b>5</b> comes off it over the top to the left slot. <b>4</b> steps out to the right elbow'),
+   mv('cut','4',[[668,478]],1.35,.55,''),
+   ...(look?[note(.95,1.5,[[690,128],'FIRST LOOK'],'First look: <b>1</b> in the opposite corner, if the defense is sleeping',[[352,52],[955,140]])]:[])],
+ opp:()=>[pass('2','1',0,.75,'Defense sleeping? <b>2</b> throws it to <b>1</b> in the opposite corner'),shoot('1',.8,.7,'3!','<b>1</b>: corner 3')],
+ side:()=>[pass('2','3',0,.55,'<b>2</b> inbounds to <b>3</b> in the ball-side corner'),
+   mv('cut','2',[[335,105]],.6,.45,''),
+   pass('3','5',.75,.55,'<b>3</b> passes to <b>5</b> at the top. <b>2</b> steps in'),
+   mv('scr','3',[[235,150]],1.35,.55,'<b>3</b> screens for <b>2</b>, the inbounder',{face:[1,-.35]}),
+   mv('cut','2',[[290,90],[170,92],[62,130]],1.8,.85,'<b>2</b> comes off it to the corner'),
+   pass('5','2',2.55,.6,'<b>5</b> hits <b>2</b> in the corner'),shoot('2',3.2,.7,'3!','<b>2</b>: corner 3')],
+ curl:()=>[pass('2','1',0,.75,'<b>2</b> inbounds to <b>1</b> in the opposite corner'),
+   mv('scr','5',[[330,330],[355,140]],.3,1.1,'<b>5</b> comes down and screens for <b>2</b>',{face:[-.55,-.85]}),
+   mv('cut','2',[[300,92]],.7,.4,''),
+   pass('1','4',1.0,.6,'<b>1</b> passes to <b>4</b> at the top'),
+   mv('cut','2',[[282,160],[318,228],[420,250],[545,232]],1.35,1.1,'<b>2</b> curls tight off the screen into the lane'),dfx(0,{X2:{spot:[352,108]}}),dfx(1.95,{X2:null}),
+   pass('4','2',2.1,.4,'<b>4</b> hits <b>2</b> on the curl'),shoot('2',2.55,.4,'LAYUP','<b>2</b>: layup')],
+ rainbow:()=>[mv('cut','3',[[220,220],[62,150]],0,.9,'Rainbow: same break. <b>3</b> pops to the ball-side corner'),
+   mv('scr','4',[[505,462]],.15,.55,'<b>4</b> cross screens for <b>5</b>',{face:[1,0]}),
+   mv('cut','5',[[590,528],[470,545],[330,535],[225,500]],.65,1.1,'<b>5</b> comes off it to the left slot'),
+   pass('2','3',.95,.55,'<b>2</b> inbounds to <b>3</b> in the ball-side corner'),
+   mv('cut','1',[[708,320]],1.2,.6,''),
+   mv('cut','4',[[560,440],[612,416]],1.35,.6,'<b>1</b> steps up and <b>4</b> comes across: the elevator',{tag:[[815,300],'ELEVATOR']}),
+   mv('cut','2',[[300,105],[245,128]],1.55,.55,'<b>2</b> steps in and fakes the cut to the corner'),
+   pass('3','5',1.8,.55,'<b>3</b> passes to <b>5</b> at the slot'),
+   mv('cut','2',[[330,145],[450,168],[560,271],[660,368],[760,466],[818,522]],2.15,1.6,'Then she goes the opposite way, through the doors'),dfx(2.1,{X1:{spot:[712,252]}}),dfx(3.5,{X1:null}),
+   mv('cut','1',[[690,337]],3.3,.25,''),mv('cut','4',[[629,399]],3.3,.25,'The doors close behind her'),
+   pass('5','2',3.55,.7,'<b>5</b> skips it over the top to <b>2</b>: the rainbow'),shoot('2',4.3,.7,'3!','<b>2</b>: shot')]};
+const COSTEPS=[
+ {id:'set',title:'The set',acts:[],labels:LBLBOX,cap:'Box set: 2 inbounds. Call a color',
+  cues:['Call a color: red, blue, orange, any color.','Box set. <b>2</b> inbounds from the baseline.','<b>3</b> and <b>1</b> on the blocks. <b>4</b> and <b>5</b> at the elbows.'],key:0},
+ {id:'brk',title:'The break',acts:CO.brk(),
+  cues:['Both blocks pop to the corners.','<b>4</b> sets a cross screen. <b>5</b> comes off it over the top to the left slot. <b>4</b> steps out to the right elbow.','First look: <b>1</b> in the opposite corner, if the defense is sleeping.','Zone? <b>4</b> screens the ball-side guard.'],key:2},
+ {id:'opp',title:'First look: opposite corner',from:'brk',branch:true,acts:CO.opp(),
+  cues:['Defense sleeping? <b>2</b> throws it to <b>1</b> in the opposite corner for the 3.','Not there? Don\'t force it.'],key:0},
+ {id:'side',title:'Ball-side corner 3',from:'brk',branch:true,acts:CO.side(),
+  cues:['<b>2</b> inbounds to <b>3</b> in the ball-side corner. <b>3</b> passes to <b>5</b> at the top.','<b>3</b> screens for <b>2</b>. <b>2</b> comes off it to the corner.','<b>5</b> hits <b>2</b> for the corner 3.','Inbounded straight to <b>5</b> up top? Same action.'],key:2},
+ {id:'curl',title:'Opposite corner: the curl',from:'brk',branch:true,acts:CO.curl(),
+  cues:['<b>2</b> inbounds to <b>1</b> in the opposite corner.','<b>5</b> comes down and screens for <b>2</b>. <b>1</b> passes to <b>4</b> at the top.','<b>2</b> curls tight off the screen into the lane. <b>4</b> hits her.'],key:2},
+ {id:'rainbow',title:'Rainbow',from:'set',branch:true,acts:CO.rainbow(),
+  cues:['Call "Rainbow." Same break. <b>2</b> inbounds to <b>3</b> in the ball-side corner.','<b>1</b> steps up and <b>4</b> comes across: the elevator on the far lane line.','<b>2</b> fakes the cut to the corner, then goes the opposite way, through the doors.','Corner to <b>5</b>. <b>5</b> skips it over the top to <b>2</b> for the shot.'],key:2},
+ {id:'full',title:'The full play',full:true,
+  cues:['<b>Run 1:</b> opposite corner.','<b>Run 2:</b> ball-side corner 3.','<b>Run 3:</b> the curl.','<b>Run 4:</b> Rainbow.'],key:0},
+ {id:'jobs',title:'Defense On',full:true,jobs:true}];
+build(COSTEPS,COSET,'2',()=>[[flow([[CO.brk()],[CO.opp(),1.25]],'2'),'Opposite corner'],[flow([[CO.brk(false)],[CO.side()]],'2'),'Ball-side corner 3'],[flow([[CO.brk(false)],[CO.curl()]],'2'),'Curl'],[CO.rainbow(),'Rainbow']]);
+const COLOOKS={
+ set:[['Call a color','Any color runs it. "Rainbow" is the special call.']],
+ brk:[['Pop wide','Blocks pop all the way to the corners.'],['Cross screen','<b>4</b> screens <b>5</b>\'s defender. <b>5</b> comes over the top, hard.'],['First look','Opposite corner, if the defense is sleeping.'],['Zone','Against a zone, <b>4</b> screens the ball-side guard.']],
+ opp:[['Only if it\'s there','Defense sleeping: throw it. If not, don\'t force it.']],
+ side:[['Screen the inbounder\'s defender','<b>3</b> finds <b>2</b>\'s defender and holds it.'],['Up top, same action','Inbounded to <b>5</b>? <b>3</b> still screens for <b>2</b>.']],
+ curl:[['Curl tight','<b>2</b> runs her defender into the screen and curls into the lane.'],['Hit the curl','<b>4</b> leads her into the lane.']],
+ rainbow:[['Sell the fake','A hard step toward the corner first, then go.'],['Doors shut','<b>1</b> and <b>4</b> close the gap behind <b>2</b>.'],['Skip it','<b>5</b> throws it over the top to <b>2</b>.']],
+ full:[['Read it','Take what they give you. Don\'t force it.']]};
+const COJOBS=[['2, inbounder','Inbound and read: opposite corner, ball-side corner, curl. Rainbow: fake to the corner, then through the doors.'],
+ ['3, ball-side block','Pop to the corner. Catch, pass to <b>5</b>, screen for <b>2</b>.'],
+ ['1, opposite block','Pop to the corner, ready to shoot. Rainbow: step up and be an elevator door.'],
+ ['4, ball-side elbow','Cross screen for <b>5</b>, then step out to the right elbow. Rainbow: come across and be the other door.'],
+ ['5, opposite elbow','Come off the cross screen to the left slot. Hit <b>2</b> in the corner, or screen down for her curl.']];
+const thumbOB=mkThumb(OBSTEPS,3,'Otis BLOB elevator diagram'),thumbSK=mkThumb(SKSTEPS,1,'Stack BLOB break diagram'),
+ thumbSS=mkThumb(SSSTEPS,1,'Stack SLOB break diagram','slobT'),thumbBX=mkThumb(BXSTEPS,3,'Box SLOB elevator diagram','boxT'),thumbCO=mkThumb(COSTEPS,1,'Color BLOB break diagram');
+
+const thumbOtis=mkThumb(OSTEPS,2,'Otis elevator screen diagram'),thumbSlice=mkThumb(SCSTEPS,1,'Slice cut diagram'),thumbRam=mkThumb(RMSTEPS,2,'Ram ball screen and elevator diagram'),
+ thumbUp=mkThumb(UPSTEPS,2,'Up elevator screen diagram'),thumbDown=mkThumb(DNSTEPS,2,'Down screen diagram'),thumbHL=mkThumb(HLSTEPS,1,'High-Low rotation diagram'),thumbSlide=mkThumb(SLSTEPS,1,'Slide rotation diagram'),
+ thumbUT=mkThumb(UTSTEPS,2,'Utah diagram'),thumbTW=mkThumb(TWSTEPS,3,'Twin diagram'),thumbIA=mkThumb(IASTEPS,2,'Iowa diagram'),thumbLK=mkThumb(LKSTEPS,1,'Laker diagram');
+
+/* flip: mirror the whole court left to right, and swap left/right in the words that describe a side */
+function flipScene(sc){const fx=p=>[W-p[0],p[1]];
+  for(const q of sc.prims){q.pts=q.pts.map(fx);if(q.bar)q.bar=[fx(q.bar[0]),[-q.bar[1][0],q.bar[1][1]]]}
+  for(const t of sc.tags)t.x=W-t.x;for(const k of sc.tokens)k.x=W-k.x;if(sc.ball)sc.ball=[W-sc.ball[0],sc.ball[1],sc.ball[2]];return sc}
+const SIDEW=new Set(['corner','block','elbow','side','wing','slot','sideline','lane']);
+function flipText(str){return str.replace(/\b(left|right)\b/gi,(m,w,off,all)=>{
+  const pw=(/([a-z]+)[^a-z]*$/i.exec(all.slice(Math.max(0,off-14),off))||[])[1],nx=/^\s+([a-z]+)/i.exec(all.slice(off+m.length,off+m.length+14)),nw=nx?nx[1].toLowerCase():null,p=(pw||'').toLowerCase();
+  const side=SIDEW.has(nw)||p==='goes'||(p==='the'&&nw!=='way')||(p==='dribble'&&(nw===null||nw==='and'||nw==='instead'));
+  if(!side||/[a-z]/i.test(all.slice(off-1,off)))return m;const o=m.toLowerCase()==='left'?'right':'left';return m[0]===m[0].toUpperCase()?o[0].toUpperCase()+o.slice(1):o})}
+/* dummy defense: each defender sits between her player and the rim, a step behind on every cut */
+/* dummy defense: each defender guards her player with real movement. She speeds up and slows down,
+   has a top speed, and cannot run through bodies, so a screen knocks her off her line and she has to fight around it */
+const DSIM=new WeakMap(),RIMP=[525,184],DT=1/60,toward=(a,c,d)=>{const dx=c[0]-a[0],dy=c[1]-a[1],m=Math.hypot(dx,dy)||1;return [a[0]+dx/m*d,a[1]+dy/m*d]};
+function ballAt(run,t,pos){let h=run.holder,fly=null;
+  for(const a of run.acts){if(a.t>t)break;if(a.k==='pass'){if(t<a.t+a.d){fly=a;h=a.to}else{fly=null;h=a.to}}else if(a.k==='shot')h='RIM'}
+  if(h==='RIM')return [null,RIMP];
+  if(fly){const A=pos[fly.p],B=pos[fly.to],u=clamp((t-fly.t)/fly.d);return [h,[A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u]]}
+  return [h,pos[h]||RIMP]}
+/* man principles. On the ball: between her and the rim, an arm away.
+   One pass away: deny, a step toward the ball on the passing lane. Two passes away: sink to the lane, see man and ball.
+   A post with the ball on her side: three-quarter front on the ball side. Ball up top: play her high side, behind. */
+function dTarget(p,ball,on){const R=RIMP,dx=R[0]-p[0],dy=R[1]-p[1],m=Math.hypot(dx,dy)||1,ur=[dx/m,dy/m];
+  if(on){const d=Math.min(66,m*.6);return [p[0]+ur[0]*d,p[1]+ur[1]*d]}
+  const bx=ball[0]-p[0],by=ball[1]-p[1],bd=Math.hypot(bx,by)||1,ub=[bx/bd,by/bd],sd=Math.sign(p[0]-525)||1;
+  if(m<175&&p[1]<360){const bs=Math.abs(ball[0]-525)>140&&Math.sign(ball[0]-525)===sd;
+    if(bs)return [p[0]+ub[0]*62,p[1]+ub[1]*62];
+    if(Math.abs(ball[0]-525)<=140)return [p[0]+ur[0]*44+ub[0]*42,p[1]+ur[1]*44+ub[1]*42]}
+  const D=[p[0]+ub[0]*Math.min(56,bd*.2)+ur[0]*Math.min(28,m*.1),p[1]+ub[1]*Math.min(56,bd*.2)+ur[1]*Math.min(28,m*.1)];
+  const H=[525+sd*Math.min(Math.abs(p[0]-525),60),Math.max(235,Math.min(480,p[1]*.55+R[1]*.45))],w=clamp((bd-470)/280),
+    T=[D[0]+(H[0]-D[0])*w,D[1]+(H[1]-D[1])*w],tm=Math.hypot(T[0]-p[0],T[1]-p[1]),cap=Math.min(380,bd*.45);
+  return tm>cap?toward(p,T,cap):T}
+/* dummy zone: every defender has an area. She plays whoever is in her area: on the ball she closes out,
+   off the ball she sits between her player and the rim, tight when the ball is near, sagging when it is far.
+   The low defenders play outside the bigs on the blocks; in a 2-3 the middle stays low and the top two take the high post.
+   Ball on her side and a shooter in her corner: the low defender pops out and the middle slides over to the post.
+   When a player cuts out of her area, she passes her off to the next defender. Nobody in her area? She holds her spot.
+   A play can script a read for one defender (dfx): follow a player, or go to a spot.
+   '23' = 2-3 zone, '32' = 3-2 zone */
+const ZHOME={'23':[[440,545],[610,545],[285,300],[765,300],[525,225]],'32':[[525,560],[300,450],[750,450],[380,250],[670,250]]};
+const ZK={'23':[[.45,.25],[.45,.25],[.3,.12],[.3,.12],[.25,.08]],'32':[[.35,.2],[.4,.2],[.4,.2],[.1,.1],[.1,.1]]};
+const ZAREA={'23':[[280,560],[770,560],[190,250],[860,250],[525,300]],'32':[[525,640],[160,450],[890,450],[250,200],[800,200]]};
+const ZLOW={'23':[2,3],'32':[3,4]};
+const sealSpot=(q,b)=>{const dx=q[0]-b[0],dy=q[1]-b[1],m=Math.hypot(dx,dy)||1;return [q[0]+dx/m*66,q[1]+dy/m*66]};
+function zOwner(z,p){const [x,y]=p,lane=x>390&&x<660&&y<520,L=x<525;
+  if(z==='23'){if(lane)return y<380?4:(L?0:1);if(y>=400&&Math.abs(x-525)<=330)return L?0:1;return L?2:3}
+  if(lane)return y>=330?0:(L?3:4);if(y>=520&&Math.abs(x-525)<230)return 0;return y>=300?(L?1:2):(L?3:4)}
+function zTargets(z,b,h,pos,zs,sealed,ov={},now=pos,dp=null){const R=RIMP,A=ZAREA[z],LOW=ZLOW[z],
+    dist=(a,c)=>Math.hypot(a[0]-c[0],a[1]-c[1]),
+    to=(a,c,d)=>{const dx=c[0]-a[0],dy=c[1]-a[1],m=Math.hypot(dx,dy)||1;return [a[0]+dx/m*d,a[1]+dy/m*d]},
+    lerp=(a,c,u)=>[a[0]+(c[0]-a[0])*u,a[1]+(c[1]-a[1])*u];
+  const us=Object.keys(pos).filter(k=>!THEM(k)).sort(),own={},po=zs.own||{},pa=zs.asg||[];
+  /* whose area is she in? a player on the line between two areas stays with the defender she had */
+  for(const k of us){let o=zOwner(z,pos[k]);const q=po[k];if(q!=null&&q!==o&&zOwner(z,to(pos[k],A[q],40))===q)o=q;own[k]=o}
+  /* which side the ball is on. At the top of the key it stays on the side it was until it clearly moves */
+  let L=zs.L!=null?zs.L:b[0]<525;if(Math.abs(b[0]-525)>40)L=b[0]<525;zs.L=L;
+  const S=p=>L?p:[1050-p[0],p[1]],sg=L?1:-1,hp=h?pos[h]:null;
+  let reg='none';
+  if(hp){const [x,y]=hp,lane=x>390&&x<660&&y<520;
+    reg=y>=380&&y<540&&x>370&&x<680?'hp':lane?'post':(y>=520&&Math.abs(x-525)<230)?'top':y>=300?'wing':Math.abs(x-525)>300?'corner':'post'}
+  /* someone in the ball-side corner, or already cutting there on the ball side: the zone sees the cut and reacts to it */
+  const inC=k=>pos[k][1]<310&&(L?pos[k][0]<240:pos[k][0]>810),
+    cutC=k=>{const dx=now[k][0]-pos[k][0],dy=now[k][1]-pos[k][1],q=pos[k];return q[1]<400&&(L?q[0]<525&&dx<-25:q[0]>525&&dx>25)||
+      /* cutting through the middle of the zone toward the ball-side baseline */
+      q[1]>300&&q[1]<460&&dy<-8&&Math.abs(dx)>Math.abs(dy)*.8&&(L?q[0]<700&&dx<-25:q[0]>350&&dx>25)},
+    corner=us.some(k=>k!==h&&(inC(k)||cutC(k)));
+  /* the zone's shape for where the ball is: everyone has a spot, the guards rotate with every pass */
+  const F=ZHOME[z].map((p,i)=>[p[0]+Math.max(-170,Math.min(170,(b[0]-525)*ZK[z][i][0])),p[1]+Math.max(-90,Math.min(60,(b[1]-470)*ZK[z][i][1]))]);
+  const role=[null,null,null,null,null];
+  if(z==='23'){const gOn=L?0:1,gOff=L?1:0,lb=L?2:3,lw=L?3:2;
+    /* ball in the corner: X3/X4 is out on it, so the guard above her takes the wing and the other guard takes the high post */
+    if(reg==='corner')for(const k of us){if(k===h)continue;if(own[k]===lb&&pos[k][1]>=330)own[k]=gOn;else if(own[k]===gOn&&pos[k][0]>390&&pos[k][0]<660)own[k]=gOff}
+    /* a big on the weak-side block: X5 shades her */
+    const wb=L?[690,265]:[360,265],wBig=us.some(k=>k!==h&&Math.hypot(pos[k][0]-wb[0],pos[k][1]-wb[1])<110);
+    const bb=L?[360,265]:[690,265],bBig=us.some(k=>k!==h&&Math.hypot(pos[k][0]-bb[0],pos[k][1]-bb[1])<110);
+    /* ball back to the top: the guard nearer the ball steps up and takes it, the other one recovers to her side */
+    if(reg==='top'){if(zs.gbH!==h){zs.gbH=h;zs.gb=dp&&dp[0]&&dp[1]?(dist(dp[0],hp)<=dist(dp[1],hp)?0:1):gOn}
+      const gb=zs.gb,go=1-gb;role[gb]='ball';F[go]=go===0?[440,500]:[610,500];F[lb]=S([300,295]);F[lw]=S([750,295]);F[4]=[525,240]}
+    else if(reg==='wing'){F[gOff]=S([520,470]);F[lw]=S([600,240]);
+      /* one defender on the ball, never two. On the catch, whoever is closer gets out on her */
+      if(zs.wbH!==h){zs.wbH=h;zs.wb=!!(dp&&dp[lb]&&dp[gOn]&&dist(dp[lb],hp)<dist(dp[gOn],hp)-10)}
+      /* a post on the ball-side block and nobody in the corner: X3 stays home on the post, the guard takes the ball */
+      if(bBig&&!corner)zs.wb=false;
+      /* someone in the corner: the guard hustles over and bumps X3 back down to take the corner */
+      if(zs.wb&&corner&&dp&&dp[gOn]&&dist(dp[gOn],hp)<125)zs.wb=false;
+      if(zs.wb){role[lb]='base';F[gOn]=corner?to(hp,[hp[0]+sg*125,hp[1]+60],95):[hp[0]+sg*150,hp[1]+95]}
+      else{role[gOn]='ball';F[lb]=corner?S([145,195]):bBig?S([268,330]):S([235,300])}
+      /* X5: behind a post on the ball-side block, else shading a post on the far block, else under the basket */
+      if(bBig)F[4]=S([440,250]);else if(corner&&wBig){F[4]=[wb[0]<525?470:580,248];F[lw]=[wb[0]<525?300:750,318]}else F[4]=S([480,238])}
+    else if(reg==='corner'){
+      /* short corner: the gap between X3 and X5. X5 steps out to it, X3 stays with the corner and wing, the far low defender holds the far block */
+      if(Math.abs(hp[0]-525)<385&&hp[1]>150){role[4]='ball';F[lb]=S([115,300]);F[gOn]=S([270,410]);F[lw]=S([650,250]);F[gOff]=S([480,465])}
+      /* deep corner: X3 out on her, the guard above her takes the wing, X5 to the ball-side block (behind a post there),
+         the far low defender holds the far block, the far guard drops to the high post */
+      else{role[lb]='ball';F[gOn]=S([260,385]);F[4]=!bBig&&wBig?[wb[0]<525?470:580,252]:S([452,262]);F[lw]=S([640,245]);F[gOff]=S([480,465])}}
+    /* high post catch: X5 steps up to her. The guards sag to the elbows to take away the drive and the kick out,
+       the low defenders hold the blocks. That leaves the low post and the baseline: the gaps behind the zone */
+    else if(reg==='hp'){role[4]='ball';F[0]=[hp[0]-120,hp[1]+60];F[1]=[hp[0]+120,hp[1]+60];F[lb]=S([402,255]);F[lw]=S([648,255])}
+    else if(reg==='post'){role[4]='ball';role[gOn]='dig';if(!corner&&(L?hp[0]<400:hp[0]>650))role[lb]='double';F[gOff]=S([480,465]);F[lw]=S([570,230])}}
+  else{const wOn=L?1:2,wOff=L?2:1,lb=L?3:4,lw=L?4:3;
+    if(reg==='top'){role[0]='ball';F[wOn]=S([290,455]);F[wOff]=S([760,455]);F[lb]=S([395,252]);F[lw]=S([655,252])}
+    /* 3-2: ball on a wing, the top defender comes to trap it with the wing defender. The far wing rotates to the middle */
+    else if(reg==='wing'){role[wOn]='trap';role[0]='push';F[wOff]=S([565,470]);F[lw]=S([560,235]);F[lb]=S([330,250])}
+    else if(reg==='corner'){role[lb]='ball';F[wOn]=S([230,390]);F[0]=S([430,480]);F[wOff]=S([570,440]);F[lw]=S([430,240])}
+    else if(reg==='hp'){role[0]='ball';F[wOn]=S([330,430]);F[wOff]=S([720,430]);F[lb]=S([330,260]);F[lw]=S([720,260])}
+    else if(reg==='post'){role[L?3:4]='ball';role[wOn]='dig';F[0]=S([480,480]);F[wOff]=S([600,420])}}
+  for(const i in ov)role[i]=null;
+  const asg=[null,null,null,null,null],taken=new Set();
+  for(let i=0;i<5;i++)if(role[i]){asg[i]=role[i]==='ball'||role[i]==='base'||role[i]==='trap'?h:'#r';if(asg[i]===h)taken.add(h)}
+  /* a sealed post keeps the defender she has pinned: only one who is really on her */
+  if(sealed)for(const k of sealed.keys()){let j=-1;
+    if(dp&&dp.length===5){let bd=125;for(let i=0;i<5;i++){if(asg[i]||ov[i]||!(LOW.includes(i)||(z==='23'&&i===4)))continue;const d=Math.hypot(dp[i][0]-now[k][0],dp[i][1]-now[k][1])-(pa[i]===k?20:0);if(d<bd){bd=d;j=i}}}else j=pa.indexOf(k);
+    if(k!==h&&j>=0&&!asg[j]&&!ov[j]){asg[j]=k;taken.add(k)}}
+  /* scripted reads */
+  for(const i in ov){const r=ov[i];if(r.follow&&pos[r.follow]){asg[i]=r.follow;taken.add(r.follow)}else if(r.spot)asg[i]='#'}
+  /* everyone else plays whoever is in her area. Two in her area: she takes the one nearer the ball.
+     A low defender with the ball on her side takes the one farther out */
+  const mySide=i=>Math.abs(b[0]-525)>80&&(A[i][0]<525)===(b[0]<525),farSide=i=>Math.abs(b[0]-525)>80&&(A[i][0]<525)!==(b[0]<525),
+    cz=q=>q[1]<310&&(q[0]<240||q[0]>810);
+  for(let i=0;i<5;i++){if(asg[i])continue;const c=us.filter(k=>own[k]===i&&!taken.has(k));if(!c.length)continue;
+    const out=LOW.includes(i)&&mySide(i),sc=k=>(out?-dist(pos[k],R):dist(pos[k],b))-(pa[i]===k?70:0)-(LOW.includes(i)&&cz(pos[k])&&!farSide(i)?400:0);
+    c.sort((p,q)=>sc(p)-sc(q));asg[i]=c[0];taken.add(c[0])}
+  /* the other one goes to the nearest defender with nobody in her area */
+  for(const k of us){if(taken.has(k))continue;let bi=-1,bd=340;
+    for(let i=0;i<5;i++){if(asg[i]||Math.abs(pos[k][1]-A[i][1])>230||Math.abs(pos[k][0]-A[i][0])>260)continue;const d=dist(pos[k],A[i])-(pa[i]===k?60:0);if(d<bd){bd=d;bi=i}}
+    if(bi>=0){asg[bi]=k;taken.add(k)}}
+  zs.own=own;zs.asg=asg;
+  const T=F.map(p=>p.slice());
+  for(let i=0;i<5;i++){const k=asg[i],r=role[i];
+    if(r&&hp){const [x,y]=hp;
+      T[i]=r==='ball'?((reg==='top'||reg==='wing')?to(hp,[R[0]+sg*70,R[1]+40],Math.min(62,dist(hp,R)*.55)):to(hp,R,Math.min(62,dist(hp,R)*.55)))
+        :r==='base'?(()=>{const rd=to([0,0],[R[0]-x,R[1]-y],1);return to(hp,[x+rd[0]+sg*.16,y+rd[1]-.99],62)})()
+        :r==='push'?to(hp,[x+sg*130,y+80],64)
+        :r==='trap'?to(hp,[(R[0]+x)/2,(R[1]+120)/2],66)
+        :r==='pinch'?to(hp,[x-sg*70,y+90],60)
+        :r==='double'?to(hp,[x-sg*10,y-140],60)
+        :to(hp,[x+sg*90,y+140],105);
+      if(r==='ball'&&role.includes('pinch'))T[i]=to(hp,[x+sg*70,y+90],60);
+      continue}
+    if(!k)continue;
+    if(k==='#'){T[i]=ov[i].spot.slice();continue}
+    const p=pos[k],pr=dist(p,R);
+    if(k===h){T[i]=to(p,R,Math.min(64,pr*.55));continue}
+    if(ov[i]&&ov[i].side){const sd=ov[i].side;T[i]=Array.isArray(sd)?to(p,[p[0]+sd[0],p[1]+sd[1]],64):to(p,sd==='front'?b:R,62);continue}
+    const low=LOW.includes(i),inner=Math.min(dist(p,[360,265]),dist(p,[690,265]))<95;
+    /* low defenders play on top of a big near the block, a hair outside */
+    let sp=low&&inner?to(p,[A[i][0],p[1]+90],58):to(p,R,Math.min(62,pr*.4));sp=to(sp,b,Math.min(48,dist(sp,b)*.15));
+    let u=Math.max(.15,Math.min(1,1-(dist(p,b)-250)/280));if(low&&mySide(i)&&!inner)u=Math.max(u,.92);
+    /* a shooter in her corner: the low defender stays out on her, never leaves her wide open */
+    if(low&&cz(p)&&!farSide(i))u=Math.max(u,.85);if(ov[i])u=1;
+    T[i]=lerp(F[i],sp,u)}
+  if(z==='23'&&asg[4]!==h&&!(ov[4]&&ov[4].spot))T[4][1]=Math.min(T[4][1],330);
+  /* sealed: the post has her body on her defender and pins her */
+  for(let i=0;i<5;i++){const k=asg[i];if(k&&k[0]!=='#'&&k!==h&&sealed&&sealed.has(k)){const sv=sealed.get(k);T[i]=sv.dir?to(now[k],[now[k][0]+sv.dir[0],now[k][1]+sv.dir[1]],66):sv.front?to(now[k],sv.bp,66):sealSpot(now[k],sv.bp)}}
+  return T}
+function dSim(run,zone){const key=zone||'man';let S=DSIM.get(run);if(S&&S.key===key)return S;
+  const defs=(zone?ZHOME[zone].map((h,i)=>({lab:'X'+(i+1),own:null})):Object.keys(run.start).filter(k=>!THEM(k)).map(k=>({lab:'X'+k,own:k}))).filter(d=>!run.start[d.lab]);
+  const N=Math.ceil(run.end/DT)+1,fr=[],st=[],ND=defs.length,zs={};
+  /* a seal holds from the moment she gets there until she moves again */
+  const DFX=run.acts.filter(a=>a.dfx).sort((a,b)=>a.t-b.t),PASSES=run.acts.filter(a=>a.k==='pass'),SCRS=run.acts.filter(a=>a.k==='scr'&&!THEM(a.p));
+  const SEALS=run.acts.filter(a=>a.seal).map(a=>({p:a.p,front:a.seal==='front',dir:Array.isArray(a.seal)?a.seal:null,t0:a.t+a.d*.5,t1:Math.min(Infinity,...run.acts.filter(b=>b.p===a.p&&b.poly&&b.t>a.t).map(b=>b.t))}));
+  const VMAX=470,ACC=2400,GAIN=6.5,RLAGM=.18,ROWN=66,ROTH=64,RD=64,VZ=330,DZ=1100,ACCZ=1600,RLAG=.22;
+  const project=pos=>{for(let it=0;it<3;it++){
+    for(let n=0;n<ND;n++){const d=st[n];for(const o in pos){const R=o===defs[n].own?ROWN:THEM(o)?RD:ROTH,q=pos[o],dx=d.x-q[0],dy=d.y-q[1],m=Math.hypot(dx,dy);
+      if(m<R){const nx=m>.01?dx/m:0,ny=m>.01?dy/m:1;d.x=q[0]+nx*R;d.y=q[1]+ny*R}}}
+    for(let i=0;i<ND;i++)for(let j=i+1;j<ND;j++){const a=st[i],b=st[j],dx=b.x-a.x,dy=b.y-a.y,m=Math.hypot(dx,dy);
+      if(m<RD){const nx=m>.01?dx/m:1,ny=m>.01?dy/m:0,s=(RD-m)/2;a.x-=nx*s;a.y-=ny*s;b.x+=nx*s;b.y+=ny*s}}}};
+  for(let f=0;f<N;f++){const t=Math.min(f*DT,run.end),pos=posAt(run,t);let [h,ball]=ballAt(run,t,pos);
+    /* the defense starts set, around the ball where it starts, and reacts to the first pass like any other */
+    if(!f){h=run.holder;ball=pos[h]||RIMP}
+    const flN=f?PASSES.find(a=>t>=a.t&&t<a.t+a.d):null;
+    const sealed=new Map();for(const q of SEALS)if(t>=q.t0&&t<q.t1){if(!q.bp)q.bp=(flN&&pos[flN.to]?pos[flN.to]:ball).slice();sealed.set(q.p,{bp:q.bp,front:q.front,dir:q.dir})}
+    /* the zone moves on the flight of the ball: to where the ball is going, all arriving together on the catch */
+    /* the zone reacts: it sees the pass and the cuts a beat after they happen */
+    const tl=Math.max(0,t-(zone?RLAG:RLAGM)),pl=f?posAt(run,tl):pos,hb=f?ballAt(run,tl,pl):[h,ball];
+    const fl=f?PASSES.find(a=>tl>=a.t&&tl<a.t+a.d):null,bAim=fl?pl[fl.to]:hb[1],ov={};
+    for(const a of DFX){if(a.t>tl)break;for(const l in a.dfx){const n=defs.findIndex(d=>d.lab===l);if(n<0)continue;if(a.dfx[l])ov[n]=a.dfx[l];else delete ov[n]}}
+    const pre=st.map(d=>[d.x,d.y]),pv=!zone&&f?posAt(run,Math.max(0,tl-.06)):null,tg=zone?zTargets(zone,bAim,f?hb[0]:h,pl,zs,sealed,ov,pos,pre):defs.map((d,n)=>{const o=ov[n],k=o&&o.follow||d.own,hh=hb[0];
+      if(o&&o.spot)return o.spot;
+      if(k!==hh&&sealed.has(k)){const sv=sealed.get(k);return sv.dir?toward(pos[k],[pos[k][0]+sv.dir[0],pos[k][1]+sv.dir[1]],66):sv.front?toward(pos[k],sv.bp,66):sealSpot(pos[k],sv.bp)}
+      if(o&&o.follow&&Array.isArray(o.side))return toward(pl[k],[pl[k][0]+o.side[0],pl[k][1]+o.side[1]],64);
+      if(o&&o.follow&&o.side==='front')return toward(pl[k],hb[1],62);
+      /* a screener's defender stays on her rim side, a step off, not out in the gap */
+      if(k!==hh&&SCRS.some(a=>a.p===k&&tl>=a.t+a.d*.5&&tl<=a.t+a.d+.7))return toward(pl[k],RIMP,58);
+      return k===hh?dTarget(posAt(run,Math.max(0,t-.08))[k],hb[1],true):dTarget(pl[k],hb[1],false)});
+    /* she runs as hard as her player runs: a sprinting cutter gets a step on her, not a lead */
+    const chase=n=>{if(!pv)return 0;const o=ov[n];if(o&&o.spot)return 0;const k=o&&o.follow||defs[n].own,a=pl[k],b=pv[k];return a&&b?Math.min(620,Math.hypot(a[0]-b[0],a[1]-b[1])/.06*.92):0};
+    for(let n=0;n<ND;n++){const [tx,ty]=tg[n];
+      if(!f){st[n]={x:tx,y:ty,vx:0,vy:0};continue}
+      const d=st[n];let wx,wy;
+      if(zone){const dx=tx-d.x,dy=ty-d.y,dm=Math.hypot(dx,dy),sp=dm<.5?0:Math.min(VZ,Math.sqrt(2*DZ*dm));wx=dm<.5?0:dx/dm*sp;wy=dm<.5?0:dy/dm*sp}
+      else{wx=(tx-d.x)*GAIN;wy=(ty-d.y)*GAIN;const wm=Math.hypot(wx,wy),VW=defs[n].own===hb[0]&&!ov[n]?480:Math.max(VMAX,chase(n));if(wm>VW){wx*=VW/wm;wy*=VW/wm}}
+      let ax=wx-d.vx,ay=wy-d.vy;const am=Math.hypot(ax,ay),lim=(zone?ACCZ:ACC)*DT;if(am>lim){ax*=lim/am;ay*=lim/am}
+      let vx=d.vx+ax,vy=d.vy+ay;
+      for(const o in pos){if(o===defs[n].own)continue;const R=THEM(o)?RD:ROTH,q=pos[o],dx=d.x-q[0],dy=d.y-q[1],m=Math.hypot(dx,dy);
+        if(m<R+3&&m>.01){const nx=dx/m,ny=dy/m,vn=vx*nx+vy*ny;
+          if(vn<0){vx-=vn*nx;vy-=vn*ny;
+            /* fight around the screen, toward the side her target is on, a step slower than she wants */
+            const side=Math.sign((tx-q[0])*-ny+(ty-q[1])*nx)||1,push=-vn*.45;vx+=-ny*side*push;vy+=nx*side*push}}}
+      const vm=Math.hypot(vx,vy),VC=zone?VZ:defs[n].own===hb[0]&&!ov[n]?480:Math.max(VMAX,chase(n));if(vm>VC){vx*=VC/vm;vy*=VC/vm}
+      d.vx=vx;d.vy=vy;d.x+=vx*DT;d.y+=vy*DT}
+    project(pos);
+    /* a shove moves her no faster than a sprint: a bump, never a jump */
+    if(f)st.forEach((d,n)=>{const dx=d.x-pre[n][0],dy=d.y-pre[n][1],m=Math.hypot(dx,dy),cap=10;if(m>cap){d.x=pre[n][0]+dx/m*cap;d.y=pre[n][1]+dy/m*cap}});
+    fr.push(st.map(d=>[d.x,d.y]))}
+  S={key,labs:defs.map(d=>d.lab),fr};DSIM.set(run,S);return S}
+function dummyD(run,T,zone){const S=dSim(run,zone),u=Math.max(0,Math.min(T,run.end))/DT,i=Math.min(S.fr.length-1,Math.floor(u)),j=Math.min(S.fr.length-1,i+1),w=u-i;
+  return S.labs.map((l,n)=>{const a=S.fr[i][n],b=S.fr[j][n];return {label:l,kind:'them',x:a[0]+(b[0]-a[0])*w,y:a[1]+(b[1]-a[1])*w}})}
+function stepScene(s,T){
+  if(s.read){const sc=scene(s.runs[0],T,'read');sc.run=s.label;return sc}
+  if(!s.full)return scene(s.runs[0],T,'step',s.labels);
+  let k=0;while(k<s.runs.length-1&&T>=s.offs[k+1])k++;
+  const r=s.runs[k],tt=Math.min(T-s.offs[k],r.end),sc=scene(r,tt,'full');sc.run=r.label;
+  if(s.jobs&&!s.def)sc.tokens=[...dummyD(r,tt,s.zone),...sc.tokens];return sc}
+
+/* ---------- thumbnails ---------- */
+const thumbFlex=id=>{const s=STEPS[3];return svgFull(id,'Flex cut diagram',paint(id,scene(s.runs[0],s.total,'thumb')))};
+const thumbCycle=id=>{const s=CSTEPS[4];return svgFull(id,'Cycle ball screen diagram',paint(id,scene(s.runs[0],s.total,'thumb')))};
+const thumbEmpty=id=>svgFull(id,'Empty court',`<text x="525" y="400" text-anchor="middle" font-family="'Lilita One',sans-serif" font-size="44" fill="${MAROON}" stroke="#FBF3E6" stroke-width="10" paint-order="stroke" opacity=".7">Not installed yet</text>`);
+
+/* ---------- routes ---------- */
+const CATS={offense:{name:'Offense',blurb:'How we score.',subs:['man-offense','zone-offense','blob','slob'],thumb:thumbFlex}};
+const SUBS={'man-offense':{name:'Man Offense',cat:'offense',blurb:'Against man-to-man.',plays:['flex','cycle','otis','slice','ram','up','down']},
+ 'zone-offense':{name:'Zone Offense',cat:'offense',blurb:'Against any zone.',plays:['highlow','slide','utah','twin','iowa','laker']},
+ 'blob':{name:'BLOB',cat:'offense',blurb:'Baseline out of bounds.',plays:['otis-blob','stack-blob','color']},
+ 'slob':{name:'SLOB',cat:'offense',blurb:'Sideline out of bounds.',plays:['stack-slob','box-slob']}};
+const JOBS=[['Top, ball reversed to you','Catch and face. Hit the flex cutter as soon as she comes off the screen and lead her to the basket.'],['Weak-side block','Set the flex screen. Then come off the down screen to the top.'],['Weak-side corner','Flex cut over the top of the screen to the ball-side block.'],['Passer at the top','Screen down for the flex screener, then fill the corner.'],['Down screener, ball goes to the corner','Your down screen is the first screen of the double. Then fill the corner.'],['Passer to the corner','Set the second screen just outside the paint, near the middle of the free throw line. Then pop out to the top spot the down screener left.'],['Flex screener, ball goes to the corner','Come off the down screen on the outside, then over the top of the second screen, on the halfcourt side, to the passer\'s spot. Catch and shoot the 3.'],['Flex cutter, ball goes to the corner','Post up on the ball-side block for a feed from the corner.']];
+const PLAYS={flex:{name:'Flex',sub:'man-offense',blurb:'Our continuity offense against man-to-man. One entry pass starts it, then it is the same five jobs over and over: pass, flex screen, flex cut, screen the screener, fill.',
+   steps:STEPS,looks:LOOKS,reads:READS,jobs:JOBS,thumb:thumbFlex,facts:['Full play run twice','Corner option']},
+ cycle:{name:'Cycle',sub:'man-offense',blurb:'Ball screen motion with two bigs at the elbows. Three ways to start it, then the same motion every time: ball screen, roll, pop, big catches, wing cuts.',
+   steps:CSTEPS,looks:CLOOKS,reads:{},jobs:CJOBS,thumb:thumbCycle,facts:['3 entries','Full play, every entry'],
+   rules:['Bigs go back to the elbow after the roll or pop.','The wing always cuts when a big catches the ball.']},
+ otis:{name:'Otis',sub:'man-offense',blurb:'Dribble handoff into an elevator screen, with the backdoor right behind it.',
+   steps:OSTEPS,looks:OLOOKS,reads:{},jobs:OJOBS,thumb:thumbOtis,facts:['Backdoor layup','Elevator shot option']},
+ slice:{name:'Slice',sub:'man-offense',blurb:'Pass into the big and slice cut off the other big. Then a baseline run to the corner and a down screen for the point guard.',
+   steps:SCSTEPS,looks:SCLOOKS,reads:{},jobs:SCJOBS,thumb:thumbSlice,facts:['Layup look on the cut','Shot or roller']},
+ ram:{name:'Ram',sub:'man-offense',blurb:'Continuous set: pass and cut, ball screen, then the point guard comes up through an elevator for the shot.',
+   steps:RMSTEPS,looks:RMLOOKS,reads:{},jobs:RMJOBS,thumb:thumbRam,facts:['Continuous set','Elevator shot']},
+ up:{name:'Up',sub:'man-offense',blurb:'Dribble push sends the wing to the block. She comes straight up through an elevator at the free throw line for the shot.',
+   steps:UPSTEPS,looks:UPLOOKS,reads:{},jobs:UPJOBS,thumb:thumbUp,facts:['Dribble push','Elevator shot']},
+ down:{name:'Down',sub:'man-offense',blurb:'Dribble push, down screen up through the paint, then a ball screen: drive, screener pops, wing fades to the corner.',
+   steps:DNSTEPS,looks:DNLOOKS,reads:{},jobs:DNJOBS,thumb:thumbDown,facts:['Dribble push','4 reads']},
+ highlow:{name:'High-Low',sub:'zone-offense',blurb:'One big high, one big low. The bigs follow the ball and rotate, the guards exchange, and we attack from the middle or the short corner.',
+   steps:HLSTEPS,looks:HLLOOKS,reads:{},jobs:HLJOBS,thumb:thumbHL,facts:['2 finishes','Bigs rotate every swing'],
+   rules:['Bigs follow the ball: they rotate from the block to the high post.','Ball side should always have 2 bigs.','Quick passes.','The top guard exchanges with the opposite wing after passing: the wing goes outside, the guard inside.']},
+ slide:{name:'Slide',sub:'zone-offense',blurb:'Same concept as High-Low with one big at the elbow and one in the corner. The bigs slide with the ball and the guards exchange.',
+   steps:SLSTEPS,looks:SLLOOKS,reads:{},jobs:SLJOBS,thumb:thumbSlide,facts:['2 finishes','Bigs slide every swing'],
+   rules:['Bigs follow the ball: the corner big comes up to the elbow, the elbow big goes down to the corner.','Quick passes.','The top guard exchanges with the opposite wing after passing: the wing goes outside, the guard inside.']},
+ utah:{name:'Utah',sub:'zone-offense',blurb:'Against a 3-2 zone. Pass and cut to the corner, rotate, read the post: X5 fronts, 5 cuts under. X5 behind, front flash.',
+   steps:UTSTEPS,looks:UTLOOKS,reads:{},jobs:UTJOBS,thumb:thumbUT,facts:['vs 3-2','Read the post']},
+ twin:{name:'Twin',sub:'zone-offense',blurb:'Against a 2-3 zone. Stack on the lane line, cut through to the corner, swing it back, curl into the middle.',
+   steps:TWSTEPS,looks:TWLOOKS,reads:{},jobs:TWJOBS,thumb:thumbTW,facts:['vs 2-3','Stack curl']},
+ iowa:{name:'Iowa',sub:'zone-offense',blurb:'Against a 2-3 zone. Wing and back, swing it, run the baseline to the corner. Read X3, then 5 flashes and read X4.',
+   steps:IASTEPS,looks:IALOOKS,reads:{},jobs:IAJOBS,thumb:thumbIA,facts:['vs 2-3','Corner first']},
+ laker:{name:'Laker',sub:'zone-offense',blurb:'Against a 2-3 zone. Pass and cut, everyone rotates, cut to the high post, swing to the corner and read X5: dive, middle or corner 3.',
+   steps:LKSTEPS,looks:LKLOOKS,reads:{},jobs:LKJOBS,thumb:thumbLK,facts:['vs 2-3','Read X5','Corner 3']},
+ 'otis-blob':{name:'Otis',sub:'blob',blurb:'Ball-side block pops for the inbound, handoff to the inbounder, elevator for the opposite block, backdoor by the elbow.',
+   steps:OBSTEPS,looks:OBLOOKS,reads:{},jobs:OBJOBS,thumb:thumbOB,facts:['Backdoor layup','Wing shot option']},
+ 'stack-blob':{name:'Stack',sub:'blob',blurb:'Four in a stack on the lane line. Everyone breaks at once: away, opposite, dive, outlet.',
+   steps:SKSTEPS,looks:SKLOOKS,reads:{},jobs:SKJOBS,thumb:thumbSK,facts:['3 reads','Also our SLOB']},
+ color:{name:'Color',sub:'blob',blurb:'Call any color. Box set, blocks pop, cross screen at the elbows. Three ways to score, plus Rainbow.',
+   steps:COSTEPS,looks:COLOOKS,reads:{},jobs:COJOBS,thumb:thumbCO,facts:['3 options','Rainbow call']},
+ 'stack-slob':{name:'Stack',sub:'slob',court:'slob',blurb:'Four in a stack across the floor. Everyone breaks at once: away, up, to the ball, deep.',
+   steps:SSSTEPS,looks:SSLOOKS,reads:{},jobs:SSJOBS,thumb:thumbSS,facts:['3 reads','Also our BLOB']},
+ 'box-slob':{name:'Box',sub:'slob',court:'slob',blurb:'Box set. Screen across for a baseline cut to the corner, then the screener comes up through the elevator for a 3.',
+   steps:BXSTEPS,looks:BXLOOKS,reads:{},jobs:BXJOBS,thumb:thumbBX,facts:['2 looks','Elevator 3']}};
+const playsIn=c=>CATS[c].subs.reduce((n,s)=>n+SUBS[s].plays.length,0);
+const plural=n=>n===1?'1 play':n+' plays';
+const view=document.getElementById('view'),crumbs=document.getElementById('crumbs'),topbar=document.querySelector('.top');
+function setCrumbs(list){crumbs.innerHTML=list.map((c,i)=>i===list.length-1?`<li aria-current="page">${c[1]}</li>`:`<li><a href="#${c[0]}">${c[1]}</a></li>`).join('');topbar.classList.toggle('deep',list.length>0)}
+const hd=(t,p)=>`<section class="hd"><div class="wrap"><h1>${t}</h1>${p?`<p>${p}</p>`:''}</div></section>`;
+
+function home(){
+  setCrumbs([]);
+  view.innerHTML=hd('Lady Bucks Interactive Playbook','Every play runs on our floor, one step at a time, then at full speed.')+
+  `<div class="fill">${Object.keys(CATS).map(c=>`<a class="ft" href="#${c}"><div class="th">${CATS[c].thumb('t'+c)}</div><div class="tx"><h2>${CATS[c].name}</h2><p>${CATS[c].subs.map(s=>SUBS[s].name).join(' · ')}</p><span class="count">${plural(playsIn(c))} installed</span></div></a>`).join('')}</div>`}
+function cat(c){
+  const C=CATS[c];setCrumbs([['home','Playbook'],[c,C.name]]);
+  view.innerHTML=hd(C.name,C.blurb)+`<div class="fill">${C.subs.map(s=>{const S=SUBS[s],n=S.plays.length;return `<a class="ft${n?'':' empty'}" href="#${s}"><div class="th">${n?PLAYS[S.plays[0]].thumb('t'+s):thumbEmpty('t'+s)}</div><div class="tx"><h2>${S.name}</h2><p>${S.blurb}</p><span class="count">${plural(n)}</span></div></a>`}).join('')}</div>`}
+function sub(s){
+  const S=SUBS[s],C=CATS[S.cat];setCrumbs([['home','Playbook'],[S.cat,C.name],[s,S.name]]);
+  view.innerHTML=hd(S.name,S.blurb)+(S.plays.length?`<div class="fill">${S.plays.map(p=>`<a class="ft" href="#${p}" aria-label="Open ${PLAYS[p].name}"><div class="th">${PLAYS[p].thumb('c'+p)}</div><div class="tx"><h2>${PLAYS[p].name}</h2><div class="facts"><span class="chip">${PLAYS[p].steps.length} steps</span>${PLAYS[p].facts.map(f=>`<span class="chip">${f}</span>`).join('')}</div></div></a>`).join('')}</div>`
+    :`<div class="fill one"><div class="emptybox"><h2>Nothing installed yet</h2><p>Plays for ${S.name.toLowerCase()} will show up here.</p><a class="btn ghost" href="#${S.cat}">Back to ${C.name}</a></div></div>`)}
+
+/* ---------- fit to the window: nothing on any page ever scrolls ---------- */
+const fits=el=>el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1;
+function shrink(el,min){let f=parseFloat(getComputedStyle(el).fontSize);while(!fits(el)&&f>min){f-=.5;el.style.fontSize=f+'px'}}
+function layFill(){
+  const f=view.querySelector('.fill');if(!f)return;const items=[...f.querySelectorAll('.ft')],N=items.length;if(!N)return;
+  const cs=getComputedStyle(f),g=parseFloat(cs.rowGap)||10,AR=1050/724,
+    W=f.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),H=f.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  let best=null;
+  for(let c=1;c<=N;c++){const r=Math.ceil(N/c),cw=(W-(c-1)*g)/c,ch=(H-(r-1)*g)/r;if(cw<90||ch<40)continue;
+    {const th=Math.min(ch-6,cw*.46/AR),tw=th*AR;if(cw-tw>=110&&th>=30){const sc=tw*th;if(!best||sc>best.sc)best={sc,c,r,v:false,tw,th,fs:Math.max(11,Math.min(22,ch*.2))}}}
+    {const txh=Math.max(54,Math.min(120,ch*.3)),th=Math.min(ch-txh,cw/AR-6);if(th>=44){const tw=th*AR,sc=tw*th*1.15;if(!best||sc>best.sc)best={sc,c,r,v:true,tw,th,fs:Math.max(12,Math.min(24,txh*.24,cw*.07))}}}}
+  if(!best){const ch=(H-(N-1)*g)/N;best={c:1,r:N,v:false,th:Math.max(20,ch-6),tw:Math.max(20,ch-6)*AR,fs:11}}
+  f.style.gridTemplateColumns=`repeat(${best.c},minmax(0,1fr))`;f.style.gridTemplateRows=`repeat(${best.r},minmax(0,1fr))`;
+  for(const it of items){it.classList.toggle('v',best.v);const th=it.querySelector('.th');th.style.width=Math.floor(best.tw)+'px';th.style.height=Math.floor(best.th)+'px';
+    it.style.fontSize=best.fs+'px';const tx=it.querySelector('.tx');tx.style.fontSize='';shrink(tx,8)}
+  const h=view.querySelector('.hd');if(h)shrink(h,10)}
+function layPlay(){
+  const pv=document.getElementById('pv');if(!pv)return;
+  const W=view.clientWidth,H=view.clientHeight,wide=W>=700&&W>=H*1.15;
+  pv.classList.toggle('wide',wide);pv.classList.toggle('tall',!wide);pv.classList.remove('tight');
+  const cs=getComputedStyle(pv),Wi=W-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),Hi=H-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),
+    gap=parseFloat(cs.rowGap)||8,AR=PL.court==="slob"?1210/1090:1050/724;
+  let cw,capf;
+  if(wide){capf=Math.max(15,Math.min(21,Wi*.013));const caph=capf*2.4+12,ctrl=52;cw=Math.min(Wi*.64,Wi-320-gap,(Hi-caph-ctrl)*AR);pv.classList.toggle('tight',cw<380)}
+  else{capf=W<380?14:15;const caph=capf*2.4+12,ctrl=W<=700?46:52,short=Hi<640,panel=Math.max(short?232:215,Hi*(short?.45:.4));pv.classList.toggle('short',short);cw=Math.min(Wi,(Hi-caph-ctrl-gap-panel)*AR);cw=Math.max(cw,Math.min(Wi,190))}
+  pv.style.setProperty('--cw',Math.floor(cw)+'px');pv.style.setProperty('--colw',Math.floor(wide?Math.max(cw,Math.min(300,Wi*.45)):cw)+'px');pv.style.setProperty('--capf',capf+'px');
+  lastCap='';draw();fitBody()}
+function layout(){if(document.getElementById('pv'))layPlay();else layFill()}
+let rq=0;addEventListener('resize',()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(layout)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+
+/* ---------- play view ---------- */
+/* normal playback is half game speed so the players can follow it; Slow halves it again */
+const SPD=.5;
+const P={i:0,T:0,play:false,speed:SPD,last:0,raf:0,seen:new Set(),flip:false,tab:'coach',job:0,page:0};
+try{P.flip=localStorage.getItem('lb-flip')==='1'}catch(e){}
+let PL=null,PID='';
+const KEY=`<div class="keyl"><span><svg viewBox="0 0 64 22"><path d="M4,11H50" stroke="currentColor" stroke-width="3"/><path d="M48,5L60,11L48,17Z" fill="currentColor"/></svg>Cut or move</span>
+  <span><svg viewBox="0 0 64 22"><path d="M4,11L10,5L16,17L22,5L28,17L34,5L40,17L46,11H50" stroke="currentColor" stroke-width="3" fill="none"/><path d="M48,5L60,11L48,17Z" fill="currentColor"/></svg>Dribble</span>
+  <span><svg viewBox="0 0 64 22"><path d="M4,11H50" stroke="currentColor" stroke-width="3" stroke-dasharray="8 6"/><path d="M48,5L60,11L48,17Z" fill="currentColor"/></svg>Pass</span>
+  <span><svg viewBox="0 0 64 22"><path d="M4,11H52M52,2V20" stroke="currentColor" stroke-width="3.5"/></svg>Screen</span>
+  <span><svg viewBox="0 0 64 22"><circle cx="32" cy="11" r="10" fill="#FBFAF8" stroke="#161413" stroke-width="2"/></svg>Defender</span>
+  <span><svg viewBox="0 0 64 22"><path d="M4,11H50" stroke="currentColor" stroke-width="3" opacity=".3"/><path d="M48,5L60,11L48,17Z" fill="currentColor" opacity=".3"/></svg>Faded: what happens next</span></div>`;
+function playView(id){
+  const pl=PLAYS[id],S=SUBS[pl.sub];if(PID!==id){P.seen=new Set();P.i=0;P.tab='coach';P.job=0}PL=pl;PID=id;const STEPS=pl.steps;
+  setCrumbs([['home','Playbook'],[S.cat,CATS[S.cat].name],[pl.sub,S.name],[id,pl.name]]);
+  try{const v=+localStorage.getItem('lb-'+id+'-step');if(v>=0&&v<STEPS.length)P.i=v}catch(e){}
+  view.innerHTML=`<div class="pv tall" id="pv"><div class="cl"><div class="courtbox"><div class="cw">${svgFull('m',pl.name+' on our court','',pl.court)}<button type="button" class="flip" id="flipBtn" aria-pressed="false" aria-label="Flip the play to the other side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" stroke-dasharray="2 2.5"/><path d="M9 7L3 12l6 5zM15 7l6 5-6 5z"/></svg>Flip</button></div><div class="cap" id="cap" aria-live="polite"></div></div>
+    <div class="ctrl"><button type="button" class="cb arrow" id="prevBtn" data-nav="-1" aria-label="Previous step">‹</button><button type="button" class="cb main" id="playBtn">Play</button><input type="range" id="scrub" min="0" max="1" step="0.01" value="0" aria-label="Scrub through the step">
+    <button type="button" class="cb" id="spBtn" aria-pressed="false" aria-label="Slow motion">Slow</button><button type="button" class="cb arrow" id="nextBtn" data-nav="1" aria-label="Next step">›</button></div></div>
+    <section class="pr" id="panel"></section></div>`;
+  loadStep(P.i);layPlay()}
+function tabsFor(s){const t=[];if(s.jobs)t.push(['jobs','Jobs']);else{t.push(['coach','Coach']);if(PL.looks[s.id])t.push(['look','Look for']);if(PL.reads[s.id])t.push(['reads','Reads'])}
+  if(PL.rules)t.push(['rules','Rules']);t.push(['key','Key']);return t}
+function bodyHTML(s){
+  if(P.tab==='jobs')return `${s.def?'':`<p class="dnote">${s.zone?`Dummy ${s.zone==='32'?'3-2':'2-3'} zone`:'Dummy defense'} on the floor. Same jobs, run them against it.</p>`}<div class="jobl">${PL.jobs.map((j,k)=>`<div class="job${k===P.job?' open':''}"><button type="button" class="jr" data-job="${k}" aria-expanded="${k===P.job}">${j[0]}</button><p class="jt">${j[1]}</p></div>`).join('')}</div>`;
+  if(P.tab==='look')return `<dl class="lk">${PL.looks[s.id].map(l=>`<div><dt>${l[0]}</dt><dd>${l[1]}</dd></div>`).join('')}</dl>`;
+  if(P.tab==='reads')return `<div class="rd"><p>Defense on the floor. Same cut, two different reads.</p><div class="rbtns">${PL.reads[s.id].map((r,k)=>`<button type="button" class="cb" data-read="${k}" aria-pressed="false">Read ${k+1}: ${r.label}</button>`).join('')}<button type="button" class="cb" data-read="-1" id="rdBack" hidden>Back to the play</button></div><p id="rdBlurb" hidden></p></div>`;
+  if(P.tab==='rules')return `<ol class="ru">${PL.rules.map(r=>`<li>${r}</li>`).join('')}</ol>`;
+  if(P.tab==='key')return KEY;
+  return `<ul class="cues">${s.cues.map((c,k)=>`<li${k===s.key?' class="key"':''}>${c}</li>`).join('')}</ul>`}
+function panelHTML(s,i){
+  const STEPS=PL.steps,tabs=tabsFor(s);if(!tabs.some(t=>t[0]===P.tab))P.tab=tabs[0][0];
+  return `<div class="phd"><p class="k">${PL.name} · step ${i+1} of ${STEPS.length}</p><h2>${s.title}</h2></div>
+  <nav class="steps" id="steps" aria-label="${PL.name} steps">${STEPS.map((x,k)=>`<button type="button" id="st${k}" data-step="${k}" title="${x.title}" aria-label="Step ${k+1}: ${x.title}" class="${P.seen.has(k)||k===i?'seen':''}"${k===i?' aria-current="step"':''}>${k+1}</button>`).join('')}</nav>
+  <div class="tabs" role="tablist">${tabs.map(t=>`<button type="button" role="tab" data-tab="${t[0]}" aria-selected="${t[0]===P.tab}">${t[1]}</button>`).join('')}</div>
+  <div class="tb" id="tb" role="tabpanel">${bodyHTML(s)}</div>`}
+function renderPanel(){const s=PL.steps[P.i],h=panelHTML(s,P.i);document.getElementById('panel').innerHTML=P.flip?flipText(h):h;fitBody()}
+/* the panel text: shrink to fit, and if it still does not fit, split it into pages */
+function fitBody(){
+  const tb=document.getElementById('tb'),pv=document.getElementById('pv');if(!tb||!pv)return;
+  const wide=pv.classList.contains('wide');tb.classList.remove('allopen');
+  tb.querySelectorAll('.pg-hide').forEach(e=>e.classList.remove('pg-hide'));const old=tb.querySelector('.pager');if(old)old.remove();
+  const base=wide?Math.max(16,Math.min(20,tb.clientWidth/28)):(tb.clientWidth<350?14.5:15.5);let fs=base;tb.style.fontSize=fs+'px';
+  if(P.tab==='jobs'){tb.classList.add('allopen');if(!fits(tb)){tb.style.fontSize=(base*.88)+'px';if(!fits(tb)){tb.classList.remove('allopen');tb.style.fontSize=base+'px'}else fs=base*.88}}
+  while(!fits(tb)&&fs>Math.max(12.5,base*.8)){fs-=.5;tb.style.fontSize=fs+'px'}
+  if(fits(tb)){P.page=0;return}
+  const blocks=[...tb.querySelectorAll('.cues>li,.lk>div,.jobl>.job,.ru>li,.keyl>span')];if(blocks.length<2)return;
+  const room=tb.clientHeight-36,pages=[];let cur=[],top=tb.getBoundingClientRect().top;
+  for(const b of blocks){const r=b.getBoundingClientRect();if(top===null)top=r.top;if(cur.length&&r.bottom-top>room){pages.push(cur);cur=[];top=r.top}cur.push(b)}
+  if(cur.length)pages.push(cur);if(pages.length<2)return;
+  P.page=Math.min(P.page,pages.length-1);pages.forEach((pg,k)=>{if(k!==P.page)pg.forEach(b=>b.classList.add('pg-hide'))});const dn=tb.querySelector('.dnote');if(dn&&P.page)dn.classList.add('pg-hide');
+  const d=document.createElement('div');d.className='pager';
+  d.innerHTML=`<button type="button" data-pg="-1"${P.page?'':' disabled'} aria-label="Previous page">‹</button><span>${P.page+1} / ${pages.length}</span><button type="button" data-pg="1"${P.page<pages.length-1?'':' disabled'}>More ›</button>`;
+  tb.appendChild(d);let f=fs;while(!fits(tb)&&f>11){f-=.5;tb.style.fontSize=f+'px'}}
+const cur=()=>P.read||PL.steps[P.i];
+function playRead(k){
+  const list=PL.reads[PL.steps[P.i].id]||[];P.read=k<0?null:list[k];cancelAnimationFrame(P.raf);P.play=false;P.T=0;
+  const s=cur(),sc=document.getElementById('scrub');sc.max=Math.max(.01,s.total);sc.disabled=!s.total;
+  document.querySelectorAll('[data-read]').forEach(b=>{if(+b.dataset.read>=0)b.setAttribute('aria-pressed',P.read===list[+b.dataset.read])});
+  const bk=document.getElementById('rdBack'),bl=document.getElementById('rdBlurb');if(bk)bk.hidden=!P.read;if(bl){bl.hidden=!P.read;bl.innerHTML=P.read?(P.flip?flipText(P.read.blurb):P.read.blurb):''}
+  fitBody();draw();if(s.total)start()}
+function loadStep(i){
+  cancelAnimationFrame(P.raf);if(i!==P.i)P.page=0;P.i=i;P.T=0;P.play=false;P.read=null;P.seen.add(i);
+  try{localStorage.setItem('lb-'+PID+'-step',i)}catch(e){}
+  const s=PL.steps[i];if(s.jobs)P.tab='jobs';else if(P.tab==='jobs')P.tab='coach';
+  renderPanel();
+  const sc=document.getElementById('scrub');sc.max=Math.max(.01,s.total);sc.disabled=!s.total;
+  draw();
+  if(s.total&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>{if(P.i===i&&P.T===0&&!P.play)start()},550)}
+function start(){const s=cur();if(!s.total)return;if(P.T>=s.total)P.T=0;P.play=true;P.last=performance.now();P.raf=requestAnimationFrame(frame);draw()}
+function stop(){P.play=false;cancelAnimationFrame(P.raf);draw()}
+function frame(ts){if(!P.play)return;const s=cur();P.T+=Math.min(.05,(ts-P.last)/1000)*P.speed;P.last=ts;if(P.T>=s.total){P.T=s.total;P.play=false}draw();if(P.play)P.raf=requestAnimationFrame(frame)}
+let lastCap='';
+function draw(){
+  const g=document.getElementById('mg');if(!g)return;
+  const s=cur(),sc=stepScene(s,P.T);if(P.flip)flipScene(sc);g.innerHTML=paint('m',sc);
+  let cap=(sc.run?`<span class="rl">${sc.run}</span>`:'')+`<span>${s.total?(sc.say||'Press play'):s.cap||''}</span>`;if(P.flip)cap=flipText(cap);
+  if(cap!==lastCap){const ce=document.getElementById('cap');ce.innerHTML=cap;ce.style.fontSize='';shrink(ce,10);lastCap=cap}
+  document.getElementById('scrub').value=P.T;
+  const b=document.getElementById('playBtn');b.textContent=!s.total?'Play':P.play?'Pause':P.T>=s.total?'Replay':'Play';b.disabled=!s.total;
+  document.getElementById('spBtn').setAttribute('aria-pressed',P.speed<SPD);document.getElementById('flipBtn').setAttribute('aria-pressed',!!P.flip);
+  document.getElementById('prevBtn').disabled=P.i===0;document.getElementById('nextBtn').disabled=P.i===PL.steps.length-1}
+
+/* ---------- router & events ---------- */
+function route(){
+  cancelAnimationFrame(P.raf);P.play=false;P.read=null;
+  const h=location.hash.slice(1)||'home';
+  if(CATS[h])cat(h);else if(SUBS[h])sub(h);else if(PLAYS[h])playView(h);else home();
+  layout()}
+document.addEventListener('click',e=>{
+  const st=e.target.closest('[data-step]'),nv=e.target.closest('[data-nav]'),rd=e.target.closest('[data-read]'),tab=e.target.closest('[data-tab]'),jb=e.target.closest('[data-job]'),pg=e.target.closest('[data-pg]');
+  if(st)loadStep(+st.dataset.step);
+  else if(nv){const j=P.i+(+nv.dataset.nav);if(j>=0&&j<PL.steps.length)loadStep(j)}
+  else if(tab){P.tab=tab.dataset.tab;P.page=0;renderPanel()}
+  else if(jb){P.job=+jb.dataset.job;P.page=0;renderPanel()}
+  else if(pg){P.page=Math.max(0,P.page+(+pg.dataset.pg));fitBody()}
+  else if(rd)playRead(+rd.dataset.read);
+  else if(e.target.closest('#spBtn')){P.speed=P.speed<SPD?SPD:SPD/2;draw()}
+  else if(e.target.closest('#flipBtn')){P.flip=!P.flip;try{localStorage.setItem('lb-flip',P.flip?'1':'0')}catch(e){}renderPanel();lastCap='';draw()}
+  else if(e.target.closest('#playBtn')){P.play?stop():start()}});
+document.addEventListener('input',e=>{if(e.target.id==='scrub'){P.play=false;cancelAnimationFrame(P.raf);P.T=+e.target.value;draw()}});
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('mg')||e.target.matches('input,textarea'))return;
+  if(e.key==='ArrowRight'&&P.i<PL.steps.length-1){e.preventDefault();loadStep(P.i+1)}
+  else if(e.key==='ArrowLeft'&&P.i>0){e.preventDefault();loadStep(P.i-1)}
+  else if(e.key===' '&&!e.target.matches('button')){e.preventDefault();P.play?stop():start()}});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
