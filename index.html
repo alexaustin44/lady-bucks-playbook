@@ -1323,13 +1323,18 @@ const ZK={'23':[[.45,.25],[.45,.25],[.3,.12],[.3,.12],[.25,.08]],'32':[[.35,.2],
 const ZAREA={'23':[[280,560],[770,560],[190,250],[860,250],[525,300]],'32':[[525,640],[160,450],[890,450],[250,200],[800,200]]};
 const ZLOW={'23':[2,3],'32':[3,4]};
 const sealSpot=(q,b)=>{const dx=q[0]-b[0],dy=q[1]-b[1],m=Math.hypot(dx,dy)||1;return [q[0]+dx/m*66,q[1]+dy/m*66]};
+/* the high post: around the foul line, elbow to elbow */
+const HPZ=q=>q[0]>370&&q[0]<680&&q[1]>=380&&q[1]<540;
 function zOwner(z,p){const [x,y]=p,lane=x>390&&x<660&&y<520,L=x<525;
-  if(z==='23'){if(lane)return y<380?4:(L?0:1);if(y>=400&&Math.abs(x-525)<=330)return L?0:1;return L?2:3}
+  if(z==='23'){if(lane&&y<380||HPZ(p))return 4;if(lane)return L?0:1;if(y>=400&&Math.abs(x-525)<=330)return L?0:1;return L?2:3}
   if(lane)return y>=330?0:(L?3:4);if(y>=520&&Math.abs(x-525)<230)return 0;return y>=300?(L?1:2):(L?3:4)}
 function zTargets(z,b,h,pos,zs,sealed,ov={},now=pos,dp=null){const R=RIMP,A=ZAREA[z],LOW=ZLOW[z],
     dist=(a,c)=>Math.hypot(a[0]-c[0],a[1]-c[1]),
     to=(a,c,d)=>{const dx=c[0]-a[0],dy=c[1]-a[1],m=Math.hypot(dx,dy)||1;return [a[0]+dx/m*d,a[1]+dy/m*d]},
     lerp=(a,c,u)=>[a[0]+(c[0]-a[0])*u,a[1]+(c[1]-a[1])*u];
+  /* a guard shades the high post: a big step off her, on her own side, leaning toward the ball, never below her */
+  const shade=(i,p)=>{const g=dp&&dp[i]?dp[i]:ZHOME[z][i],u1=to([0,0],[g[0]-p[0],g[1]-p[1]],1),u2=to([0,0],[b[0]-p[0],b[1]-p[1]],1),
+      sp=to(p,[p[0]+u1[0]+u2[0]*.6,p[1]+u1[1]+u2[1]*.6],100);sp[1]=Math.max(sp[1],p[1]-10);return sp};
   const us=Object.keys(pos).filter(k=>!THEM(k)).sort(),own={},po=zs.own||{},pa=zs.asg||[];
   /* whose area is she in? a player on the line between two areas stays with the defender she had */
   for(const k of us){let o=zOwner(z,pos[k]);const q=po[k];if(q!=null&&q!==o&&zOwner(z,to(pos[k],A[q],40))===q)o=q;own[k]=o}
@@ -1354,6 +1359,8 @@ function zTargets(z,b,h,pos,zs,sealed,ov={},now=pos,dp=null){const R=RIMP,A=ZARE
     /* a big on the weak-side block: X5 shades her */
     const wb=L?[690,265]:[360,265],wBig=us.some(k=>k!==h&&Math.hypot(pos[k][0]-wb[0],pos[k][1]-wb[1])<110);
     const bb=L?[360,265]:[690,265],bBig=us.some(k=>k!==h&&Math.hypot(pos[k][0]-bb[0],pos[k][1]-bb[1])<110);
+    /* X5 takes the high post. High-low with the ball on the side: she drops to the post on the ball-side block and a guard shades the high post */
+    if(bBig&&(reg==='wing'||reg==='corner'))for(const k of us)if(k!==h&&own[k]===4&&HPZ(pos[k]))own[k]=gOff;
     /* ball back to the top: the guard nearer the ball steps up and takes it, the other one recovers to her side */
     if(reg==='top'){if(zs.gbH!==h){zs.gbH=h;zs.gb=dp&&dp[0]&&dp[1]?(dist(dp[0],hp)<=dist(dp[1],hp)?0:1):gOn}
       const gb=zs.gb,go=1-gb;role[gb]='ball';F[go]=go===0?[440,500]:[610,500];F[lb]=S([300,295]);F[lw]=S([750,295]);F[4]=[525,240]}
@@ -1401,6 +1408,11 @@ function zTargets(z,b,h,pos,zs,sealed,ov={},now=pos,dp=null){const R=RIMP,A=ZARE
   for(let i=0;i<5;i++){if(asg[i])continue;const c=us.filter(k=>own[k]===i&&!taken.has(k));if(!c.length)continue;
     const out=LOW.includes(i)&&mySide(i),sc=k=>(out?-dist(pos[k],R):dist(pos[k],b))-(pa[i]===k?70:0)-(LOW.includes(i)&&cz(pos[k])&&!farSide(i)?400:0);
     c.sort((p,q)=>sc(p)-sc(q));asg[i]=c[0];taken.add(c[0])}
+  /* guards bump the wings down: a low defender out on a wing while a post sits open on her block
+     hands the wing to the free guard on her side and drops to the post */
+  if(z==='23')for(const k of us){if(taken.has(k)||k===h||pos[k][1]>=380)continue;
+    for(const i of LOW){const w=asg[i];if(!w||w[0]==='#'||w===h||role[i]||ov[i]||!pos[w]||pos[w][1]<380||(A[i][0]<525)!==(pos[k][0]<525))continue;
+      const g=A[i][0]<525?0:1;if(asg[g]||role[g]||ov[g])continue;asg[g]=w;asg[i]=k;taken.add(k);break}}
   /* the other one goes to the nearest defender with nobody in her area */
   for(const k of us){if(taken.has(k))continue;let bi=-1,bd=340;
     for(let i=0;i<5;i++){if(asg[i]||Math.abs(pos[k][1]-A[i][1])>230||Math.abs(pos[k][0]-A[i][0])>260)continue;const d=dist(pos[k],A[i])-(pa[i]===k?60:0);if(d<bd){bd=d;bi=i}}
@@ -1423,6 +1435,8 @@ function zTargets(z,b,h,pos,zs,sealed,ov={},now=pos,dp=null){const R=RIMP,A=ZARE
     const p=pos[k],pr=dist(p,R);
     if(k===h){T[i]=to(p,R,Math.min(64,pr*.55));continue}
     if(ov[i]&&ov[i].side){const sd=ov[i].side;T[i]=Array.isArray(sd)?to(p,[p[0]+sd[0],p[1]+sd[1]],64):to(p,sd==='front'?b:R,62);continue}
+    if(z==='23'&&HPZ(p)){if(i===4){const q=now[k]&&dist(now[k],p)>35?now[k]:p;T[i]=to(q,lerp(R,b,.15),60);continue}
+      if(i<2){T[i]=shade(i,p);continue}}
     const low=LOW.includes(i),inner=Math.min(dist(p,[360,265]),dist(p,[690,265]))<95;
     /* low defenders play on top of a big near the block, a hair outside */
     let sp=low&&inner?to(p,[A[i][0],p[1]+90],58):to(p,R,Math.min(62,pr*.4));sp=to(sp,b,Math.min(48,dist(sp,b)*.15));
@@ -1430,7 +1444,9 @@ function zTargets(z,b,h,pos,zs,sealed,ov={},now=pos,dp=null){const R=RIMP,A=ZARE
     /* a shooter in her corner: the low defender stays out on her, never leaves her wide open */
     if(low&&cz(p)&&!farSide(i))u=Math.max(u,.85);if(ov[i])u=1;
     T[i]=lerp(F[i],sp,u)}
-  if(z==='23'&&asg[4]!==h&&!(ov[4]&&ov[4].spot))T[4][1]=Math.min(T[4][1],330);
+  if(z==='23'){const a4=asg[4],hp4=a4&&a4[0]!=='#'&&a4!==h&&pos[a4]&&HPZ(pos[a4]);if(asg[4]!==h&&!(ov[4]&&ov[4].spot)&&!hp4)T[4][1]=Math.min(T[4][1],330);
+    /* a guard never sits on the high post: she shades it from the ball side */
+    for(let i=0;i<2;i++){if(role[i]||ov[i])continue;for(const k of us){if(k===h||!HPZ(pos[k])||asg[i]===k)continue;const p=pos[k];if(dist(T[i],p)<95)T[i]=shade(i,p)}}}
   /* sealed: the post has her body on her defender and pins her */
   for(let i=0;i<5;i++){const k=asg[i];if(k&&k[0]!=='#'&&k!==h&&sealed&&sealed.has(k)){const sv=sealed.get(k);T[i]=sv.dir?to(now[k],[now[k][0]+sv.dir[0],now[k][1]+sv.dir[1]],66):sv.front?to(now[k],sv.bp,66):sealSpot(now[k],sv.bp)}}
   return T}
