@@ -532,21 +532,36 @@ const OT={
    mv('cut','1',[[343,355]],1.9,.3,''),
    mv('cut','4',[[420,385],[480,280],[510,215]],1.85,.75,'<b>4</b> does not close the door. She dives to the rim right now',{tag:[[640,300],'DIVE!']}),
    pass('2','4',2.3,.4,'<b>2</b> hits <b>4</b> on the dive'),shoot('4',2.75,.4,'LAYUP','<b>4</b> finishes the layup')],
+ /* read: X4 leaves 4 and jumps out over the top of the doors to take 3, so 4 dives to the rim */
+ x4:()=>[mv('cut','4',[[348,455]],0,.6,''),mv('cut','X4',[[395,410]],0,.6,''),
+   mv('cut','1',[[255,400],[340,320]],0,.9,'<b>1</b> joins <b>4</b> on the lane line: the elevator doors',{tag:[[215,300],'ELEVATOR']}),
+   mv('drib','2',[[290,615],[400,625],[480,600]],.6,1.6,''),
+   mv('cut','3',[[700,335],[530,375],[345,388],[210,420],[95,445]],.6,2,'<b>3</b> cuts for the doors'),
+   mv('cut','X4',[[430,500],[350,550],[250,540],[182,502],[160,470]],1.2,1.4,''),
+   note(1.3,1.5,[[655,612],'X4 JUMPS'],'X4 leaves <b>4</b> and jumps out over the top of the doors to take <b>3</b>'),
+   mv('cut','1',[[343,355]],1.9,.3,''),
+   mv('cut','4',[[420,385],[480,280],[510,215]],1.85,.75,'Nobody is guarding <b>4</b>. She does not close the door: she dives to the rim right now',{tag:[[640,300],'DIVE!']}),
+   pass('2','4',2.3,.4,'<b>2</b> hits <b>4</b> on the dive'),shoot('4',2.75,.4,'LAYUP','<b>4</b> finishes the layup')],
  /* full play at game speed: 3 leaves on the handoff and it is one cut, wing to wing, no stop */
  full:end=>[mv('drib','1',[[420,600],[275,520],[170,478]],0,1.4,'<b>1</b> dribbles at <b>2</b>. <b>2</b> waits for her'),
    mv('cut','2',[[80,530],[125,572],[175,560]],.6,.9,'<b>2</b> comes around the outside to take it'),
    pass('1','2',1.5,.25,'Handoff: <b>1</b> to <b>2</b>. <b>3</b> goes on the handoff: one cut'),note(1.5,1.2,[[105,648],'HANDOFF']),
    mv('cut','3',[[905,385],[850,300],[700,335],[530,375],[345,388],[210,420],[95,445]],1.4,2.6,''),
-   mv('cut','4',[[348,455]],1.5,.6,''),
-   mv('cut','1',[[255,400],[340,320]],1.8,.85,'<b>1</b> joins <b>4</b>: the elevator doors',{tag:[[215,300],'ELEVATOR']}),
+   mv('cut','4',[[348,455]],1.5,.6,'',{door:1}),
+   mv('cut','1',[[255,400],[340,320]],1.8,.85,'<b>1</b> joins <b>4</b>: the elevator doors',{tag:[[215,300],'ELEVATOR'],door:1}),
    mv('drib','2',[[290,615],[400,625],[480,600]],1.9,1.5,'<b>3</b> cuts through the doors. <b>2</b> dribbles at <b>5</b>'),
-   ...(end==='over'?[mv('cut','X3',[[875,440],[790,395],[655,402],[520,472],[400,540],[280,530],[170,485]],1.6,2.4,''),note(2.6,1.4,[[655,612],'OVER THE TOP'],'X3 trails, then jumps over the top of the doors'),mv('cut','1',[[343,355]],3.25,.3,'')]
-     :[mv('cut','4',[[346,421]],3.25,.3,''),mv('cut','1',[[343,355]],3.25,.3,'The doors close behind her')]),
+   ...(end==='x4'?[mv('cut','X4',[[415,420],[400,405]],1.5,.6,''),mv('cut','X4',[[430,500],[350,550],[250,540],[182,502],[160,470]],2.6,1.4,''),note(2.7,1.4,[[655,612],'X4 JUMPS'],'X4 leaves <b>4</b> and jumps out over the top of the doors to take <b>3</b>'),mv('cut','1',[[343,355]],3.5,.3,'',{door:1})]
+     :end==='over'?[mv('cut','X3',[[875,440],[790,395],[655,402],[520,472],[400,540],[280,530],[170,485]],1.6,2.4,''),note(2.6,1.4,[[655,612],'OVER THE TOP'],'X3 trails, then jumps over the top of the doors'),mv('cut','1',[[343,355]],3.25,.3,'',{door:1})]
+     :[mv('cut','4',[[346,421]],3.25,.3,'',{door:1}),mv('cut','1',[[343,355]],3.25,.3,'The doors close behind her',{door:1})]),
    mv('cut','5',[[690,545]],3.1,.45,''),
+   /* the door defenders stay between their player and the rim: X1 takes the inside route as 1 cuts up, X4 sits on 4's inside hip so 3 can run past her */
+   dfx(1.75,{X1:{spot:[400,345]}}),dfx(2.45,{X1:null}),...(end==='x4'?[]:[dfx(1.9,{X4:{spot:[425,458]}})]),...(end==='over'?[]:[dfx(3.3,{X4:null})]),
    ...(end==='back'?[note(3.7,1.5,[[125,540],'LOUD!'],'<b>3</b> comes out of the doors calling for it. LOUD!'),
-     dfx(3.2,{X5:{spot:[568,560]}}),dfx(3.75,{X5:null}),
+     dfx(3.2,{X5:{spot:[568,560]}}),dfx(3.9,{X5:null}),
      mv('cut','5',[[680,420],[625,300],[570,235]],3.6,.9,'<b>2</b> dribbled at her, so <b>5</b> cuts backdoor',{tag:[[790,330],'BACKDOOR!']}),
      pass('2','5',4.1,.4,'<b>2</b> hits <b>5</b> going to the rim'),shoot('5',4.55,.4,'LAYUP','<b>5</b> finishes the layup')]
+    :end==='x4'?[dfx(2.5,{X3:{spot:[262,428]}}),dfx(3.6,{X3:null}),mv('cut','4',[[420,385],[480,280],[510,215]],3.3,.75,'Nobody is guarding <b>4</b>. She does not close the door: she dives to the rim right now',{tag:[[640,300],'DIVE!']}),
+     pass('2','4',3.75,.4,'<b>2</b> hits <b>4</b> on the dive'),shoot('4',4.2,.4,'LAYUP','<b>4</b> finishes the layup')]
     :end==='over'?[dfx(3,{X4:{spot:[288,480]}}),dfx(3.6,{X4:null}),mv('cut','4',[[420,385],[480,280],[510,215]],3.3,.75,'<b>4</b> does not close the door. She dives to the rim right now',{tag:[[640,300],'DIVE!']}),
      pass('2','4',3.75,.4,'<b>2</b> hits <b>4</b> on the dive'),shoot('4',4.2,.4,'LAYUP','<b>4</b> finishes the layup')]
     :[mv('cut','5',[[680,420],[625,300],[570,235]],3.6,.9,'<b>5</b> cuts backdoor. Covered'),
@@ -564,10 +579,12 @@ const OSTEPS=[
   cues:['Defense takes away the backdoor?','<b>2</b> hits <b>3</b> coming out of the doors for the shot.'],key:1},
  {id:'over',title:'Read: X3 jumps over the screen',from:'dho',branch:true,add:{X3:[895,378]},acts:OT.over(),
   cues:['X3 sees the doors coming and jumps over the top of the screen to beat <b>3</b> to the wing.','That leaves the rim open. <b>4</b> does not close the door: she dives to the basket right now.','<b>2</b> hits <b>4</b> on the dive for the layup.'],key:1},
+ {id:'x4',title:'Read: X4 jumps the screen',from:'dho',branch:true,add:{X4:[430,430]},acts:OT.x4(),
+  cues:['X4 leaves <b>4</b> and jumps out over the top of the doors to take <b>3</b>.','Nobody is guarding <b>4</b>. She does not close the door: she dives to the basket right now.','<b>2</b> hits <b>4</b> on the dive for the layup.'],key:1},
  {id:'full',title:'The full play',full:true,
-  cues:['<b>Run 1:</b> handoff, elevator, backdoor layup.','<b>Run 2:</b> same action, backdoor is covered, so <b>3</b> gets the shot out of the doors.','<b>Run 3:</b> X3 jumps over the top of the doors, so <b>4</b> dives to the rim for the layup.'],key:0},
+  cues:['<b>Run 1:</b> handoff, elevator, backdoor layup.','<b>Run 2:</b> same action, backdoor is covered, so <b>3</b> gets the shot out of the doors.','<b>Run 3:</b> X3 jumps over the top of the doors, so <b>4</b> dives to the rim for the layup.','<b>Run 4:</b> X4 jumps out to take <b>3</b>, so <b>4</b> dives to the rim for the layup.'],key:0},
  {id:'jobs',title:'Defense On',full:true,jobs:true}];
-build(OSTEPS,SET5,'1',()=>[[OT.full('back'),'Backdoor'],[OT.full('shot'),'Elevator shot'],[OT.full('over'),'Over the top',{X3:[905,500]}]]);
+build(OSTEPS,SET5,'1',()=>[[OT.full('back'),'Backdoor'],[OT.full('shot'),'Elevator shot'],[OT.full('over'),'X3 over the top',{X3:[905,500]}],[OT.full('x4'),'X4 jumps',{X4:[440,425]}]]);
 const OLOOKS={
  set:[['Spacing','Wings wide at the foul line extended, bigs at the elbows.']],
  dho:[['Wing waits for the PG','Don\'t come early. Let <b>1</b> get to you, then come around the outside for the handoff.'],['Dribbler stays inside','<b>1</b> is closer to the basket. <b>2</b> goes around the outside of her.'],['Opposite wing starts her cut','<b>3</b> starts moving on the handoff so she hits the doors on time.']],
@@ -575,8 +592,9 @@ const OLOOKS={
  back:[['Be LOUD','<b>3</b> calls for the ball coming out of the doors. Every eye goes to her.'],['Dribble at = backdoor','<b>5</b>\'s defender is watching the elevator. Step up, then cut hard behind her to the rim.'],['Lead the cutter','Bounce pass out in front of her, to the rim.']],
  shot:[['Read it','Backdoor covered? The shooter coming out of the doors is the next look.']],
  over:[['4: read X3','Watch X3 as <b>3</b> comes at the doors. She goes over the top? Don\'t close the door: dive to the rim right now.'],['Dive hard','The rim is open for a second. Sprint to it, hands up, show a target.'],['2: find the diver','Eyes up off the dribble. Hit <b>4</b> in front of her, on the way to the rim.'],['Don\'t force it','Diver covered? <b>3</b> is still coming out of the doors and <b>5</b> can still go backdoor.']],
+ x4:[['4: feel X4','She leaves you to jump out at <b>3</b>? Nobody is on you. Don\'t close the door: dive to the rim right now.'],['Dive hard','Sprint to the rim, hands up, show a target.'],['2: find the diver','Eyes up off the dribble. Hit <b>4</b> in front of her, on the way to the rim.'],['Don\'t force it','Diver covered? <b>3</b> is still coming out of the doors and <b>5</b> can still go backdoor.']],
  full:[['One cut','<b>3</b> leaves on the handoff and doesn\'t stop until she is through the doors.'],['One continuous action','Handoff, cut, doors, backdoor. Nobody stands.']]};
-const OJOBS=[['1, point guard','Dribble at <b>2</b> and hand it off. Then join <b>4</b> as the second elevator door.'],['2, ball-side wing','Wait for <b>1</b>, take the handoff around the outside, dribble at <b>5</b>. Hit the backdoor, the diver or the shooter.'],['3, opposite wing','Go on the handoff. One cut, no stopping: across, through the doors and out, calling for it LOUD.'],['4, ball-side big','Elevator door with <b>1</b>. Close it behind the cutter. X3 jumps over the top? Don\'t close it: dive to the rim right now.'],['5, opposite big','When <b>2</b> dribbles at you, step up and cut backdoor.']];
+const OJOBS=[['1, point guard','Dribble at <b>2</b> and hand it off. Then join <b>4</b> as the second elevator door.'],['2, ball-side wing','Wait for <b>1</b>, take the handoff around the outside, dribble at <b>5</b>. Hit the backdoor, the diver or the shooter.'],['3, opposite wing','Go on the handoff. One cut, no stopping: across, through the doors and out, calling for it LOUD.'],['4, ball-side big','Elevator door with <b>1</b>. Close it behind the cutter. X3 jumps over the top, or X4 leaves you to jump out at <b>3</b>? Don\'t close it: dive to the rim right now.'],['5, opposite big','When <b>2</b> dribbles at you, step up and cut backdoor.']];
 
 /* ---------- Slice ---------- */
 const SC={
@@ -667,8 +685,10 @@ const UPA={
  /* full play: 2 goes to the block and straight up through the doors, one cut */
  full:()=>[mv('drib','1',[[400,615],[240,560],[120,505]],0,1.6,'<b>1</b> dribbles at <b>2</b>: the dribble push'),
    mv('cut','2',[[150,335],[245,250],[358,238],[445,320],[495,420],[500,520],[500,640]],.45,2.9,'<b>2</b> goes to the block and comes straight up: one cut'),
-   mv('cut','4',[[432,490]],1.2,.7,''),mv('cut','5',[[568,490]],1.2,.7,'<b>5</b> slides over to <b>4</b> at the free throw line: the elevator',{tag:[[700,580],'ELEVATOR']}),
-   mv('cut','4',[[467,490]],2.75,.25,''),mv('cut','5',[[533,490]],2.75,.25,'<b>2</b> comes through. The doors close behind her'),
+   mv('cut','4',[[432,490]],1.2,.7,'',{door:1}),mv('cut','5',[[568,490]],1.2,.7,'<b>5</b> slides over to <b>4</b> at the free throw line: the elevator',{tag:[[700,580],'ELEVATOR'],door:1}),
+    /* the door defenders stay between their player and the rim, a step to the outside so 2 can come up the middle past them */
+    dfx(1.3,{X4:{spot:[412,438]},X5:{spot:[588,438]}}),dfx(2.9,{X4:null,X5:null}),
+   mv('cut','4',[[467,490]],2.75,.25,'',{door:1}),mv('cut','5',[[533,490]],2.75,.25,'<b>2</b> comes through. The doors close behind her',{door:1}),
    pass('1','2',3.0,.5,'<b>1</b> hits <b>2</b> at the top'),shoot('2',3.55,.7,'3!','<b>2</b>: shot')]};
 const UPSTEPS=[
  {id:'set',title:'The set',acts:[],labels:LBL5,cap:'1 up top, two wings, two bigs at the elbows',
@@ -1055,10 +1075,12 @@ const OB={
    mv('drib','2',[[135,270]],1.65,.6,''),
    pass('2','1',3.0,.2,'Handoff: <b>2</b> to <b>1</b>'),note(3.0,1.1,[[225,350],'HANDOFF']),
    mv('drib','1',[[110,410],[180,480],[265,505],[345,522]],3.25,1.9,'<b>1</b> dribbles up the wing and right at the elbow'),
-   mv('cut','4',[[340,335]],3.25,.6,''),
-   mv('cut','2',[[250,230],[340,200]],3.3,.85,'<b>2</b> goes to the block: the elevator with <b>4</b>',{tag:[[215,175],'ELEVATOR']}),
+   mv('cut','4',[[340,335]],3.25,.6,'',{door:1}),
+   mv('cut','2',[[250,230],[340,200]],3.3,.85,'<b>2</b> goes to the block: the elevator with <b>4</b>',{tag:[[215,175],'ELEVATOR'],door:1}),
+   /* the door defenders stay between their player and the rim: X2 beats 2 to the block on the inside, X4 sits on 4's inside hip so 3 can run past her */
+   dfx(2.9,{X2:{spot:[398,198]}}),dfx(4.3,{X2:null}),dfx(3.4,{X4:{spot:[412,352]}}),dfx(5.15,{X4:null}),
    mv('cut','3',[[600,262],[450,267],[340,267],[200,278],[95,292]],3.95,1.6,'<b>3</b> sprints across and through the doors. Timing!'),
-   mv('cut','2',[[340,233]],5.0,.25,''),mv('cut','4',[[340,302]],5.0,.25,'The doors close behind her'),
+   mv('cut','2',[[340,233]],5.0,.25,'',{door:1}),mv('cut','4',[[340,302]],5.0,.25,'The doors close behind her',{door:1}),
    mv('cut','5',[[680,505]],4.8,.35,''),
    ...(end==='back'?[dfx(4.55,{X5:{spot:[462,468]}}),dfx(5.6,{X5:null}),mv('cut','5',[[640,400],[590,300],[555,235]],5.2,.85,'<b>5</b>\'s defender helps on the dribble: <b>5</b> cuts backdoor',{tag:[[770,330],'BACKDOOR!']}),
       pass('1','5',5.7,.4,'<b>1</b> hits <b>5</b> going to the rim'),shoot('5',6.15,.4,'LAYUP','<b>5</b> finishes the layup')]
@@ -1181,9 +1203,11 @@ const BX={
  screen:()=>[mv('scr','2',[[495,268]],0,.6,'<b>2</b>, the ball-side block, screens across for <b>1</b>',{face:[1,0]}),
    mv('cut','1',[[655,190],[580,122],[470,128],[320,145],[170,140],[62,132]],.4,1.8,'<b>1</b> cuts along the baseline, under the screen, to the ball-side corner')],
  corner:()=>[pass('3','1',0,.75,'<b>3</b> hits <b>1</b> in the corner'),shoot('1',.85,.7,'3!','<b>1</b>: catch and shoot the corner 3')],
- elev:()=>[mv('cut','4',[[455,482]],0,.5,''),mv('cut','5',[[595,482]],0,.5,'Corner covered. <b>4</b> and <b>5</b> step together: the elevator doors',{tag:[[770,560],'ELEVATOR']}),
+ elev:()=>[mv('cut','4',[[455,482]],0,.5,'',{door:1}),mv('cut','5',[[595,482]],0,.5,'Corner covered. <b>4</b> and <b>5</b> step together: the elevator doors',{tag:[[770,560],'ELEVATOR'],door:1}),
    mv('cut','2',[[515,370],[525,482],[500,590],[480,640]],.35,1.1,'<b>2</b> comes straight up through the doors to the top'),
-   mv('cut','4',[[490,482]],1,.25,''),mv('cut','5',[[560,482]],1,.25,'The doors close behind her'),
+   mv('cut','4',[[490,482]],1,.25,'',{door:1}),mv('cut','5',[[560,482]],1,.25,'The doors close behind her',{door:1}),
+   /* X2 trails her through the lane and the doors close on her */
+   dfx(.85,{X2:{spot:[525,412]}}),
    pass('3','2',1.3,.6,'<b>3</b> hits <b>2</b> at the top'),shoot('2',1.95,.7,'3!','<b>2</b>: catch and shoot the 3')]};
 const BXSTEPS=[
  {id:'set',title:'The set',acts:[],labels:[[85,632,'INBOUNDER'],[360,337,'BLOCK'],[690,337,'BLOCK'],[390,552,'ELBOW'],[660,552,'ELBOW']],cap:'Box: two blocks, two elbows. 3 inbounds from the sideline',
@@ -1299,7 +1323,7 @@ function ballAt(run,t,pos){let h=run.holder,fly=null;
   if(fly){const A=pos[fly.p],B=pos[fly.to],u=clamp((t-fly.t)/fly.d);return [h,[A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u]]}
   return [h,pos[h]||RIMP]}
 /* man principles. On the ball: between her and the rim, an arm away.
-   One pass away: deny, a step toward the ball on the passing lane. Two passes away: sink to the lane, see man and ball.
+   One pass away: between her and the basket, a step off, leaning to the ball side so she can't cut in front. Two passes away: sink to the lane, see man and ball.
    A post with the ball on her side: three-quarter front on the ball side. Ball up top: play her high side, behind. */
 function dTarget(p,ball,on){const R=RIMP,dx=R[0]-p[0],dy=R[1]-p[1],m=Math.hypot(dx,dy)||1,ur=[dx/m,dy/m];
   if(on){const d=Math.min(66,m*.6);return [p[0]+ur[0]*d,p[1]+ur[1]*d]}
@@ -1307,7 +1331,9 @@ function dTarget(p,ball,on){const R=RIMP,dx=R[0]-p[0],dy=R[1]-p[1],m=Math.hypot(
   if(m<175&&p[1]<360){const bs=Math.abs(ball[0]-525)>140&&Math.sign(ball[0]-525)===sd;
     if(bs)return [p[0]+ub[0]*62,p[1]+ub[1]*62];
     if(Math.abs(ball[0]-525)<=140)return [p[0]+ur[0]*44+ub[0]*42,p[1]+ur[1]*44+ub[1]*42]}
-  const D=[p[0]+ub[0]*Math.min(56,bd*.2)+ur[0]*Math.min(28,m*.1),p[1]+ub[1]*Math.min(56,bd*.2)+ur[1]*Math.min(28,m*.1)];
+  /* ball-you-man: always on the basket side of her, a step off, and leaning to the ball side of the line from her to the basket */
+  const ud=ub[0]*ur[0]+ub[1]*ur[1],bp=[ub[0]-ur[0]*ud,ub[1]-ur[1]*ud],bn=Math.hypot(bp[0],bp[1])||1,A=Math.min(58,m*.2),Bs=Math.min(50,bd*.18)*Math.min(1,bn*1.5);
+  const D=[p[0]+ur[0]*A+bp[0]/bn*Bs,p[1]+ur[1]*A+bp[1]/bn*Bs];
   const H=[525+sd*Math.min(Math.abs(p[0]-525),60),Math.max(235,Math.min(480,p[1]*.55+R[1]*.45))],w=clamp((bd-470)/280),
     T=[D[0]+(H[0]-D[0])*w,D[1]+(H[1]-D[1])*w],tm=Math.hypot(T[0]-p[0],T[1]-p[1]),cap=Math.min(380,bd*.45);
   return tm>cap?toward(p,T,cap):T}
@@ -1454,7 +1480,9 @@ function dSim(run,zone){const key=zone||'man';let S=DSIM.get(run);if(S&&S.key===
   const defs=(zone?ZHOME[zone].map((h,i)=>({lab:'X'+(i+1),own:null})):Object.keys(run.start).filter(k=>!THEM(k)).map(k=>({lab:'X'+k,own:k}))).filter(d=>!run.start[d.lab]);
   const N=Math.ceil(run.end/DT)+1,fr=[],st=[],ND=defs.length,zs={};
   /* a seal holds from the moment she gets there until she moves again */
-  const DFX=run.acts.filter(a=>a.dfx).sort((a,b)=>a.t-b.t),PASSES=run.acts.filter(a=>a.k==='pass'),SCRS=run.acts.filter(a=>a.k==='scr'&&!THEM(a.p));
+  const DFX=run.acts.filter(a=>a.dfx).sort((a,b)=>a.t-b.t),PASSES=run.acts.filter(a=>a.k==='pass'),SCRS=run.acts.filter(a=>(a.k==='scr'||a.door)&&!THEM(a.p)).map(a=>({p:a.p,t0:a.t+a.d*(a.door?.3:.5),
+    /* an elevator door holds until she moves again (closing the door is still the door) */
+    t1:a.door?Math.min(Infinity,...run.acts.filter(b=>b.p===a.p&&b.pts&&!b.door&&b.t>a.t).map(b=>b.t)):a.t+a.d+.7}));
   const SEALS=run.acts.filter(a=>a.seal).map(a=>({p:a.p,front:a.seal==='front',dir:Array.isArray(a.seal)?a.seal:null,t0:a.t+a.d*.5,t1:Math.min(Infinity,...run.acts.filter(b=>b.p===a.p&&b.poly&&b.t>a.t).map(b=>b.t))}));
   const VMAX=470,ACC=2400,GAIN=6.5,RLAGM=.18,ROWN=66,ROTH=64,RD=64,VZ=330,DZ=1100,ACCZ=1600,RLAG=.22;
   const project=pos=>{for(let it=0;it<3;it++){
@@ -1477,8 +1505,8 @@ function dSim(run,zone){const key=zone||'man';let S=DSIM.get(run);if(S&&S.key===
       if(k!==hh&&sealed.has(k)){const sv=sealed.get(k);return sv.dir?toward(pos[k],[pos[k][0]+sv.dir[0],pos[k][1]+sv.dir[1]],66):sv.front?toward(pos[k],sv.bp,66):sealSpot(pos[k],sv.bp)}
       if(o&&o.follow&&Array.isArray(o.side))return toward(pl[k],[pl[k][0]+o.side[0],pl[k][1]+o.side[1]],64);
       if(o&&o.follow&&o.side==='front')return toward(pl[k],hb[1],62);
-      /* a screener's defender stays on her rim side, a step off, not out in the gap */
-      if(k!==hh&&SCRS.some(a=>a.p===k&&tl>=a.t+a.d*.5&&tl<=a.t+a.d+.7))return toward(pl[k],RIMP,58);
+      /* a screener's (or an elevator door's) defender stays on her rim side, a step off, not out in the gap the cutter runs through */
+      if(k!==hh&&SCRS.some(a=>a.p===k&&tl>=a.t0&&tl<=a.t1))return toward(pl[k],RIMP,58);
       return k===hh?dTarget(posAt(run,Math.max(0,t-.08))[k],hb[1],true):dTarget(pl[k],hb[1],false)});
     /* she runs as hard as her player runs: a sprinting cutter gets a step on her, not a lead */
     const chase=n=>{if(!pv)return 0;const o=ov[n];if(o&&o.spot)return 0;const k=o&&o.follow||defs[n].own,a=pl[k],b=pv[k];return a&&b?Math.min(620,Math.hypot(a[0]-b[0],a[1]-b[1])/.06*.92):0};
