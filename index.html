@@ -64,7 +64,7 @@ a.ft:hover{border-color:var(--acc)}
 .pv{flex:1;min-height:0;display:grid;width:100%;max-width:1560px;margin:0 auto}
 .pv.wide{grid-template-columns:var(--colw,var(--cw)) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(16px,2.4vw,36px);padding:14px max(2.4vw,12px)}
 .pv.tall{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px;padding:6px 10px 8px}
-.pv.tight .cb{height:38px;min-width:38px;padding:0 10px;font-size:15px}.pv.tight .cb.main{min-width:64px}.pv.tight .cb.arrow{height:44px;min-width:52px;padding:0}.pv.tight .cb.arrow svg{width:26px;height:26px}.pv.tight .ctrl{gap:6px}
+.pv.tight .cb{height:38px;min-width:38px;padding:0 10px;font-size:15px}.pv.tight .ctrl{gap:6px}.pv.tight .ctrl .cb{height:50px;font-size:13px;border-radius:14px}.pv.tight .ctrl .cb svg{width:20px;height:20px}
 .pv.short .phd h2{font-size:19px!important}.pv.short .steps button{height:30px;font-size:14px}.pv.short .tabs button{height:30px;font-size:14px}.pv.short .pr{gap:6px}.pv.short .dnote{display:none}
 .pv.tall .cl{align-items:stretch}.pv.tall .courtbox{align-self:center}.pv.tall .ctrl{width:100%}
 .cl{display:flex;flex-direction:column;align-items:center;min-height:0}
@@ -74,22 +74,26 @@ a.ft:hover{border-color:var(--acc)}
 .flip{position:absolute;right:8px;top:6px;display:flex;align-items:center;gap:6px;min-height:32px;padding:2px 12px;border-radius:999px;border:2px solid #FBFAF8;background:#FBFAF8;color:#630D0D;font-family:'Lilita One',sans-serif;font-size:16px;cursor:pointer}
 .courtbox .flip svg{width:17px;height:17px;border-radius:0;background:none;fill:currentColor;stroke:currentColor;stroke-width:1.6}
 .flip[aria-pressed=true]{background:#161413;border-color:#FBFAF8;color:#FBFAF8}
-.cap{height:calc(var(--capf) * 2.4 + 12px);display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--maroon);color:var(--paper);font-size:var(--capf);line-height:1.18;border-radius:0 0 14px 14px;overflow:hidden}
+.flip.slow{right:auto;left:8px}
+.courtbox{position:relative}
+.cap{height:calc(var(--capf) * 2.4 + 18px);display:flex;align-items:center;gap:10px;padding:0 14px 9px;background:var(--maroon);color:var(--paper);font-size:var(--capf);line-height:1.18;border-radius:0 0 14px 14px;overflow:hidden}
 .cap .rl{font-family:'Lilita One',sans-serif;color:var(--rose);font-size:.78em;white-space:nowrap;flex-shrink:0}
-.ctrl{width:var(--colw,var(--cw));display:flex;gap:8px;align-items:center;margin-top:8px;flex:none}
+.ctrl{width:var(--colw,var(--cw));display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr;gap:8px;margin-top:8px;flex:none}
+/* the remote: four big labeled buttons, icon over word */
+.ctrl .cb{height:60px;min-width:0;padding:0 4px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:17px;line-height:1}
+.ctrl .cb svg{width:26px;height:26px;flex:none;fill:currentColor;stroke:currentColor;stroke-width:0;stroke-linecap:round;stroke-linejoin:round}
+.ctrl .cb svg .ln{fill:none;stroke-width:2.6}
 .cb{height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:'Lilita One',sans-serif;font-size:18px;cursor:pointer;flex:none}
 .cb.main{background:var(--maroon);border-color:var(--maroon);color:var(--paper);min-width:96px}
 .cb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.cb.arrow{height:52px;min-width:62px;padding:0;display:inline-flex;align-items:center;justify-content:center}
-.cb.arrow svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .cb:disabled{opacity:.35;cursor:default}
-/* the scrub bar: a thin track that fills in maroon as the step plays */
-input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;flex:1 1 40px;min-width:0;height:26px;margin:0;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(to right,var(--maroon) var(--p,0%),#E3DAD3 var(--p,0%))}
-input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(to right,var(--maroon) var(--p,0%),#E3DAD3 var(--p,0%))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin-top:-5.5px;border-radius:50%;border:0;background:var(--maroon)}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;border:0;background:var(--maroon)}
-input[type=range]:disabled{opacity:.35;cursor:default}
+/* the progress line: thin, along the bottom of the caption band, drag it to scrub */
+#scrub{-webkit-appearance:none;appearance:none;background:transparent;position:absolute;left:14px;right:14px;bottom:3px;width:calc(100% - 28px);height:20px;margin:0;cursor:pointer}
+#scrub::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--rose) var(--p,0%),rgba(251,250,248,.25) var(--p,0%))}
+#scrub::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--rose) var(--p,0%),rgba(251,250,248,.25) var(--p,0%))}
+#scrub::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;border:0;background:var(--paper)}
+#scrub::-moz-range-thumb{width:14px;height:14px;border-radius:50%;border:0;background:var(--paper)}
+#scrub:disabled{opacity:0;cursor:default}
 .pr{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
 .phd{flex:none;display:flex;flex-direction:column;gap:4px}
 .k{font-family:'Lilita One',sans-serif;color:var(--acc);font-size:17px;margin:0}
@@ -133,9 +137,9 @@ input[type=range]:disabled{opacity:.35;cursor:default}
  .ft{border-radius:12px}.emptybox{padding:16px}.emptybox p{font-size:16px}
  .pv.tall .phd .k{display:none}.pv.tall .phd h2{font-size:21px}.pr{gap:7px}
  .steps button{height:34px;font-size:15px;border-radius:8px}.tabs button{height:32px;font-size:14px}
- .cb{height:40px;min-width:40px;padding:0 11px;font-size:15px}.cb.main{min-width:70px}.cb.arrow{height:48px;min-width:56px;padding:0}.cb.arrow svg{width:30px;height:30px}.ctrl{gap:6px;margin-top:6px}
- .flip{top:4px;right:5px;min-height:26px;padding:1px 9px;font-size:13px;gap:4px}.courtbox .flip svg{width:13px;height:13px}
- .courtbox svg{border-radius:10px 10px 0 0}.cap{padding:0 10px;gap:8px;border-radius:0 0 10px 10px}}
+ .cb{height:40px;min-width:40px;padding:0 11px;font-size:15px}.cb.main{min-width:70px}.ctrl{gap:7px;margin-top:6px}.ctrl .cb{height:52px;font-size:14px;border-radius:14px;gap:3px}.ctrl .cb svg{width:22px;height:22px}
+ .flip{top:4px;right:5px;min-height:26px;padding:1px 9px;font-size:13px;gap:4px}.flip.slow{left:5px}.courtbox .flip svg{width:13px;height:13px}
+ .courtbox svg{border-radius:10px 10px 0 0}.cap{padding:0 10px 9px;gap:8px;border-radius:0 0 10px 10px}#scrub{left:10px;right:10px;width:calc(100% - 20px)}}
 </style>
 </head>
 <body>
@@ -1646,8 +1650,8 @@ function layPlay(){
   const cs=getComputedStyle(pv),Wi=W-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),Hi=H-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),
     gap=parseFloat(cs.rowGap)||8,AR=PL.court==="slob"?1210/1090:1050/724;
   let cw,capf;
-  if(wide){capf=Math.max(15,Math.min(21,Wi*.013));const caph=capf*2.4+12,ctrl=52;cw=Math.min(Wi*.64,Wi-320-gap,(Hi-caph-ctrl)*AR);pv.classList.toggle('tight',cw<380)}
-  else{capf=W<380?14:15;const caph=capf*2.4+12,ctrl=W<=700?46:52,short=Hi<640,panel=Math.max(short?232:215,Hi*(short?.45:.4));pv.classList.toggle('short',short);cw=Math.min(Wi,(Hi-caph-ctrl-gap-panel)*AR);cw=Math.max(cw,Math.min(Wi,190))}
+  if(wide){capf=Math.max(15,Math.min(21,Wi*.013));const caph=capf*2.4+18,ctrl=68;cw=Math.min(Wi*.64,Wi-320-gap,(Hi-caph-ctrl)*AR);pv.classList.toggle('tight',cw<380)}
+  else{capf=W<380?14:15;const caph=capf*2.4+18,ctrl=W<=700?58:68,short=Hi<640,panel=Math.max(short?232:215,Hi*(short?.45:.4));pv.classList.toggle('short',short);cw=Math.min(Wi,(Hi-caph-ctrl-gap-panel)*AR);cw=Math.max(cw,Math.min(Wi,190))}
   pv.style.setProperty('--cw',Math.floor(cw)+'px');pv.style.setProperty('--colw',Math.floor(wide?Math.max(cw,Math.min(300,Wi*.45)):cw)+'px');pv.style.setProperty('--capf',capf+'px');
   lastCap='';draw();fitBody()}
 function layout(){if(document.getElementById('pv'))layPlay();else layFill()}
@@ -1670,9 +1674,8 @@ function playView(id){
   const pl=PLAYS[id],S=SUBS[pl.sub];if(PID!==id){P.seen=new Set();P.i=0;P.tab='coach';P.job=0}PL=pl;PID=id;const STEPS=pl.steps;
   setCrumbs([['home','Playbook'],[S.cat,CATS[S.cat].name],[pl.sub,S.name],[id,pl.name]]);
   try{const v=+localStorage.getItem('lb-'+id+'-step');if(v>=0&&v<STEPS.length)P.i=v}catch(e){}
-  view.innerHTML=`<div class="pv tall" id="pv"><div class="cl"><div class="courtbox"><div class="cw">${svgFull('m',pl.name+' on our court','',pl.court)}<button type="button" class="flip" id="flipBtn" aria-pressed="false" aria-label="Flip the play to the other side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" stroke-dasharray="2 2.5"/><path d="M9 7L3 12l6 5zM15 7l6 5-6 5z"/></svg>Flip</button></div><div class="cap" id="cap" aria-live="polite"></div></div>
-    <div class="ctrl"><button type="button" class="cb arrow" id="prevBtn" data-nav="-1" aria-label="Restart this step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5L7.5 12l7.5 7.5"/></svg></button><button type="button" class="cb main" id="playBtn">Play</button><input type="range" id="scrub" min="0" max="1" step="0.01" value="0" aria-label="Scrub through the step">
-    <button type="button" class="cb" id="spBtn" aria-pressed="false" aria-label="Slow motion">Slow</button><button type="button" class="cb arrow" id="nextBtn" data-nav="1" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5l7.5 7.5L9 19.5"/></svg></button></div></div>
+  view.innerHTML=`<div class="pv tall" id="pv"><div class="cl"><div class="courtbox"><div class="cw">${svgFull('m',pl.name+' on our court','',pl.court)}<button type="button" class="flip" id="flipBtn" aria-pressed="false" aria-label="Flip the play to the other side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" stroke-dasharray="2 2.5"/><path d="M9 7L3 12l6 5zM15 7l6 5-6 5z"/></svg>Flip</button><button type="button" class="flip slow" id="spBtn" aria-pressed="false" aria-label="Slow motion">Slow</button></div><div class="cap" id="cap" aria-live="polite"></div><input type="range" id="scrub" min="0" max="1" step="0.01" value="0" aria-label="Scrub through the step"></div>
+    <div class="ctrl"><button type="button" class="cb" id="prevBtn" data-nav="-1" aria-label="Back a step"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ln" d="M5.5 5v14"/><path d="M19 5.5L8.5 12 19 18.5z"/></svg>Back</button><button type="button" class="cb" id="rsBtn" aria-label="Restart this step"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ln" d="M5 13a7 7 0 1 0 2.3-5.2"/><path class="ln" d="M4.6 3.6v5h5"/></svg>Restart</button><button type="button" class="cb main" id="playBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg><span>Play</span></button><button type="button" class="cb" id="nextBtn" data-nav="1" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ln" d="M18.5 5v14"/><path d="M5 5.5L15.5 12 5 18.5z"/></svg>Next</button></div></div>
     <section class="pr" id="panel"></section></div>`;
   loadStep(P.i);layPlay()}
 function tabsFor(s){const t=[];if(s.jobs)t.push(['jobs','Jobs']);else{t.push(['coach','Coach']);if(PL.looks[s.id])t.push(['look','Look for']);if(PL.reads[s.id])t.push(['reads','Reads'])}
@@ -1726,8 +1729,7 @@ function loadStep(i){
 function start(){const s=cur();if(!s.total)return;if(P.T>=s.total)P.T=0;P.play=true;P.last=performance.now();P.raf=requestAnimationFrame(frame);draw()}
 function stop(){P.play=false;cancelAnimationFrame(P.raf);draw()}
 function frame(ts){if(!P.play)return;const s=cur();P.T+=Math.min(.05,(ts-P.last)/1000)*P.speed;P.last=ts;if(P.T>=s.total){P.T=s.total;P.play=false}draw();if(P.play)P.raf=requestAnimationFrame(frame)}
-/* the step is under way (or done): the back arrow restarts it */
-const restartable=()=>{const s=cur();return !!s.total&&P.T>.4};
+const PLAYI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg>',PAUSEI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg>';
 let lastCap='';
 function draw(){
   const g=document.getElementById('mg');if(!g)return;
@@ -1735,9 +1737,9 @@ function draw(){
   let cap=(sc.run?`<span class="rl">${sc.run}</span>`:'')+`<span>${s.total?(sc.say||'Press play'):s.cap||''}</span>`;if(P.flip)cap=flipText(cap);
   if(cap!==lastCap){const ce=document.getElementById('cap');ce.innerHTML=cap;ce.style.fontSize='';shrink(ce,10);lastCap=cap}
   const scb=document.getElementById('scrub');scb.value=P.T;scb.style.setProperty('--p',(s.total?Math.min(100,P.T/s.total*100):0)+'%');
-  const b=document.getElementById('playBtn');b.textContent=!s.total?'Play':P.play?'Pause':P.T>=s.total?'Replay':'Play';b.disabled=!s.total;
+  const b=document.getElementById('playBtn'),bl=!s.total?'Play':P.play?'Pause':P.T>=s.total?'Replay':'Play';if(b.dataset.l!==bl){b.dataset.l=bl;b.innerHTML=(bl==='Pause'?PAUSEI:PLAYI)+'<span>'+bl+'</span>'}b.disabled=!s.total;document.getElementById('rsBtn').disabled=!s.total;
   document.getElementById('spBtn').setAttribute('aria-pressed',P.speed<SPD);document.getElementById('flipBtn').setAttribute('aria-pressed',!!P.flip);
-  const pb=document.getElementById('prevBtn'),rs=restartable();pb.disabled=P.i===0&&!rs;pb.setAttribute('aria-label',rs?'Restart this step':'Previous step');pb.title=rs?'Restart this step':'Previous step';document.getElementById('nextBtn').disabled=P.i===PL.steps.length-1}
+  document.getElementById('prevBtn').disabled=P.i===0;document.getElementById('nextBtn').disabled=P.i===PL.steps.length-1}
 
 /* ---------- router & events ---------- */
 function route(){
@@ -1748,10 +1750,8 @@ function route(){
 document.addEventListener('click',e=>{
   const st=e.target.closest('[data-step]'),nv=e.target.closest('[data-nav]'),rd=e.target.closest('[data-read]'),tab=e.target.closest('[data-tab]'),jb=e.target.closest('[data-job]'),pg=e.target.closest('[data-pg]');
   if(st)loadStep(+st.dataset.step);
-  else if(nv){const d=+nv.dataset.nav;
-    /* back: like a music player, the first press restarts this step; press it again at the start to go back a step */
-    if(d<0&&restartable()){cancelAnimationFrame(P.raf);P.T=0;P.play=false;draw();start()}
-    else{const j=P.i+d;if(j>=0&&j<PL.steps.length)loadStep(j)}}
+  else if(nv){const j=P.i+(+nv.dataset.nav);if(j>=0&&j<PL.steps.length)loadStep(j)}
+  else if(e.target.closest('#rsBtn')){cancelAnimationFrame(P.raf);P.T=0;P.play=false;start()}
   else if(tab){P.tab=tab.dataset.tab;P.page=0;renderPanel()}
   else if(jb){P.job=+jb.dataset.job;P.page=0;renderPanel()}
   else if(pg){P.page=Math.max(0,P.page+(+pg.dataset.pg));fitBody()}
