@@ -807,62 +807,89 @@ function chCycle(kind,m,{p,r,s},end){const P=q=>M(m,q),V=v=>[m?-v[0]:v[0],v[1]];
            cut:[[940,360],[790,330],[690,247]],rim:[-.97,-.23],trail:[1,-1],tag:[790,160],setTag:[990,180]}}[kind];
   const home=kind==='up'?CHS.RW:CHS.RS,X='X'+p,T=1.15;
   const a=[pass(p,r,0,kind==='swing'?.5:.6,`<b>${p}</b> passes to <b>${r}</b>`),
-    mv('scr',s,G.scr.map(P),.1,1,kind==='up'?`<b>${s}</b> steps out from the block and screens for <b>${p}</b>, the passer`:`<b>${s}</b> comes off the block and sets an up screen for <b>${p}</b>, the passer`,{face:V(G.face),tag:[P(G.tag),'UP SCREEN']}),
-    mv('cut',p,[P(G.jab)],.5,.45,kind==='up'?`<b>${p}</b> sets it up: a step toward the baseline`:`<b>${p}</b> sets it up: a head fake, or a step the other way`,{tag:[P(G.setTag),'SET IT UP']}),
+    mv('scr',s,G.scr.map(P),.1,1,kind==='up'?`<b>${s}</b> steps out, screens for <b>${p}</b>`:`<b>${s}</b> up screens for <b>${p}</b>, the passer`,{face:V(G.face),tag:[P(G.tag),'UP SCREEN']}),
+    mv('cut',p,[P(G.jab)],.5,.45,kind==='up'?`<b>${p}</b> sets it up: step to the baseline`:`<b>${p}</b> sets it up: fake, or step away`,{tag:[P(G.setTag),'SET IT UP']}),
     /* the dummy defense: the passer's defender leans with the step, the screen lands on her, then she trails the cut */
     dfx(0,{[X]:{follow:p,side:V(G.rim)}}),dfx(.95,{[X]:{spot:P(G.hold)}})];
   if(end==='layup'){
     /* hit her in stride near the rim: catch and finish, no dribble */
-    a.push(mv('cut',p,({down:[[695,655],[640,330]],swing:[[632,650],[575,330]],up:[[948,362],[705,315]]})[kind].map(P),T,1.15,kind==='up'?`<b>${p}</b> comes over the top of the screen, like a flex cut, to the basket`:`<b>${p}</b> cuts back, ball side of the screen, to the basket`),
+    a.push(mv('cut',p,({down:[[695,655],[640,330]],swing:[[632,650],[575,330]],up:[[948,362],[705,315]]})[kind].map(P),T,1.15,kind==='up'?`<b>${p}</b> flex cuts over the top`:`<b>${p}</b> cuts ball side, to the rim`),
       pass(r,p,T+.6,.55,`<b>${r}</b> hits <b>${p}</b> in stride`),
       mv('cut',p,[P({down:[582,258],swing:[548,256],up:[600,252]}[kind])],T+1.15,.3,''),
       shoot(p,T+1.5,.4,'LAYUP',`<b>${p}</b>: catch and finish`),dfx(T+1.1,{[X]:null}));
     return a}
-  a.push(mv('cut',p,G.cut.map(P),T,1.75,kind==='up'?`<b>${p}</b> comes over the top of the screen, like a flex cut, to the basket and stays on the block`:`<b>${p}</b> cuts back, ball side of the screen, to the basket and stays on the block`),
+  a.push(mv('cut',p,G.cut.map(P),T,1.75,kind==='up'?`<b>${p}</b> flex cuts over the top, to the block`:`<b>${p}</b> cuts ball side, to the block`),
     mv('cut',s,[P(home)],kind==='up'?T+1.05:T+.75,.75,`<b>${s}</b> replaces <b>${p}</b>'s spot`),
     dfx(kind==='up'?T+.5:T+.1,{[X]:{follow:p,side:V(G.trail)}}),dfx(T+1.7,{[X]:null}));
   if(end==='help'){const hs=kind==='down'?[582,395]:[662,370];
     a.push(dfx(T,{['X'+s]:{spot:P(hs)}}),dfx(T+2.4,{['X'+s]:null}),
       pass(r,s,T+1.4,.55,`<b>${s}</b>'s defender helps on the cut: <b>${r}</b> hits <b>${s}</b>`),shoot(s,T+2,.7,'3!',`<b>${s}</b>: shot`))}
   return a}
+/* overplayed up top: don't float out, back cut. Open: bounce pass, layup. Covered: keep going and fill the corner, the corner fills up top.
+   Base: the ball at the left slot, the overplayed player at the right slot, the corner on her side. m mirrors it. */
+function chBack(m,{b,o,c},end){const P=q=>M(m,q),V=v=>[m?-v[0]:v[0],v[1]],X='X'+o;
+  const a=[dfx(0,{[X]:{spot:P([628,605])}}),
+    note(0,.3,null,`<b>${o}</b>'s defender overplays`)];
+  if(end==='layup'){
+    a.push(mv('cut',o,[[700,560],[620,390],[568,292]].map(P),.35,1,`No floating out: <b>${o}</b> back cuts`,{tag:[P([800,560]),'BACK CUT']}),
+      dfx(.45,{[X]:{follow:o,side:V([.35,1])}}),
+      pass(b,o,.85,.5,`<b>${b}</b> hits her with a bounce pass`),
+      mv('cut',o,[P([545,242])],1.35,.25,''),shoot(o,1.65,.4,'LAYUP',`<b>${o}</b>: layup`),dfx(2.2,{[X]:null}));
+    return a}
+  a.push(mv('cut',o,[[700,560],[620,390],[585,290],[700,226],[978,290]].map(P),.35,2.2,`<b>${o}</b> back cuts. Covered? Fill the corner`,{tag:[P([800,560]),'BACK CUT']}),
+    dfx(.45,{[X]:{follow:o,side:'front'}}),dfx(2.6,{[X]:null}),
+    mv('cut',c,[[930,470],[690,628]].map(P),.9,1.3,`<b>${c}</b> fills up from the corner to the slot`,{tag:[P([1000,440]),'FILL']}),
+    pass(b,c,2.25,.55,`<b>${b}</b> hits <b>${c}</b>. Keep running Chicago`));
+  return a}
 /* full play: track who is in each spot. Whoever is on the passer's block screens; the cutter ends on the block on the ball's side */
-function chRun(plan,end){const sl={RS:'1',LS:'2',RW:'3',LW:'4',RB:'5',LB:null};let h='RS';const parts=[];
+function chRun(plan,end,tail){const sl={RS:'1',LS:'2',RW:'3',LW:'4',RB:'5',LB:null};let h='RS';const parts=[];
   plan.forEach((to,i)=>{const s=h[0],ts=to[0],kind=h[1]==='S'&&to[1]==='S'?'swing':h[1]==='S'?'down':'up';
     const p=sl[h],r=sl[to],sc=sl[s+'B'],last=i===plan.length-1;
     parts.push([chCycle(kind,s==='L',{p,r,s:sc},last?end:null)]);
     sl[h]=sc;sl[s+'B']=null;sl[ts+'B']=p;h=to});
+  /* the ball is at a slot: the other slot is overplayed */
+  if(tail){const L=h[0]==='L',os=L?'R':'L';parts.push([chBack(!L,{b:sl[h],o:sl[os+'S'],c:sl[os+'W']},tail)])}
   return flow(parts)}
-const CH1=chCycle('swing',false,{p:'1',r:'2',s:'5'});
+/* the steps run the play in order: to the corner, out of the corner, swing it. The reads pick up from there. */
+const CH1=chCycle('down',false,{p:'1',r:'3',s:'5'}),CHN=(end)=>chCycle('down',true,{p:'2',r:'4',s:'5'},end);
 const CHSTEPS=[
  {id:'set',title:'The set',acts:[],labels:CHLBL,cap:'4 out, 1 in',
   cues:['<b>1</b> and <b>2</b> up top, a step wider than the lane lines, out at the 3.','<b>3</b> and <b>4</b> in the corners, a step up from the baseline.','<b>5</b> on the block, <b>1</b>\'s side.'],key:0},
- {id:'pass',title:'Pass, set it up, up screen',acts:CH1.filter(a=>!a.dfx&&a.t<1.1),
-  cues:['<b>1</b> passes to <b>2</b>.','<b>5</b>, on the block, comes up and sets an up screen for <b>1</b>, the passer.','<b>1</b> sets it up: a head fake, or a step the other way. Make her defender lean.'],key:2},
+ {id:'pass',title:'Pass to the corner, up screen',acts:CH1.filter(a=>!a.dfx&&a.t<1.1),
+  cues:['<b>1</b> passes to <b>3</b> in the corner.','<b>5</b>, on the block, comes up and sets an up screen for <b>1</b>, the passer.','<b>1</b> sets it up: a head fake, or a step the other way. Make her defender lean.'],key:2},
  {id:'cut',title:'Cut ball side, then replace',acts:shift(CH1.filter(a=>!a.dfx&&a.t>=1.1),-1.15),
-  cues:['<b>1</b> cuts back, ball side of the screen, straight to the basket.','No pass? She stays on the block.','<b>5</b> replaces <b>1</b>\'s spot.'],key:0},
- {id:'again',title:'To the corner, next screen',acts:chCycle('down',true,{p:'2',r:'4',s:'1'}),
-  cues:['<b>2</b> passes to <b>4</b> in the corner. <b>1</b>, on the block now, up screens <b>2</b>.','<b>2</b> sets it up: a step the other way, toward the middle.','Then she cuts back on the ball side, the outside, and stays on the block. <b>1</b> replaces.'],key:1},
- {id:'wing',title:'Out of the corner: flex cut',acts:chCycle('up',true,{p:'4',r:'1',s:'2'}),
-  cues:['<b>4</b> passes up to <b>1</b>. <b>2</b> steps out from the block and screens for <b>4</b>.','<b>4</b> sets it up: a step toward the baseline.','Then a flex cut: over the top of the screen, to the basket, onto the block. <b>2</b> replaces in the corner.'],key:2},
- {id:'layup',title:'Hit the cutter',from:'pass',branch:true,acts:shift(chCycle('swing',false,{p:'1',r:'2',s:'5'},'layup').filter(a=>!a.dfx&&a.t>=1.1),-1.15),
-  cues:['<b>2</b> looks at the cutter first.','Open? Hit her in stride, close to the rim. Catch and finish, no dribble.'],key:1},
- {id:'replace',title:'Or hit the screener',from:'pass',branch:true,add:{X5:[659,431]},
-  acts:[...shift(chCycle('swing',false,{p:'1',r:'2',s:'5'},'help').filter(a=>!a.dfx&&a.t>=1.1),-1.15),mv('cut','X5',[[662,370]],.15,.6,'')],
-  cues:['<b>5</b>\'s defender helps on the cut?','<b>5</b> is open as she replaces. <b>2</b> hits her: shoot it.'],key:1},
- {id:'full',title:'The full play, run twice',full:true,
-  cues:['<b>Run 1:</b> in and out of both corners until the cutter is open. Layup.','<b>Run 2:</b> the screener\'s defender helps on the cut. Hit the screener: 3.'],key:0},
+  cues:['<b>1</b> cuts back on the ball side of the screen, the outside, straight to the basket.','No pass? She stays on the block.','<b>5</b> replaces <b>1</b>\'s spot.'],key:0},
+ {id:'corner',title:'Out of the corner: flex cut',acts:chCycle('up',false,{p:'3',r:'5',s:'1'}),
+  cues:['<b>3</b> passes back up to <b>5</b>. <b>1</b> steps out from the block and screens for <b>3</b>.','<b>3</b> sets it up: a step toward the baseline.','Then a flex cut: over the top of the screen, to the basket, onto the block. <b>1</b> replaces in the corner.'],key:2},
+ {id:'swing',title:'Swing it: same thing',acts:chCycle('swing',false,{p:'5',r:'2',s:'3'}),
+  cues:['<b>5</b> swings it to <b>2</b>. <b>3</b>, on the block now, up screens <b>5</b>.','<b>5</b> sets it up: a step the other way.','Then she cuts back through the middle, ball side, to the other block. <b>3</b> replaces. It never stops.'],key:1},
+ {id:'layup',title:'Hit the cutter',from:'swing',branch:true,acts:CHN('layup').filter(a=>!a.dfx),
+  cues:['Next pass: <b>2</b> to <b>4</b> in the corner. <b>5</b> screens <b>2</b>.','<b>4</b> looks at the cutter first. Open? Hit her in stride. Catch and finish, no dribble.'],key:1},
+ {id:'replace',title:'Or hit the screener',from:'swing',branch:true,add:{X5:[424,222]},
+  acts:[...CHN('help').filter(a=>!a.dfx),mv('cut','X5',[[448,316],[477,440]],.1,1,''),mv('cut','X5',[[468,392]],1.25,.5,'')],
+  cues:['<b>5</b>\'s defender helps on the cut?','<b>5</b> is open as she replaces. <b>4</b> hits her: shoot it.'],key:1},
+ {id:'backdoor',title:'Overplayed up top? Back cut',from:'swing',branch:true,add:{X3:[628,605]},
+  acts:[...chBack(false,{b:'2',o:'3',c:'1'},'layup').filter(a=>!a.dfx),mv('cut','X3',[[660,540],[628,430]],.55,1,'')],
+  cues:['<b>2</b> wants to swing it to <b>3</b>. <b>3</b>\'s defender overplays.','Don\'t float out to get open. <b>3</b> back cuts hard to the basket.','<b>2</b> hits her with a bounce pass. Layup.'],key:1},
+ {id:'fill',title:'No layup? Fill',from:'swing',branch:true,add:{X3:[628,605]},
+  acts:[...chBack(false,{b:'2',o:'3',c:'1'},'fill').filter(a=>!a.dfx),mv('cut','X3',[[636,540],[556,385],[522,300]],.4,1.05,''),mv('cut','X3',[[610,365]],1.6,.7,'')],
+  cues:['The back cut is covered? <b>3</b> keeps going and fills the corner.','<b>1</b> fills up from the corner to the slot.','<b>2</b> hits <b>1</b>, and Chicago keeps going.'],key:0},
+ {id:'full',title:'The full play, three ways',full:true,
+  cues:['<b>Run 1:</b> in and out of both corners until the cutter is open. Layup.','<b>Run 2:</b> the screener\'s defender helps on the cut. Hit the screener: 3.','<b>Run 3:</b> overplayed up top. Back cut, layup.'],key:0},
  {id:'jobs',title:'Defense On',full:true,jobs:true}];
-build(CHSTEPS,CHSET,'1',()=>[[chRun(['RW','RS','LS','LW','LS'],'layup'),'Layup'],[chRun(['LS','LW'],'help'),'Hit the screener']]);
+build(CHSTEPS,CHSET,'1',()=>[[chRun(['RW','RS','LS','LW','LS'],'layup'),'Layup'],[chRun(['RW','RS','LS','LW'],'help'),'Hit the screener'],[chRun(['RW','RS','LS'],null,'layup'),'Back cut']]);
 const CHLOOKS={
  set:[['Spacing','Slots a step wider than the lane lines, out at the 3. Corners a step up from the baseline. Feet behind the line.'],['One in','<b>5</b> on the block, on the ball side.']],
  pass:[['Set it up','Head fake, or a step the other way, away from where you will cut. Make her defender lean, then come back off the screen.'],['Wait for it','<b>1</b> sells it while the screen comes. Don\'t leave early.'],['Up screen','<b>5</b> finds <b>1</b>\'s defender and sets it on her basket side. Feet set, hold it.']],
- cut:[['Ball side','<b>1</b> cuts on the ball side of the screen, shoulder to shoulder, straight to the basket.'],['Stay on the block','No pass? <b>1</b> stays on the block. She sets the next screen.'],['Replace','<b>5</b> replaces <b>1</b>\'s spot, behind the line, ready to shoot.']],
- again:[['Every pass','Every pass gets a screen. Whoever is on the block screens the passer.'],['Set it up','Every time: a step the other way first, then cut.'],['Ball side','The ball is in the corner now, so the ball side is the outside of the screen.']],
- wing:[['Flex cut','Out of the corner it is a flex cut: over the top of the screen, tight, then straight to the basket.'],['Step out','<b>2</b> steps out from the block to set it, right in the path of <b>4</b>\'s defender.'],['Keep it moving','Quick passes. A still offense is easy to guard.']],
+ cut:[['Ball side','The ball is in the corner, so the ball side is the outside of the screen. Shoulder to shoulder, straight to the basket.'],['Stay on the block','No pass? <b>1</b> stays on the block. She sets the next screen.'],['Replace','<b>5</b> replaces <b>1</b>\'s spot, behind the line, ready to shoot.']],
+ corner:[['Flex cut','Out of the corner it is a flex cut: over the top of the screen, tight, then straight to the basket.'],['Step out','<b>1</b> steps out from the block to set it, right in the path of <b>3</b>\'s defender.'],['Keep it moving','Quick passes. A still offense is easy to guard.']],
+ swing:[['Every pass','Every pass gets a screen. Whoever is on the block screens the passer.'],['Ball side','Slot to slot, the ball side is the middle. Cut back through it.'],['Continuous','It never resets. Pass, screen, cut, replace, and go again.']],
  layup:[['Cutter first','Catch, then look at the cutter. Open? Lead her to the rim.'],['Catch and finish','The cutter catches in stride and lays it in. No dribble.'],['Don\'t force it','Covered? Fake it and look at the screener.']],
  replace:[['Screener next','Help comes off the screener to stop the cut: the screener is open as she replaces. Shoot it.']],
- full:[['Continuous','Pass, set it up, screen, cut, replace. Over and over until something is open.'],['Set it up','Every cut starts with a head fake or a step the other way.'],['Don\'t force it','Good shot or keep running it.'],['Talk','Screeners call the passer\'s name.']]};
-const CHJOBS=[['You pass it','Set it up: a head fake, or a step the other way. Then cut back, ball side of the screen, tight, straight to the basket. No pass? Stay on the block: you set the next screen.'],['On the block','Screen whoever passes it. A corner passes: step out to set it. Then replace her spot, ready to shoot.'],['You catch it','Look at the cutter first, then the screener replacing. Nothing there? Make the next pass. Don\'t force it.'],['Everyone else','Stay spaced: slots a step wider than the lane lines, corners a step up from the baseline. Be ready to catch.']];
+ backdoor:[['Don\'t float','Overplayed? Never drift away from the basket to get open.'],['Back cut','Plant and go hard behind her to the basket. Hands ready.'],['Passer','See the overplay. Hit the back cut with a bounce pass.']],
+ fill:[['Fill the corner','Back cut covered? Keep going and fill the open corner.'],['Fill up top','The corner fills up to the slot to get open. The ball keeps moving.']],
+ full:[['Continuous','Pass, set it up, screen, cut, replace. Over and over until something is open.'],['Set it up','Every cut starts with a head fake or a step the other way.'],['Overplayed?','Back cut, and fill. Never float out.'],['Don\'t force it','Good shot or keep running it.']]};
+const CHJOBS=[['You pass it','Set it up: a head fake, or a step the other way. Then cut back, ball side of the screen, tight, straight to the basket. No pass? Stay on the block: you set the next screen.'],['On the block','Screen whoever passes it. A corner passes: step out to set it. Then replace her spot, ready to shoot.'],['You catch it','Look at the cutter first, then the screener replacing. Nothing there? Make the next pass. Don\'t force it.'],['Overplayed up top','Don\'t float out. Back cut hard to the basket. No layup? Fill the open corner, and the corner fills up top.'],['Everyone else','Stay spaced: slots a step wider than the lane lines, corners a step up from the baseline. Be ready to catch.']];
 
 /* ======== zone plays: High-Low and Slide ======== */
 /* base coordinates are drawn for the ball going to the right side; MS mirrors them for the left */
